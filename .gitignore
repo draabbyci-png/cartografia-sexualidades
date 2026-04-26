@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Build / dist
+dist/
+build/
+.cache/
+
+# Local env
+.env
+.env.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# Datos exportados de prueba (NO commitear configuraciones personales)
+mi-expresiograma-*.json
+test-*.json
+
+# Misc
+*.bak
+*.tmp

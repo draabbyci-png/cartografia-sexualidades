@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cartografía de las Sexualidades · Dra. Abigail Canales Ibarra</title>
+<meta name="description" content="Un expresiograma contemporáneo de los cuerpos y los deseos. Modelo humanista, interseccional, con perspectiva de género.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-page: #f7ede0;
+    --bg-soft: #fbf3e5;
+    --bg-card: #ffffff;
+    --bg-elevated: #fdf7eb;
+    --text-primary: #2a1530;
+    --text-secondary: #5c4a55;
+    --text-muted: #8a7a82;
+    --text-inverse: #f7ede0;
+    --accent-rose: #c97b8a;
+    --accent-rose-deep: #a04d62;
+    --accent-coral: #e89bb5;
+    --accent-plum: #6a3e85;
+    --accent-plum-deep: #4a2860;
+    --accent-purple: #a874c4;
+    --accent-gold: #b5893d;
+    --accent-gold-deep: #8a6428;
+    --border-subtle: rgba(42, 21, 48, 0.07);
+    --border-medium: rgba(42, 21, 48, 0.16);
+    --shadow-soft: 0 4px 24px rgba(106, 62, 133, 0.08);
+    --shadow-medium: 0 8px 40px rgba(106, 62, 133, 0.12);
+    --shadow-strong: 0 16px 60px rgba(106, 62, 133, 0.18);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg-page);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse 800px 600px at 20% 10%, rgba(232, 155, 181, 0.18), transparent 70%),
+      radial-gradient(ellipse 700px 500px at 80% 80%, rgba(168, 116, 196, 0.12), transparent 70%),
+      radial-gradient(ellipse 500px 400px at 50% 50%, rgba(201, 123, 138, 0.08), transparent 70%);
+    overflow-x: hidden;
+  }
+
+  /* ============ NAV ============ */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: rgba(247, 237, 224, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 100;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--accent-plum-deep);
+  }
+  .nav-logo em { font-style: italic; color: var(--accent-rose-deep); }
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    transition: color 0.2s ease;
+  }
+  .nav-links a:hover { color: var(--accent-rose-deep); }
+  .nav-cta {
+    background: var(--accent-plum);
+    color: var(--text-inverse) !important;
+    padding: 8px 16px;
+    border-radius: 100px;
+    font-weight: 600 !important;
+  }
+  .nav-cta:hover { background: var(--accent-plum-deep); color: var(--text-inverse) !important; }
+  @media (max-width: 720px) {
+    .nav-links { display: none; }
+  }
+
+  /* ============ CONTAINER ============ */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* ============ HERO ============ */
+  .hero {
+    padding: 130px 0 80px;
+    text-align: center;
+    position: relative;
+  }
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--accent-rose-deep);
+    margin-bottom: 24px;
+  }
+  .hero-art-wrap {
+    margin: 0 auto 40px;
+    max-width: 480px;
+    position: relative;
+  }
+  .hero-art-wrap svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 12px 50px rgba(168, 116, 196, 0.3)); }
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 6vw, 4.5rem);
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+    margin-bottom: 18px;
+    color: var(--accent-plum-deep);
+  }
+  h1 em { font-style: italic; color: var(--accent-rose-deep); }
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1.1rem, 2.4vw, 1.5rem);
+    color: var(--text-secondary);
+    margin-bottom: 26px;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.4;
+  }
+  .hero-desc {
+    font-size: 15px;
+    color: var(--text-secondary);
+    max-width: 720px;
+    margin: 0 auto 36px;
+    line-height: 1.7;
+  }
+  .hero-ctas {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+  }
+  .btn {
+    display: inline-block;
+    padding: 14px 30px;
+    border-radius: 100px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: none;
+    cursor: pointer;
+    letter-spacing: 0.02em;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent-rose-deep), var(--accent-plum));
+    color: var(--text-inverse);
+    box-shadow: var(--shadow-medium);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-strong);
+  }
+  .btn-secondary {
+    background: transparent;
+    color: var(--accent-plum-deep);
+    border: 1.5px solid var(--accent-plum);
+  }
+  .btn-secondary:hover {
+    background: var(--accent-plum);
+    color: var(--text-inverse);
+  }
+  .hero-attribution {
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+    margin-top: 24px;
+  }
+  .hero-attribution strong { color: var(--accent-rose-deep); font-weight: 600; }
+
+  /* ============ SECTIONS ============ */
+  section {
+    padding: 90px 0;
+    position: relative;
+  }
+  .section-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--accent-gold-deep);
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 500;
+    line-height: 1.1;
+    text-align: center;
+    color: var(--accent-plum-deep);
+    margin-bottom: 22px;
+  }
+  h2 em { font-style: italic; color: var(--accent-rose-deep); }
+  .section-intro {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 56px;
+    line-height: 1.5;
+  }
+
+  /* ============ THREE PILLARS ============ */
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    margin-top: 40px;
+  }
+  .pillar {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 32px 28px;
+    text-align: center;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .pillar:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-medium);
+  }
+  .pillar-icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent-coral), var(--accent-rose));
+    color: var(--text-inverse);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-style: italic;
+    font-weight: 600;
+  }
+  .pillar:nth-child(2) .pillar-icon { background: linear-gradient(135deg, var(--accent-purple), var(--accent-plum)); }
+  .pillar:nth-child(3) .pillar-icon { background: linear-gradient(135deg, var(--accent-gold), var(--accent-rose)); }
+  .pillar h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+  }
+  .pillar p { font-size: 14px; color: var(--text-secondary); line-height: 1.65; }
+
+  /* ============ DIMENSIONS GRID ============ */
+  .dim-section {
+    background: linear-gradient(180deg, transparent, rgba(232, 155, 181, 0.06), transparent);
+  }
+  .dim-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin-top: 40px;
+  }
+  .dim-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 22px 22px 26px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .dim-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--dim-color, var(--accent-rose));
+    transition: width 0.3s ease;
+  }
+  .dim-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-medium);
+  }
+  .dim-card:hover::before { width: 6px; }
+  .dim-card-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.8rem;
+    font-style: italic;
+    color: var(--text-muted);
+    letter-spacing: 0.12em;
+    margin-bottom: 6px;
+  }
+  .dim-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+  .dim-card-desc {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    line-height: 1.55;
+  }
+
+  /* ============ PROCESS ============ */
+  .process {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 22px;
+    margin-top: 40px;
+    counter-reset: stepnum;
+  }
+  .process-step {
+    text-align: center;
+    counter-increment: stepnum;
+    position: relative;
+  }
+  .process-step::before {
+    content: counter(stepnum);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 14px;
+    background: linear-gradient(135deg, var(--accent-coral), var(--accent-purple));
+    color: var(--text-inverse);
+    border-radius: 50%;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    box-shadow: var(--shadow-soft);
+  }
+  .process-step h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+  }
+  .process-step p { font-size: 13px; color: var(--text-secondary); line-height: 1.55; }
+
+  /* ============ AUTHOR ============ */
+  .author-section {
+    background: var(--bg-elevated);
+    border-radius: 16px;
+    padding: 64px 40px;
+    margin: 0 auto;
+    max-width: 920px;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid var(--border-subtle);
+  }
+  .author-grid {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 36px;
+    align-items: center;
+  }
+  @media (max-width: 640px) {
+    .author-grid { grid-template-columns: 1fr; text-align: center; }
+    .author-portrait { margin: 0 auto; }
+  }
+  .author-portrait {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent-coral), var(--accent-purple), var(--accent-plum));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-medium);
+    position: relative;
+    overflow: hidden;
+  }
+  .author-portrait-letters {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4.5rem;
+    font-style: italic;
+    font-weight: 500;
+    color: var(--text-inverse);
+  }
+  .author-content h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.7rem;
+    font-weight: 600;
+    color: var(--accent-plum-deep);
+    margin-bottom: 4px;
+  }
+  .author-credential {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent-rose-deep);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .author-bio { font-size: 14px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 12px; }
+
+  /* ============ THEORY ============ */
+  .theory-section {
+    background: var(--bg-soft);
+  }
+  .theory-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 22px;
+    margin-top: 40px;
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .theory-card {
+    background: var(--bg-card);
+    border-radius: 8px;
+    padding: 24px 26px;
+    border: 1px solid var(--border-subtle);
+    border-top: 3px solid var(--accent-rose);
+  }
+  .theory-card:nth-child(2) { border-top-color: var(--accent-purple); }
+  .theory-card:nth-child(3) { border-top-color: var(--accent-gold); }
+  .theory-card:nth-child(4) { border-top-color: var(--accent-coral); }
+  .theory-card:nth-child(5) { border-top-color: var(--accent-plum); }
+  .theory-card h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+  }
+  .theory-card p {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+  .theory-card strong { color: var(--text-primary); font-weight: 600; }
+
+  /* ============ FINAL CTA ============ */
+  .cta-section {
+    text-align: center;
+    background: linear-gradient(135deg,
+      rgba(168, 116, 196, 0.08),
+      rgba(232, 155, 181, 0.10),
+      rgba(181, 137, 61, 0.06));
+    border-radius: 16px;
+    padding: 70px 40px;
+    margin: 60px auto;
+    max-width: 920px;
+    border: 1px solid var(--border-subtle);
+  }
+  .cta-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1.3rem, 2.6vw, 1.8rem);
+    color: var(--accent-plum-deep);
+    line-height: 1.4;
+    max-width: 640px;
+    margin: 0 auto 14px;
+  }
+  .cta-quote-cite {
+    font-size: 12px;
+    color: var(--accent-rose-deep);
+    letter-spacing: 0.08em;
+    margin-bottom: 36px;
+  }
+
+  /* ============ FOOTER ============ */
+  footer {
+    background: var(--bg-elevated);
+    padding: 50px 28px 36px;
+    text-align: center;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .footer-inner { max-width: 1100px; margin: 0 auto; }
+  .footer-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-style: italic;
+    color: var(--accent-plum-deep);
+    margin-bottom: 8px;
+  }
+  .footer-author {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+  }
+  .footer-author strong { color: var(--accent-rose-deep); }
+  .footer-tags {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  .footer-tag {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--accent-gold-deep);
+    padding: 4px 12px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 100px;
+    background: var(--bg-card);
+  }
+  .footer-fineprint {
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .footer-divider { color: var(--accent-rose); margin: 0 8px; }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 720px) {
+    section { padding: 60px 0; }
+    .hero { padding: 110px 0 50px; }
+    .author-section { padding: 40px 24px; }
+    .cta-section { padding: 50px 24px; }
+  }
+
+  /* ============ ANIMATIONS ============ */
+  @keyframes pulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 0.9; }
+  }
+  .star-pulse { animation: pulse 4s ease-in-out infinite; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">Cartografía de las <em>Sexualidades</em></div>
+    <ul class="nav-links">
+      <li><a href="#que-es">¿Qué es?</a></li>
+      <li><a href="#dimensiones">Dimensiones</a></li>
+      <li><a href="#proceso">Proceso</a></li>
+      <li><a href="#autora">Autora</a></li>
+      <li><a href="expresiograma-instrumento.html" class="nav-cta">Comenzar</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="container">
+    <div class="hero-eyebrow">Sexología clínica · Modelo 2026</div>
+
+    <div class="hero-art-wrap">
+      <svg viewBox="0 0 500 700" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="heroTitle heroDesc">
+        <title id="heroTitle">Cuerpo como cartografía de constelaciones de sexualidades</title>
+        <desc id="heroDesc">Silueta corporal en gradiente púrpura-rosa-coral con una constelación de puntos luminosos interconectados representando la diversidad de expresiones sexuales</desc>
+
+        <defs>
+          <radialGradient id="bodyGradient" cx="50%" cy="40%" r="60%">
+            <stop offset="0%" stop-color="#f5d4dd" stop-opacity="0.92"/>
+            <stop offset="40%" stop-color="#e89bb5" stop-opacity="0.88"/>
+            <stop offset="75%" stop-color="#a874c4" stop-opacity="0.82"/>
+            <stop offset="100%" stop-color="#6a3e85" stop-opacity="0.78"/>
+          </radialGradient>
+
+          <radialGradient id="haloGradient" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#e89bb5" stop-opacity="0.25"/>
+            <stop offset="60%" stop-color="#a874c4" stop-opacity="0.10"/>
+            <stop offset="100%" stop-color="#6a3e85" stop-opacity="0"/>
+          </radialGradient>
+
+          <radialGradient id="bodyGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fff5f0" stop-opacity="0.7"/>
+            <stop offset="50%" stop-color="#ffd9e0" stop-opacity="0.3"/>
+            <stop offset="100%" stop-color="#ffd9e0" stop-opacity="0"/>
+          </radialGradient>
+
+          <filter id="softBlur">
+            <feGaussianBlur stdDeviation="0.8"/>
+          </filter>
+        </defs>
+
+        <!-- Background halo -->
+        <ellipse cx="250" cy="350" rx="280" ry="380" fill="url(#haloGradient)"/>
+
+        <!-- Body silhouette: stylized standing figure -->
+        <g>
+          <!-- Soft outer glow -->
+          <path d="M 250,60
+                   C 295,60 320,90 320,135
+                   C 320,165 305,195 285,210
+                   L 290,240
+                   C 320,250 360,275 380,320
+                   C 388,355 380,400 370,440
+                   C 380,480 390,520 385,565
+                   C 380,610 370,640 350,665
+                   C 330,680 310,685 290,685
+                   L 210,685
+                   C 190,685 170,680 150,665
+                   C 130,640 120,610 115,565
+                   C 110,520 120,480 130,440
+                   C 120,400 112,355 120,320
+                   C 140,275 180,250 210,240
+                   L 215,210
+                   C 195,195 180,165 180,135
+                   C 180,90 205,60 250,60 Z"
+                fill="url(#bodyGradient)"
+                filter="url(#softBlur)"
+                opacity="0.95"/>
+
+          <!-- Inner luminous core -->
+          <ellipse cx="250" cy="350" rx="100" ry="140" fill="url(#bodyGlow)" opacity="0.6"/>
+        </g>
+
+        <!-- Constellation points (generated below) -->
+        <g id="constellation" stroke="#fff" stroke-width="0.5" stroke-opacity="0.35" fill="none"></g>
+        <g id="stars"></g>
+
+        <!-- Subtle outline -->
+        <path d="M 250,60
+                 C 295,60 320,90 320,135
+                 C 320,165 305,195 285,210
+                 L 290,240
+                 C 320,250 360,275 380,320
+                 C 388,355 380,400 370,440
+                 C 380,480 390,520 385,565
+                 C 380,610 370,640 350,665
+                 C 330,680 310,685 290,685
+                 L 210,685
+                 C 190,685 170,680 150,665
+                 C 130,640 120,610 115,565
+                 C 110,520 120,480 130,440
+                 C 120,400 112,355 120,320
+                 C 140,275 180,250 210,240
+                 L 215,210
+                 C 195,195 180,165 180,135
+                 C 180,90 205,60 250,60 Z"
+              fill="none"
+              stroke="#fff"
+              stroke-width="0.8"
+              stroke-opacity="0.4"/>
+      </svg>
+    </div>
+
+    <h1>Cartografía de las <em>Sexualidades</em></h1>
+    <p class="hero-subtitle">Un expresiograma contemporáneo de los cuerpos y los deseos.</p>
+    <p class="hero-desc">Un modelo que traduce las sexualidades en un mapa vivo de expresión, comportamiento y experiencia encarnada, desde un enfoque humanista, interseccional y con perspectiva de género. Inspirado en la tradición expresiográfica de la sexología clínica, reconfigura el entendimiento del deseo más allá de lo normativo, integrando diversidad, contexto y significado.</p>
+
+    <div class="hero-ctas">
+      <a href="expresiograma-instrumento.html" class="btn btn-primary">Comenzar el instrumento</a>
+      <a href="#que-es" class="btn btn-secondary">Conocer el modelo</a>
+    </div>
+
+    <p class="hero-attribution">Configurado por <strong>Dra. Abigail Canales Ibarra</strong> · Médica y Sexóloga</p>
+  </div>
+</header>
+
+<!-- ============ THREE PILLARS ============ -->
+<section id="que-es">
+  <div class="container">
+    <div class="section-eyebrow">El modelo</div>
+    <h2>Tres bases que sostienen <em>el mapa</em></h2>
+    <p class="section-intro">Una sexología que no diagnostica: acompaña. Que no patologiza: visibiliza. Que no impone: invita.</p>
+
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-icon">H</div>
+        <h3>Humanista</h3>
+        <p>El sujeto como centro: cada persona se nombra y se reconoce en sus propios términos. La autonomía corporal y el placer son derecho, no premio. Acompañar nunca es dirigir.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">I</div>
+        <h3>Interseccional</h3>
+        <p>La sexualidad no flota en el vacío: la habita un cuerpo situado en clase, raza, capacidad, edad, geografía, migración y espiritualidad. Mapear esas capas es condición de inteligibilidad clínica.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">G</div>
+        <h3>Con perspectiva de género</h3>
+        <p>Identidad, orientación, práctica y vínculo son dimensiones independientes —no posiciones en una misma lista—. El binario hombre-mujer es una de las posibilidades, no su organizador único.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DIMENSIONS ============ -->
+<section id="dimensiones" class="dim-section">
+  <div class="container">
+    <div class="section-eyebrow">11 dimensiones</div>
+    <h2>El mapa <em>desplegado</em></h2>
+    <p class="section-intro">Cada dimensión es un eje independiente que la persona configura con sus propias palabras. Cada combinación es válida, ninguna jerarquía está implícita.</p>
+
+    <div class="dim-grid">
+      <div class="dim-card" style="--dim-color: var(--accent-coral)">
+        <div class="dim-card-num">N° 01</div>
+        <div class="dim-card-title">Identidad de género</div>
+        <p class="dim-card-desc">Quién soy más allá del sexo asignado al nacer. Incluye identidades culturales latinoamericanas: muxe, machi, género expansivo, reapropiaciones políticas.</p>
+      </div>
+      <div class="dim-card" style="--dim-color: var(--accent-rose)">
+        <div class="dim-card-num">N° 02</div>
+        <div class="dim-card-title">Sexo asignado y corporalidad</div>
+        <p class="dim-card-desc">Configuración corporal íntima, trayectoria hormonal y quirúrgica. Información privada, granular, opcional en cada ítem.</p>
+      </div>
+      <div class="dim-card" style="--dim-color: var(--accent-purple)">
+        <div class="dim-card-num">N° 03</div>
+        <div class="dim-card-title">Atracción</div>
+        <p class="dim-card-desc">Sexual, romántica y estética en columnas separadas. Pueden coincidir o no. Espectros completos: hetero, lesb, gay, bi, pan, ace, demi, fray, recipro, skolio.</p>
+      </div>
+      <div class="dim-card" style="--dim-color: var(--accent-plum)">
+        <div class="dim-card-num">N° 04</div>
+        <div class="dim-card-title">Práctica sexual</div>
+        <p class="dim-card-desc">Cinco familias deliberadamente descentrando la penetración: autoeróticas, cuerpo entero, estimulación específica, penetración, más allá del orgasmo.</p>
+      </div>
+      <div class="dim-card" style="--dim-color: var(--accent-gold)">
+        <div class="dim-card-num">N° 05</div>
+        <div class="dim-card-title">Estructura vincular</div>
+        <p class="dim-card-desc">Monogamia, no-monogamias éticas, soltería elegida, anarquía relacional, swinging. Configuraciones, no esencias.</p>
+      </div>
+      <div class="dim-card" style="--dim-color: var(--accent-coral)">
+        <div class="dim-card-num">N° 06</div>
+        <div class="dim-card-title">Variantes consensuadas</div>
+        <p class="dim-card-desc">BDSM, fetichismo, kink, roleplay, voyeur y exhibicionismo consensuados. La diferencia con la violencia: el consentimiento explícito y revocable.</p>
+      </div>
+      <div class="dim-card" style="--dim-color: var(--accent-rose)">
+        <div class="dim-card-num">N° 07</div>
+        <div class="dim-card-title">Mediaciones y contextos</div>
+        <p class="dim-card-desc">Tecnologías, juguetes, espacios, sustancias. Cibersexo, sexting, cam work, OnlyFans, apps. La sexualidad mediada es legítima.</p>
+      </div>
+      <div class="dim-card" style="--dim-color: var(--accent-purple)">
+        <div class="dim-card-num">N° 08</div>
+        <div class="dim-card-title">Salud sexual y reproductiva</div>
+        <p class="dim-card-desc">Anticoncepción, trayectoria reproductiva (incluido aborto y pérdidas con sensibilidad), climaterio, atención clínica afirmativa.</p>
+      </div>
+      <div class="dim-card" style="--dim-color: var(--accent-plum)">
+        <div class="dim-card-num">N° 09</div>
+        <div class="dim-card-title">Placer y satisfacción</div>
+        <p class="dim-card-desc">Lo que la sexología clásica más esquiva: placer como dato clínico. Satisfacción global, orgasmo, relación con el placer, deseo (responsivo vs espontáneo).</p>
+      </div>
+      <div class="dim-card" style="--dim-color: var(--accent-gold)">
+        <div class="dim-card-num">N° 10</div>
+        <div class="dim-card-title">Comunicación erótica</div>
+        <p class="dim-card-desc">Hablar de deseos, límites, durante el encuentro, negociación previa de consentimiento, aftercare. Infraestructura del placer, no decoración.</p>
+      </div>
+      <div class="dim-card" style="--dim-color: var(--accent-coral)">
+        <div class="dim-card-num">N° 11</div>
+        <div class="dim-card-title">Contexto vital e interseccional</div>
+        <p class="dim-card-desc">Etapa de vida, vínculos, parentalidad, salud, espiritualidad, lengua, geografía, migración, racialización, educación sexual, clase. Atraviesa todo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section id="proceso">
+  <div class="container">
+    <div class="section-eyebrow">Cómo funciona</div>
+    <h2>El recorrido en <em>cinco gestos</em></h2>
+    <p class="section-intro">Una hora aproximada de auto-reconocimiento. Puedes saltar dimensiones, exportar tu configuración, retomar en otro momento.</p>
+
+    <div class="process">
+      <div class="process-step">
+        <h4>Consentimiento</h4>
+        <p>Disclaimers claros, recursos de crisis, depatologización explícita.</p>
+      </div>
+      <div class="process-step">
+        <h4>Construye tu cuerpa/o</h4>
+        <p>Eliges palabras y un cuerpo se va dibujando en tiempo real. O saltas si no querés graficarte.</p>
+      </div>
+      <div class="process-step">
+        <h4>Recorres las dimensiones</h4>
+        <p>Once dimensiones con preguntas reflexivas, encuadres depatologizantes, micro-afirmaciones.</p>
+      </div>
+      <div class="process-step">
+        <h4>Recibe tu snapshot</h4>
+        <p>Tu configuración personal datada. Vuelve cuando quieras leer la dirección de tu trayectoria.</p>
+      </div>
+      <div class="process-step">
+        <h4>Exporta o imprime</h4>
+        <p>JSON para retomar después o PDF para llevar a consulta. La privacidad es estructural.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THEORY ============ -->
+<section class="theory-section">
+  <div class="container">
+    <div class="section-eyebrow">Marco teórico</div>
+    <h2>De qué <em>tradiciones</em> bebe</h2>
+    <p class="section-intro">Más de cincuenta autoras y autores integrades en seis tradiciones convergentes.</p>
+
+    <div class="theory-grid">
+      <div class="theory-card">
+        <h4>Sexología base</h4>
+        <p><strong>Álvarez-Gayou</strong> (Expresiograma, México), <strong>Rubio Aurioles</strong> (cuatro holones, México), <strong>Kinsey</strong>, <strong>Klein</strong> (KSOG), <strong>Sam Killermann</strong> y <strong>TSER</strong> (Genderbread Person, Gender Unicorn).</p>
+      </div>
+      <div class="theory-card">
+        <h4>Sexología feminista</h4>
+        <p><strong>Anne Koedt</strong> (mito del orgasmo vaginal), <strong>Audre Lorde</strong>, <strong>Betty Dodson</strong>, <strong>Esther Perel</strong>, <strong>Emily Nagoski</strong>, <strong>Lynn Segal</strong>, <strong>Coral Herrera</strong>, <strong>Marina Castañeda</strong>, <strong>Esther Corona</strong>.</p>
+      </div>
+      <div class="theory-card">
+        <h4>Teoría queer</h4>
+        <p><strong>Judith Butler</strong>, <strong>Simone de Beauvoir</strong>, <strong>Gayle Rubin</strong> (Thinking Sex), <strong>Foucault</strong>, <strong>Sara Ahmed</strong>, <strong>Adrienne Rich</strong>, <strong>Eve Sedgwick</strong>.</p>
+      </div>
+      <div class="theory-card">
+        <h4>Decolonial e interseccional</h4>
+        <p><strong>Gloria Anzaldúa</strong> (borderlands), <strong>María Lugones</strong> (género colonial), <strong>Yuderkys Espinosa Miñoso</strong>, <strong>Lorena Cabnal</strong>, <strong>Rita Segato</strong>, <strong>bell hooks</strong>, <strong>Marta Lamas</strong>, <strong>Sayak Valencia</strong>.</p>
+      </div>
+      <div class="theory-card">
+        <h4>Cuerpo, gordura, edad, discapacidad</h4>
+        <p><strong>Magdalena Piñeyro</strong>, <strong>Constanza Álvarez Castillo</strong>, <strong>Eli Clare</strong>, <strong>Mia Mingus</strong>, <strong>Lala Pasquinelli</strong>.</p>
+      </div>
+      <div class="theory-card">
+        <h4>Kink, no-monogamia, disidencias</h4>
+        <p><strong>Patrick Califia</strong>, <strong>Carol Queen</strong>, <strong>Tristan Taormino</strong>, <strong>Dossie Easton</strong> & <strong>Janet Hardy</strong> (The Ethical Slut), <strong>Brigitte Vasallo</strong>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AUTHOR ============ -->
+<section id="autora">
+  <div class="container">
+    <div class="author-section">
+      <div class="author-grid">
+        <div class="author-portrait">
+          <span class="author-portrait-letters">Aci</span>
+        </div>
+        <div class="author-content">
+          <h3>Dra. Abigail Canales Ibarra</h3>
+          <div class="author-credential">Médica · Sexóloga clínica</div>
+          <p class="author-bio">Médica feminista queer en Monterrey. Integra la práctica clínica de la medicina, la salud pública y la sexología clínica en una propuesta de acompañamiento humanista, interseccional y con perspectiva de género. Su práctica se sustenta en el principio de que la sexualidad es derecho, autonomía y placer —no diagnóstico ni desviación—.</p>
+          <p class="author-bio">Esta cartografía es resultado de su trabajo de articular la tradición sexológica clásica con las epistemologías feministas, queer y decoloniales contemporáneas. Una herramienta para acompañar consultantes en su propio reconocimiento sexual, sin imposiciones.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section>
+  <div class="container">
+    <div class="cta-section">
+      <p class="cta-quote">"Lo erótico es una fuente de poder dentro de nosotras."</p>
+      <p class="cta-quote-cite">— Audre Lorde, <em>Uses of the Erotic</em> (1978)</p>
+
+      <a href="expresiograma-instrumento.html" class="btn btn-primary">Comenzar mi cartografía</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-title">Cartografía de las Sexualidades</div>
+    <p class="footer-author">Configurado por <strong>Dra. Abigail Canales Ibarra</strong> · Médica y Sexóloga</p>
+
+    <div class="footer-tags">
+      <span class="footer-tag">Humanista</span>
+      <span class="footer-tag">Interseccional</span>
+      <span class="footer-tag">Feminista</span>
+      <span class="footer-tag">Queer afirmativa</span>
+      <span class="footer-tag">Decolonial</span>
+      <span class="footer-tag">Depatologizante</span>
+    </div>
+
+    <p class="footer-fineprint">
+      Esta es una herramienta clínica reflexiva, no diagnóstica. Inspirada en la tradición expresiográfica de la sexología clínica latinoamericana y reconfigurada desde marcos contemporáneos.
+      <span class="footer-divider">·</span>
+      La sexualidad fluye. Esta es una cartografía del momento.
+    </p>
+  </div>
+</footer>
+
+<script>
+// ============ CONSTELLATION GENERATOR ============
+// Generate constellation points within the body silhouette
+const stars = document.getElementById('stars');
+const constellation = document.getElementById('constellation');
+
+// Body silhouette approximate bounding regions for placing dots
+// We define elliptical regions roughly matching body parts
+const regions = [
+  { cx: 250, cy: 135, rx: 55, ry: 65, count: 8 },   // head
+  { cx: 250, cy: 230, rx: 25, ry: 18, count: 3 },    // neck
+  { cx: 250, cy: 360, rx: 110, ry: 100, count: 28 }, // torso
+  { cx: 250, cy: 510, rx: 120, ry: 70, count: 18 },  // hips/abdomen
+  { cx: 250, cy: 615, rx: 110, ry: 50, count: 12 }   // legs upper
+];
+
+const points = [];
+
+regions.forEach(region => {
+  for (let i = 0; i < region.count; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    // Use square root for uniform distribution within ellipse
+    const r = Math.sqrt(Math.random());
+    const x = region.cx + r * region.rx * Math.cos(angle);
+    const y = region.cy + r * region.ry * Math.sin(angle);
+    points.push({ x, y });
+  }
+});
+
+// Render stars
+points.forEach(p => {
+  const size = 1.2 + Math.random() * 2;
+  const opacity = 0.4 + Math.random() * 0.5;
+  const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+  c.setAttribute('cx', p.x.toFixed(1));
+  c.setAttribute('cy', p.y.toFixed(1));
+  c.setAttribute('r', size.toFixed(1));
+  c.setAttribute('fill', '#fff');
+  c.setAttribute('opacity', opacity.toFixed(2));
+  if (Math.random() > 0.6) c.setAttribute('class', 'star-pulse');
+  stars.appendChild(c);
+});
+
+// Add glow halo around brighter stars
+points.forEach(p => {
+  if (Math.random() > 0.75) {
+    const halo = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    halo.setAttribute('cx', p.x.toFixed(1));
+    halo.setAttribute('cy', p.y.toFixed(1));
+    halo.setAttribute('r', (4 + Math.random() * 3).toFixed(1));
+    halo.setAttribute('fill', '#fff');
+    halo.setAttribute('opacity', '0.15');
+    stars.insertBefore(halo, stars.firstChild);
+  }
+});
+
+// Connect nearby points with subtle lines (web pattern)
+points.forEach((p, i) => {
+  let connections = 0;
+  for (let j = i + 1; j < points.length && connections < 2; j++) {
+    const q = points[j];
+    const d = Math.hypot(p.x - q.x, p.y - q.y);
+    if (d < 60 && Math.random() > 0.5) {
+      const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      line.setAttribute('x1', p.x.toFixed(1));
+      line.setAttribute('y1', p.y.toFixed(1));
+      line.setAttribute('x2', q.x.toFixed(1));
+      line.setAttribute('y2', q.y.toFixed(1));
+      line.setAttribute('stroke', '#fce7ed');
+      line.setAttribute('stroke-width', '0.6');
+      line.setAttribute('stroke-opacity', '0.4');
+      constellation.appendChild(line);
+      connections++;
+    }
+  }
+});
+
+// Smooth scroll for nav links is already handled by html { scroll-behavior: smooth }
+</script>
+
+</body>
+</html>

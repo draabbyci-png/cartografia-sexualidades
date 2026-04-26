@@ -1,0 +1,2023 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi Expresiograma · Instrumento personal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-page: #f4ede0;
+    --bg-card: #ffffff;
+    --bg-elevated: #fdfaf2;
+    --bg-active: #f9efd9;
+    --text-primary: #2a1530;
+    --text-secondary: #5c4a55;
+    --text-muted: #8a7a82;
+    --text-inverse: #f4ede0;
+    --accent-gold: #b5893d;
+    --accent-gold-deep: #8a6428;
+    --accent-rose: #b14c66;
+    --accent-amber: #b8763d;
+    --accent-jade: #4a7a56;
+    --accent-plum: #6b3e76;
+    --accent-azure: #4a6b95;
+    --border-subtle: rgba(42, 21, 48, 0.08);
+    --border-medium: rgba(42, 21, 48, 0.18);
+    --border-strong: rgba(42, 21, 48, 0.35);
+    --shadow-sm: 0 1px 2px rgba(60, 30, 50, 0.04);
+    --shadow-md: 0 4px 16px rgba(60, 30, 50, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg-page);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.55;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse at top, rgba(181, 137, 61, 0.05), transparent 60%),
+      radial-gradient(ellipse at bottom right, rgba(177, 76, 102, 0.04), transparent 50%);
+  }
+  .container { max-width: 1180px; margin: 0 auto; padding: 28px 24px 80px; }
+  header { text-align: center; padding: 12px 0 24px; border-bottom: 1px solid var(--border-subtle); margin-bottom: 22px; }
+  .eyebrow { font-size: 10px; font-weight: 500; letter-spacing: 0.32em; text-transform: uppercase; color: var(--accent-gold-deep); margin-bottom: 12px; }
+  h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.7rem, 3.5vw, 2.4rem); font-weight: 500; line-height: 1.05; margin-bottom: 8px; }
+  h1 em { font-style: italic; color: var(--accent-rose); }
+  .subtitle { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1rem; color: var(--text-secondary); max-width: 620px; margin: 0 auto; }
+  .progress { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 12px 18px; margin-bottom: 18px; box-shadow: var(--shadow-sm); display: flex; align-items: center; gap: 16px; }
+  .progress-track { flex: 1; height: 4px; background: var(--bg-elevated); border-radius: 100px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent-rose), var(--accent-gold)); border-radius: 100px; transition: width 0.4s ease; }
+  .progress-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-secondary); white-space: nowrap; }
+  .progress-steps { display: flex; gap: 5px; }
+  .progress-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border-medium); transition: all 0.3s ease; cursor: pointer; }
+  .progress-dot.completed { background: var(--accent-jade); }
+  .progress-dot.current { background: var(--accent-gold); transform: scale(1.4); box-shadow: 0 0 0 3px rgba(181, 137, 61, 0.18); }
+  .step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 32px 32px 28px; box-shadow: var(--shadow-md); display: none; }
+  .step.active { display: block; }
+  .step-eyebrow { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.22em; color: var(--accent-gold-deep); margin-bottom: 10px; }
+  .step-title { font-family: 'Cormorant Garamond', serif; font-size: 1.85rem; font-weight: 500; line-height: 1.1; margin-bottom: 10px; }
+  .step-desc { font-size: 14px; color: var(--text-secondary); margin-bottom: 18px; max-width: 720px; }
+  .step-fluidity-note { background: linear-gradient(135deg, rgba(181, 137, 61, 0.06), rgba(177, 76, 102, 0.04)); border: 1px solid var(--border-subtle); border-left: 2px solid var(--accent-gold); border-radius: 4px; padding: 12px 16px; margin-bottom: 22px; font-size: 12.5px; font-style: italic; color: var(--text-secondary); }
+  .privacy-banner { background: linear-gradient(135deg, rgba(177, 76, 102, 0.10), rgba(181, 137, 61, 0.08)); border: 1.5px solid var(--accent-rose); border-radius: 6px; padding: 14px 18px; margin-bottom: 22px; display: flex; gap: 12px; align-items: flex-start; }
+  .privacy-icon { background: var(--accent-rose); color: var(--text-inverse); width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; }
+  .privacy-text { font-size: 12.5px; color: var(--text-primary); line-height: 1.6; }
+  .privacy-text strong { color: var(--accent-rose); font-weight: 700; }
+  /* WELCOME / DISCLAIMERS */
+  .welcome-text { font-size: 14.5px; color: var(--text-secondary); margin-bottom: 24px; line-height: 1.6; max-width: 720px; }
+  .welcome-text strong { color: var(--text-primary); font-weight: 600; }
+  .welcome-section-title { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 600; color: var(--text-primary); margin: 28px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border-subtle); }
+  .welcome-list { list-style: none; padding: 0; margin-bottom: 18px; }
+  .welcome-list li { font-size: 13.5px; color: var(--text-primary); padding: 7px 0 7px 22px; position: relative; line-height: 1.55; }
+  .welcome-list li::before { content: '◆'; color: var(--accent-gold); position: absolute; left: 4px; font-size: 9px; top: 12px; }
+  .welcome-roadmap { counter-reset: roadmap; }
+  .welcome-roadmap li { padding-left: 32px; }
+  .welcome-roadmap li::before { content: counter(roadmap); counter-increment: roadmap; color: var(--accent-gold-deep); font-family: 'Cormorant Garamond', serif; font-size: 14px; font-weight: 600; top: 7px; left: 4px; background: var(--bg-active); width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; }
+  .enfoque-statement { background: var(--bg-active); border: 1px solid var(--accent-gold); border-radius: 6px; padding: 14px 18px; margin: 18px 0; text-align: center; font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: var(--text-primary); }
+  .enfoque-statement strong { color: var(--accent-rose); font-weight: 600; }
+  .recomendacion { background: linear-gradient(135deg, rgba(177, 76, 102, 0.08), rgba(181, 137, 61, 0.05)); border-left: 3px solid var(--accent-rose); padding: 14px 18px; margin: 18px 0; font-style: italic; color: var(--text-primary); font-size: 13.5px; line-height: 1.55; border-radius: 4px; }
+  .recomendacion strong { font-style: normal; color: var(--accent-rose); font-weight: 600; }
+  .marco-teorico { background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 22px 24px; margin: 24px 0; }
+  .marco-teorico h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; color: var(--text-primary); margin-bottom: 8px; }
+  .marco-teorico .credit { font-size: 13px; color: var(--text-secondary); margin-bottom: 14px; line-height: 1.55; }
+  .marco-teorico .credit strong { color: var(--accent-rose); font-weight: 600; }
+  .marco-teorico .group-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.18em; color: var(--accent-gold-deep); margin: 14px 0 6px; }
+  .marco-teorico .author-list { font-size: 12.5px; color: var(--text-secondary); line-height: 1.7; }
+  .marco-teorico .author-list strong { color: var(--text-primary); font-weight: 600; }
+  .disclaimers { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-bottom: 26px; }
+  .disclaimer-card { background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-left: 3px solid var(--accent-gold); border-radius: 5px; padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start; }
+  .disclaimer-card.sensitive { border-left-color: var(--accent-rose); }
+  .disclaimer-icon { width: 28px; height: 28px; border-radius: 50%; background: var(--accent-gold); color: var(--text-inverse); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; flex-shrink: 0; }
+  .disclaimer-card.sensitive .disclaimer-icon { background: var(--accent-rose); }
+  .disclaimer-content h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-weight: 600; color: var(--text-primary); margin-bottom: 5px; line-height: 1.2; }
+  .disclaimer-content p { font-size: 12px; color: var(--text-secondary); line-height: 1.55; }
+  .consent-checkbox { background: var(--bg-active); border: 2px solid var(--accent-gold); border-radius: 6px; padding: 16px 18px; margin-bottom: 22px; display: flex; align-items: center; gap: 12px; cursor: pointer; }
+  .consent-checkbox input { width: 18px; height: 18px; cursor: pointer; flex-shrink: 0; accent-color: var(--accent-gold); }
+  .consent-checkbox label { font-size: 13.5px; color: var(--text-primary); font-weight: 500; cursor: pointer; flex: 1; }
+  .crisis-resources { background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 18px 20px; margin-top: 22px; }
+  .crisis-resources h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 600; color: var(--accent-rose); margin-bottom: 10px; }
+  .crisis-resources ul { list-style: none; padding: 0; }
+  .crisis-resources li { font-size: 12.5px; color: var(--text-secondary); padding: 6px 0; line-height: 1.5; border-bottom: 1px dashed var(--border-subtle); }
+  .crisis-resources li:last-child { border-bottom: none; }
+  .crisis-resources li strong { color: var(--text-primary); font-weight: 600; }
+  .crisis-resources li code { background: var(--bg-card); padding: 2px 8px; border-radius: 4px; font-family: ui-monospace, monospace; color: var(--accent-gold-deep); font-weight: 600; }
+  /* BUILDER */
+  .builder { display: grid; grid-template-columns: 280px 1fr; gap: 24px; }
+  @media (max-width: 880px) { .builder { grid-template-columns: 1fr; } .builder-preview { position: static; } }
+  .builder-preview { position: sticky; top: 16px; align-self: start; background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 16px; text-align: center; }
+  .builder-preview svg { width: 100%; height: 380px; display: block; }
+  .preview-label { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 0.95rem; color: var(--text-secondary); margin-top: 12px; line-height: 1.45; }
+  .preview-label strong { color: var(--text-primary); font-weight: 600; }
+  .builder-axes { display: flex; flex-direction: column; gap: 10px; }
+  .axis-section { border: 1px solid var(--border-subtle); border-radius: 5px; background: var(--bg-elevated); overflow: hidden; }
+  .axis-header { padding: 12px 16px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; user-select: none; transition: background 0.2s ease; }
+  .axis-header:hover { background: var(--bg-card); }
+  .axis-title { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 600; }
+  .axis-toggle { color: var(--text-muted); font-size: 16px; transition: transform 0.3s ease; }
+  .axis-section.open .axis-toggle { transform: rotate(180deg); }
+  .axis-body { display: none; padding: 4px 18px 18px; }
+  .axis-section.open .axis-body { display: block; }
+  .chip-group { margin-bottom: 16px; }
+  .chip-group:last-child { margin-bottom: 0; }
+  .chip-group-label { font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-muted); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .text-only-tag { display: inline-block; background: var(--accent-azure); color: var(--text-inverse); font-size: 8.5px; font-weight: 600; padding: 2px 6px; border-radius: 100px; text-transform: uppercase; letter-spacing: 0.1em; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip-wrap { display: flex; flex-direction: column; }
+  .chip { background: var(--bg-card); border: 1px solid var(--border-medium); color: var(--text-primary); padding: 6px 12px; border-radius: 100px; font-size: 12px; cursor: pointer; transition: all 0.2s ease; }
+  .chip:hover { border-color: var(--accent-gold); }
+  .chip.selected { background: var(--accent-gold); border-color: var(--accent-gold); color: var(--text-inverse); font-weight: 500; }
+  .chip-desc { font-size: 10.5px; color: var(--text-muted); font-style: italic; margin-top: 6px; line-height: 1.4; padding-left: 4px; max-width: 100%; }
+  .toggle-row { display: flex; align-items: flex-start; gap: 10px; padding: 6px 0; }
+  .toggle-content { flex: 1; }
+  .toggle-switch { position: relative; width: 36px; height: 20px; background: var(--border-medium); border-radius: 100px; cursor: pointer; transition: background 0.2s ease; flex-shrink: 0; margin-top: 1px; }
+  .toggle-switch.on { background: var(--accent-gold); }
+  .toggle-switch::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; background: white; border-radius: 50%; transition: transform 0.2s ease; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
+  .toggle-switch.on::after { transform: translateX(16px); }
+  .toggle-label { font-size: 13px; color: var(--text-primary); }
+  .toggle-desc { font-size: 11px; color: var(--text-muted); font-style: italic; margin-top: 2px; line-height: 1.4; }
+  .skin-slider { width: 100%; height: 28px; -webkit-appearance: none; appearance: none; background: linear-gradient(to right, #f5e0c8, #d9b08c, #b88766, #955f3a, #6b4123, #4a2913, #2e180a); border-radius: 100px; outline: none; cursor: pointer; }
+  .skin-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: white; border: 3px solid var(--accent-gold); cursor: grab; box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
+  .skin-slider::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: white; border: 3px solid var(--accent-gold); cursor: grab; }
+  .body-name-input { background: var(--bg-card); border: 1px solid var(--border-medium); border-radius: 4px; padding: 10px 12px; font-family: 'Inter', sans-serif; font-size: 13px; color: var(--text-primary); width: 100%; margin-top: 14px; }
+  .body-name-input::placeholder { color: var(--text-muted); font-style: italic; }
+  /* TIER 1 ADDITIONS */
+  .skip-body-banner { background: linear-gradient(135deg, rgba(74, 122, 86, 0.10), rgba(177, 76, 102, 0.05)); border: 1.5px dashed var(--accent-jade); border-radius: 6px; padding: 14px 18px; margin-bottom: 22px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .skip-body-text { font-size: 13px; color: var(--text-primary); flex: 1; min-width: 220px; line-height: 1.5; }
+  .skip-body-text strong { color: var(--accent-jade); font-weight: 600; }
+  .skip-body-btn { background: var(--accent-jade); color: var(--text-inverse); border: none; padding: 9px 18px; border-radius: 100px; font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s ease; white-space: nowrap; }
+  .skip-body-btn:hover { background: #3a5e44; }
+  .step.body-skipped .builder { opacity: 0.4; pointer-events: none; }
+  .body-skipped-banner { background: var(--bg-active); border: 1px solid var(--accent-jade); border-radius: 5px; padding: 10px 14px; margin-bottom: 18px; display: none; align-items: center; gap: 10px; font-size: 12.5px; }
+  .step.body-skipped .body-skipped-banner { display: flex; }
+  .body-skipped-banner button { background: var(--accent-jade); color: var(--text-inverse); border: none; padding: 5px 12px; border-radius: 100px; font-size: 11px; cursor: pointer; font-weight: 600; }
+  .tw-banner { background: linear-gradient(135deg, rgba(177, 76, 102, 0.14), rgba(150, 45, 62, 0.06)); border: 1.5px solid var(--accent-rose); border-radius: 5px; padding: 12px 16px; margin-bottom: 16px; display: flex; gap: 12px; align-items: flex-start; }
+  .tw-icon { background: var(--accent-rose); color: var(--text-inverse); width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; }
+  .tw-text { font-size: 12.5px; color: var(--text-primary); line-height: 1.55; }
+  .tw-text strong { color: var(--accent-rose); font-weight: 700; }
+  .data-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin: 14px 0 6px; }
+  .data-btn { background: var(--bg-card); border: 1px solid var(--accent-gold); color: var(--accent-gold-deep); padding: 9px 18px; border-radius: 100px; font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s ease; }
+  .data-btn:hover { background: var(--accent-gold); color: var(--text-inverse); }
+  .data-btn.export { border-color: var(--accent-jade); color: var(--accent-jade); }
+  .data-btn.export:hover { background: var(--accent-jade); color: var(--text-inverse); }
+  .data-btn.import { border-color: var(--accent-azure); color: var(--accent-azure); }
+  .data-btn.import:hover { background: var(--accent-azure); color: var(--text-inverse); }
+  .save-reminder { background: linear-gradient(135deg, rgba(184, 118, 61, 0.10), rgba(181, 137, 61, 0.05)); border: 1.5px solid var(--accent-amber); border-radius: 6px; padding: 14px 18px; margin: 18px auto; max-width: 640px; text-align: center; font-size: 13px; color: var(--text-primary); line-height: 1.55; }
+  .save-reminder strong { color: var(--accent-amber); font-weight: 700; }
+  /* SNAPSHOT EXTRAS */
+  .snapshot-opening { margin: 24px auto 32px; padding: 28px 32px; max-width: 640px; background: linear-gradient(135deg, rgba(177, 76, 102, 0.08), rgba(181, 137, 61, 0.05)); border-radius: 8px; text-align: center; border: 1px solid var(--border-subtle); }
+  .snapshot-opening p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.2rem; color: var(--text-primary); line-height: 1.55; margin-bottom: 14px; }
+  .snapshot-opening p:last-child { margin-bottom: 0; }
+  .snapshot-opening p strong { font-style: normal; color: var(--accent-rose); font-weight: 600; }
+  .snapshot-closing-affirm { margin: 36px auto 0; padding: 28px 30px; max-width: 720px; text-align: left; background: var(--bg-elevated); border-left: 3px solid var(--accent-jade); border-radius: 4px; }
+  .snapshot-closing-affirm p { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--text-primary); line-height: 1.6; margin-bottom: 14px; font-style: italic; }
+  .snapshot-closing-affirm p:last-child { margin-bottom: 0; font-weight: 600; color: var(--accent-jade); font-style: normal; font-family: 'Inter', sans-serif; font-size: 0.95rem; }
+  .snapshot-bibliography { background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 22px 26px; margin: 28px 0; text-align: left; }
+  .snapshot-bibliography h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; color: var(--text-primary); margin-bottom: 6px; }
+  .snapshot-bibliography .biblio-intro { font-size: 12.5px; color: var(--text-secondary); font-style: italic; margin-bottom: 14px; }
+  .snapshot-bibliography .biblio-group-title { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.18em; color: var(--accent-gold-deep); margin-top: 16px; margin-bottom: 6px; }
+  .snapshot-bibliography ul { list-style: none; padding: 0 0 0 12px; }
+  .snapshot-bibliography li { font-size: 12px; color: var(--text-secondary); padding: 4px 0 4px 12px; line-height: 1.55; border-left: 1.5px solid var(--border-medium); }
+  .snapshot-bibliography li strong { color: var(--text-primary); font-weight: 600; }
+  .snapshot-bibliography li em { color: var(--accent-rose); font-style: italic; }
+  .snapshot-final-phrase { margin: 38px auto 14px; padding: 30px 24px; max-width: 640px; text-align: center; border-top: 2px solid var(--accent-gold); border-bottom: 2px solid var(--accent-gold); }
+  .snapshot-final-phrase p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.4rem; color: var(--text-primary); line-height: 1.45; margin-bottom: 6px; }
+  .snapshot-final-phrase .lorde-cite { margin-top: 14px; font-size: 0.9rem; color: var(--accent-rose); font-style: normal; font-family: 'Inter', sans-serif; letter-spacing: 0.05em; }
+  .colophon { text-align: center; margin-top: 30px; font-size: 11px; color: var(--text-muted); letter-spacing: 0.04em; line-height: 1.7; }
+  .colophon strong { color: var(--accent-rose); font-weight: 600; }
+  .colophon .divider-cf { margin: 0 8px; color: var(--accent-gold); }
+  /* FLAGS & AFFIRMATIONS */
+  .option-flag { display: inline-block; width: 26px; height: 18px; vertical-align: middle; margin-right: 8px; border-radius: 2px; overflow: hidden; border: 1px solid rgba(42, 21, 48, 0.18); box-shadow: 0 1px 2px rgba(0,0,0,0.05); flex-shrink: 0; }
+  .option-flag svg { width: 100%; height: 100%; display: block; }
+  .dim-option-name-row { display: flex; align-items: center; gap: 0; flex-wrap: wrap; }
+  .option-aff { display: block; margin-top: 8px; padding: 7px 12px; background: linear-gradient(90deg, rgba(74, 122, 86, 0.12), rgba(74, 122, 86, 0.03)); border-left: 2.5px solid var(--accent-jade); border-radius: 3px; font-size: 11.5px; color: var(--accent-jade); font-style: italic; line-height: 1.5; }
+  .option-aff strong { color: var(--accent-jade); font-style: normal; font-weight: 700; }
+  /* DIMENSION INTRO PANELS */
+  .dim-intro { background: linear-gradient(135deg, rgba(177, 76, 102, 0.06), rgba(181, 137, 61, 0.04)); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 22px 26px; margin-bottom: 26px; }
+  .dim-intro-frame { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.05rem; color: var(--text-secondary); line-height: 1.65; margin-bottom: 18px; padding-bottom: 16px; border-bottom: 1px solid var(--border-subtle); }
+  .dim-intro-frame strong { font-style: normal; color: var(--text-primary); font-weight: 600; }
+  .dim-intro-pause-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.18em; color: var(--accent-rose); margin-bottom: 12px; }
+  .dim-intro-pause ul { list-style: none; padding: 0; }
+  .dim-intro-pause li { font-size: 13.5px; color: var(--text-primary); padding: 6px 0 6px 22px; position: relative; line-height: 1.55; font-weight: 400; }
+  .dim-intro-pause li::before { content: '◆'; color: var(--accent-gold); position: absolute; left: 4px; font-size: 9px; top: 11px; }
+  .dim-intro-validation { margin-top: 18px; padding: 12px 14px; background: rgba(74, 122, 86, 0.08); border-left: 2.5px solid var(--accent-jade); border-radius: 4px; font-size: 12px; color: var(--text-secondary); line-height: 1.55; }
+  .dim-intro-validation strong { color: var(--accent-jade); font-weight: 700; }
+  .dim-skip-btn { margin-top: 18px; background: transparent; border: 1px dashed var(--border-medium); color: var(--text-muted); padding: 8px 16px; border-radius: 100px; font-size: 12px; cursor: pointer; transition: all 0.2s ease; font-family: 'Inter', sans-serif; }
+  .dim-skip-btn:hover { border-color: var(--accent-rose); color: var(--accent-rose); }
+  .step.skipped .dim-options, .step.skipped .sub-section, .step.skipped .dim-other, .step.skipped .dim-notes { opacity: 0.35; pointer-events: none; }
+  .skipped-banner { background: var(--bg-active); border: 1px solid var(--accent-rose); border-radius: 5px; padding: 10px 14px; margin-bottom: 18px; display: none; align-items: center; gap: 10px; font-size: 12.5px; color: var(--text-primary); }
+  .step.skipped .skipped-banner { display: flex; }
+  .skipped-banner button { background: var(--accent-rose); color: var(--text-inverse); border: none; padding: 5px 12px; border-radius: 100px; font-size: 11px; cursor: pointer; font-weight: 600; }
+  /* DIMENSIONS */
+  .dim-options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+  .dim-option { background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: 5px; overflow: hidden; }
+  .dim-option.selected { background: var(--bg-active); border-color: var(--accent-gold); }
+  .dim-option-head { padding: 11px 14px; display: flex; align-items: flex-start; gap: 12px; cursor: pointer; user-select: none; }
+  .dim-option-check { width: 18px; height: 18px; border: 1.5px solid var(--border-strong); border-radius: 4px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+  .dim-option.selected .dim-option-check { background: var(--accent-gold); border-color: var(--accent-gold); }
+  .dim-option.selected .dim-option-check::after { content: '✓'; color: var(--text-inverse); font-size: 12px; font-weight: 700; }
+  .dim-option-body { flex: 1; }
+  .dim-option-name { font-size: 13.5px; font-weight: 500; line-height: 1.3; }
+  .dim-option-desc { font-size: 11.5px; color: var(--text-muted); font-style: italic; margin-top: 3px; line-height: 1.45; }
+  .dim-option-controls { padding: 0 14px 14px 44px; display: none; flex-direction: column; gap: 10px; }
+  .dim-option.selected .dim-option-controls { display: flex; }
+  .control-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .control-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-muted); min-width: 84px; }
+  .time-toggles { display: flex; gap: 5px; }
+  .time-pill { background: var(--bg-card); border: 1px solid var(--border-medium); color: var(--text-secondary); padding: 4px 10px; border-radius: 100px; font-size: 11px; font-weight: 500; cursor: pointer; transition: all 0.2s ease; }
+  .time-pill:hover { border-color: var(--accent-gold); }
+  .time-pill.active { background: var(--accent-gold); border-color: var(--accent-gold); color: var(--text-inverse); }
+  .intensity-bar { display: flex; gap: 4px; align-items: center; }
+  .intensity-pip { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--border-medium); cursor: pointer; background: var(--bg-card); transition: all 0.2s ease; }
+  .intensity-pip:hover { border-color: var(--accent-gold); }
+  .intensity-pip.active { background: var(--accent-rose); border-color: var(--accent-rose); }
+  .intensity-labels { display: flex; gap: 4px; font-size: 9.5px; color: var(--text-muted); margin-left: 6px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .change-toggle { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--text-secondary); cursor: pointer; user-select: none; }
+  .other-input { background: var(--bg-card); border: 1px solid var(--border-medium); border-radius: 4px; padding: 8px 12px; font-family: 'Inter', sans-serif; font-size: 13px; width: 100%; }
+  .dim-other, .dim-notes { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-subtle); }
+  .dim-other label, .dim-notes label { display: block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-muted); margin-bottom: 6px; }
+  .dim-notes textarea { background: var(--bg-card); border: 1px solid var(--border-medium); border-radius: 4px; padding: 10px 12px; font-family: 'Inter', sans-serif; font-size: 13px; width: 100%; resize: vertical; min-height: 60px; }
+  .sub-section { margin-bottom: 26px; }
+  .sub-section-title { font-family: 'Cormorant Garamond', serif; font-size: 1.18rem; font-weight: 600; margin-bottom: 4px; padding-bottom: 5px; border-bottom: 1px solid var(--border-subtle); }
+  .sub-section-desc { font-size: 12.5px; color: var(--text-secondary); margin-bottom: 14px; font-style: italic; line-height: 1.5; }
+  .sub-section-feminist { font-size: 11px; color: var(--accent-rose); margin-top: 4px; font-style: italic; }
+  /* NAV */
+  .nav { display: flex; justify-content: space-between; margin-top: 22px; gap: 14px; }
+  .btn { background: var(--bg-card); border: 1px solid var(--border-medium); color: var(--text-primary); padding: 11px 22px; border-radius: 100px; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.2s ease; }
+  .btn:hover { border-color: var(--accent-gold); color: var(--accent-gold-deep); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-primary { background: var(--accent-gold); border-color: var(--accent-gold); color: var(--text-inverse); font-weight: 600; }
+  .btn-primary:hover { background: var(--accent-gold-deep); border-color: var(--accent-gold-deep); }
+  /* SNAPSHOT */
+  .snapshot { text-align: center; }
+  .snapshot-date { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.18em; margin-bottom: 8px; }
+  .snapshot-body-wrap { display: flex; justify-content: center; margin: 24px 0; }
+  .snapshot-body-wrap svg { width: 200px; height: 320px; }
+  .snapshot-body-text { font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--text-secondary); font-size: 1.05rem; max-width: 540px; margin: 0 auto 8px; }
+  .snapshot-summary { text-align: left; margin-top: 26px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .summary-card { background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-left: 3px solid var(--accent-gold); border-radius: 4px; padding: 14px 16px; }
+  .summary-card-title { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 600; margin-bottom: 8px; line-height: 1.15; }
+  .summary-item { font-size: 12.5px; color: var(--text-secondary); margin-bottom: 5px; line-height: 1.5; }
+  .summary-item strong { color: var(--text-primary); font-weight: 600; }
+  .summary-time { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; margin-left: 4px; color: var(--text-inverse); }
+  .summary-time.pasado { background: var(--accent-plum); }
+  .summary-time.presente { background: var(--accent-gold); }
+  .summary-time.ideal { background: var(--accent-jade); }
+  .summary-fluid { display: inline-block; color: var(--accent-rose); font-size: 11px; margin-left: 4px; }
+  .summary-empty { font-style: italic; color: var(--text-muted); font-size: 12px; }
+  .snapshot-closing { margin-top: 32px; padding: 22px; background: linear-gradient(135deg, rgba(181, 137, 61, 0.07), rgba(177, 76, 102, 0.05)); border-radius: 6px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.05rem; color: var(--text-secondary); line-height: 1.5; }
+  footer { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--border-subtle); text-align: center; color: var(--text-muted); font-size: 11px; }
+  footer .divider { margin: 0 8px; color: var(--accent-gold); }
+  @media print { body { background: white; } .progress, .nav, header, .builder-axes, .axis-section { display: none; } .step { box-shadow: none; border: none; padding: 0; display: block !important; page-break-after: always; } .builder { grid-template-columns: 1fr; } }
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: var(--bg-page); }
+  ::-webkit-scrollbar-thumb { background: var(--accent-gold); border-radius: 4px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="eyebrow">Sexología clínica · Instrumento personal</div>
+    <h1>Mi <em>Expresiograma</em></h1>
+    <p class="subtitle">Una herramienta configurada por la <strong style="color: var(--accent-rose); font-weight: 600;">Dra. Abigail Canales Ibarra</strong> · Médica y Sexóloga<br>Inspirada en Álvarez-Gayou, Klein, Rubio Aurioles, Lorde, Dodson, Perel, Coral Herrera, Anzaldúa y la sexología feminista, queer y decolonial contemporánea.</p>
+  </header>
+  <div class="progress">
+    <span class="progress-label" id="progressLabel">Paso 1 de 9</span>
+    <div class="progress-track"><div class="progress-fill" id="progressFill" style="width: 11%"></div></div>
+    <div class="progress-steps" id="progressSteps"></div>
+  </div>
+  <main id="mainSteps"></main>
+  <div class="nav">
+    <button class="btn" id="prevBtn" disabled>← Anterior</button>
+    <button class="btn btn-primary" id="nextBtn">Siguiente →</button>
+  </div>
+  <footer>
+    Instrumento pedagógico-clínico · Sexología con perspectiva feminista, queer, decolonial y de derechos
+    <span class="divider">·</span>
+    La sexualidad fluye · Esta es una fotografía de un momento, no una identidad fija
+  </footer>
+</div>
+
+<script>
+// Helper: option as { l, d, a } — label, description, affirmation
+const opt = (l, d, a) => ({ l, d, a });
+
+// ============= PRIDE FLAGS =============
+const flagLib = {
+  trans: `<svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg"><path fill="#5bcffa" d="M0 0h24v3.2H0z"/><path fill="#f5abb9" d="M0 3.2h24v3.2H0z"/><path fill="#fff" d="M0 6.4h24v3.2H0z"/><path fill="#f5abb9" d="M0 9.6h24v3.2H0z"/><path fill="#5bcffa" d="M0 12.8h24v3.2H0z"/></svg>`,
+  nb: `<svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg"><path fill="#fcf434" d="M0 0h24v4H0z"/><path fill="#fff" d="M0 4h24v4H0z"/><path fill="#9c59d1" d="M0 8h24v4H0z"/><path fill="#2c2c2c" d="M0 12h24v4H0z"/></svg>`,
+  genderfluid: `<svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg"><path fill="#ff75a2" d="M0 0h24v3.2H0z"/><path fill="#fff" d="M0 3.2h24v3.2H0z"/><path fill="#be18d6" d="M0 6.4h24v3.2H0z"/><path fill="#000" d="M0 9.6h24v3.2H0z"/><path fill="#333ebd" d="M0 12.8h24v3.2H0z"/></svg>`,
+  agender: `<svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg"><path fill="#000" d="M0 0h24v3H0z"/><path fill="#bcbcbc" d="M0 3h24v3H0z"/><path fill="#fff" d="M0 6h24v2H0z"/><path fill="#b8f483" d="M0 8h24v2H0z"/><path fill="#fff" d="M0 10h24v2H0z"/><path fill="#bcbcbc" d="M0 12h24v2H0z"/><path fill="#000" d="M0 14h24v2H0z"/></svg>`,
+  bigender: `<svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg"><path fill="#c479a2" d="M0 0h24v3H0z"/><path fill="#eda5cd" d="M0 3h24v3H0z"/><path fill="#fff" d="M0 6h24v2H0z"/><path fill="#fff" d="M0 8h24v2H0z"/><path fill="#9ac7e8" d="M0 10h24v2H0z"/><path fill="#6c83cf" d="M0 12h24v2H0z"/><path fill="#3863bd" d="M0 14h24v2H0z"/></svg>`,
+  genderqueer: `<svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg"><path fill="#b57edc" d="M0 0h24v5.33H0z"/><path fill="#fff" d="M0 5.33h24v5.33H0z"/><path fill="#4a8123" d="M0 10.66h24v5.34H0z"/></svg>`,
+  intersex: `<svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="16" fill="#ffd800"/><circle cx="12" cy="8" r="4.5" fill="none" stroke="#7902aa" stroke-width="1.6"/></svg>`,
+  lesbiana: `<svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg"><path fill="#d62a00" d="M0 0h24v3.2H0z"/><path fill="#ff9b56" d="M0 3.2h24v3.2H0z"/><path fill="#fff" d="M0 6.4h24v3.2H0z"/><path fill="#d362a4" d="M0 9.6h24v3.2H0z"/><path fill="#a30262" d="M0 12.8h24v3.2H0z"/></svg>`,
+  gay: `<svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg"><path fill="#078d70" d="M0 0h24v2.66H0z"/><path fill="#26ceaa" d="M0 2.66h24v2.66H0z"/><path fill="#98e8c1" d="M0 5.32h24v2.66H0z"/><path fill="#fff" d="M0 7.98h24v2.66H0z"/><path fill="#7bade2" d="M0 10.64h24v2.66H0z"/><path fill="#5049cc" d="M0 13.3h24v2.7H0z"/></svg>`,
+  bi: `<svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg"><path fill="#d60270" d="M0 0h24v6.4H0z"/><path fill="#9b4f96" d="M0 6.4h24v3.2H0z"/><path fill="#0038a8" d="M0 9.6h24v6.4H0z"/></svg>`,
+  pan: `<svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg"><path fill="#ff218c" d="M0 0h24v5.33H0z"/><path fill="#ffd800" d="M0 5.33h24v5.33H0z"/><path fill="#21b1ff" d="M0 10.66h24v5.34H0z"/></svg>`,
+  asexual: `<svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg"><path fill="#000" d="M0 0h24v4H0z"/><path fill="#a4a4a4" d="M0 4h24v4H0z"/><path fill="#fff" d="M0 8h24v4H0z"/><path fill="#810081" d="M0 12h24v4H0z"/></svg>`,
+  demisexual: `<svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg"><path fill="#fff" d="M0 0h24v6H0z"/><path fill="#810081" d="M0 6h24v4H0z"/><path fill="#a4a4a4" d="M0 10h24v6H0z"/><path fill="#000" d="M0 0l8 8-8 8z"/></svg>`,
+  aromantic: `<svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg"><path fill="#3aa63f" d="M0 0h24v3.2H0z"/><path fill="#a4cd39" d="M0 3.2h24v3.2H0z"/><path fill="#fff" d="M0 6.4h24v3.2H0z"/><path fill="#a4a4a4" d="M0 9.6h24v3.2H0z"/><path fill="#000" d="M0 12.8h24v3.2H0z"/></svg>`,
+  poliamor: `<svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg"><path fill="#0000ff" d="M0 0h24v5.33H0z"/><path fill="#ff0000" d="M0 5.33h24v5.33H0z"/><path fill="#000" d="M0 10.66h24v5.34H0z"/><text x="12" y="12" text-anchor="middle" fill="#ffd700" font-size="9" font-family="serif" font-weight="bold">π</text></svg>`,
+  bdsm: `<svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg"><path fill="#000" d="M0 0h24v2.66H0z"/><path fill="#3399ff" d="M0 2.66h24v2.66H0z"/><path fill="#000" d="M0 5.32h24v2.66H0z"/><path fill="#fff" d="M0 7.98h24v2.66H0z"/><path fill="#000" d="M0 10.64h24v2.66H0z"/><path fill="#3399ff" d="M0 13.3h24v2.7H0z"/><circle cx="12" cy="8" r="2" fill="#cc0000"/></svg>`,
+  twospirit: `<svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg"><path fill="#e74c3c" d="M0 0h24v2.66H0z"/><path fill="#f39c12" d="M0 2.66h24v2.66H0z"/><path fill="#f1c40f" d="M0 5.32h24v2.66H0z"/><path fill="#27ae60" d="M0 7.98h24v2.66H0z"/><path fill="#3498db" d="M0 10.64h24v2.66H0z"/><path fill="#9b59b6" d="M0 13.3h24v2.7H0z"/><circle cx="12" cy="8" r="2.5" fill="#fff" stroke="#2c3e50" stroke-width="0.6"/></svg>`,
+};
+
+// Map option labels (lowercase, exact) to flag keys
+const flagFor = {
+  'mujer trans': 'trans', 'hombre trans': 'trans',
+  'persona no binaria': 'nb', 'género fluido': 'genderfluid',
+  'agénero': 'agender', 'bigénero': 'bigender', 'genderqueer': 'genderqueer',
+  'two-spirit': 'twospirit',
+  'lesbiana': 'lesbiana', 'gay': 'gay',
+  'bisexual': 'bi', 'pansexual': 'pan',
+  'asexual': 'asexual', 'demisexual': 'demisexual',
+  'birromántica': 'bi', 'panromántica': 'pan',
+  'arromántica': 'aromantic', 'demirromántica': 'demisexual',
+  'poliamor jerárquico': 'poliamor', 'poliamor no jerárquico': 'poliamor',
+  'BDSM en general': 'bdsm',
+  'configuración íntima: variación intersex': 'intersex',
+  'asignade intersex al nacer': 'intersex'
+};
+
+// ============= BODY AXES =============
+const bodyAxes = [
+  {
+    id: 'corporalidad', title: 'Corporalidad básica', open: true,
+    chips: [
+      { key: 'talla', label: 'Talla', type: 'single', default: 'medie',
+        options: [
+          { v: 'muy-delgade', l: 'Muy delgade' },
+          { v: 'delgade', l: 'Delgade' },
+          { v: 'medie', l: 'Medie' },
+          { v: 'robuste', l: 'Cuerpo robuste / mediano-grande', d: 'Talla intermedia-grande sin reclamación política específica' },
+          { v: 'gorde', l: 'Cuerpo grande / gorde', d: '"Gorde" es término reclamado por el movimiento de liberación gorda; "cuerpo grande" lo nombra sin reclamación' },
+          { v: 'super-gorde', l: 'Cuerpo muy grande / super-gorde', d: 'Talla mayor; ambos términos disponibles según resonancia personal' }
+        ]},
+      { key: 'piel', label: 'Tono de piel (gradiente continuo)', type: 'slider', default: 50, desc: 'Slider continuo en lugar de presets discretos: decisión política para no esencializar la raza en categorías cerradas' },
+      { key: 'estatura', label: 'Estatura', type: 'single', default: 'promedio', textOnly: true,
+        options: [
+          { v: 'muy-baja', l: 'Muy baja', d: 'Visibiliza personas con acondroplasia, enanismo, talla pequeña' },
+          { v: 'baja', l: 'Baja' },
+          { v: 'promedio', l: 'Promedio' },
+          { v: 'alta', l: 'Alta' },
+          { v: 'muy-alta', l: 'Muy alta' }
+        ]}
+    ]
+  },
+  {
+    id: 'pecho-vello', title: 'Pecho y vello facial', open: false,
+    chips: [
+      { key: 'pecho', label: 'Marcador de pecho', type: 'single', default: 'neutro',
+        options: [
+          { v: 'tejido', l: 'Tejido mamario visible', d: 'Pecho con tejido mamario visible, en cualquier cuerpo que lo habite' },
+          { v: 'plano', l: 'Pecho plano', d: 'Sin tejido mamario visible' },
+          { v: 'top-scars', l: 'Cicatrices de cirugía top visibles', d: 'Marcas quirúrgicas de masculinización torácica; visibles en hombres trans y personas no binarias post-cirugía' },
+          { v: 'binder', l: 'Binder visible', d: 'Prenda compresora del pecho usada principalmente por personas trans masculinas y no binarias' },
+          { v: 'neutro', l: 'Sin marcador específico', d: 'Silueta neutral, sin asignación visual al pecho' }
+        ]},
+      { key: 'vello-facial', label: 'Vello facial visible', type: 'toggle', default: false, desc: 'Independiente de identidad: cualquier cuerpo puede tener vello facial' }
+    ]
+  },
+  {
+    id: 'pelo', title: 'Pelo', open: false,
+    chips: [
+      { key: 'pelo-forma', label: 'Forma del pelo', type: 'single', default: 'medio',
+        options: [
+          { v: 'largo', l: 'Largo' }, { v: 'medio', l: 'Medio' }, { v: 'corto', l: 'Corto' },
+          { v: 'rapado', l: 'Rapado' },
+          { v: 'afro', l: 'Afro', d: 'Pelo crespo/rizado de raíz africana, llevado en su textura natural' },
+          { v: 'trenzas', l: 'Trenzas' },
+          { v: 'calva', l: 'Calva / sin pelo' }
+        ]},
+      { key: 'cobertura-cabeza', label: 'Cobertura de cabeza', type: 'single', default: 'ninguna', textOnly: true,
+        options: [
+          { v: 'ninguna', l: 'Ninguna' },
+          { v: 'turbante', l: 'Turbante' },
+          { v: 'hijab', l: 'Hijab', d: 'Pañuelo musulmán' },
+          { v: 'kipa', l: 'Kipá', d: 'Tradición judía' },
+          { v: 'rebozo', l: 'Rebozo / pañuelo cultural' },
+          { v: 'mascada', l: 'Mascada / pañuelo' },
+          { v: 'gorra-sombrero', l: 'Gorra / sombrero como parte de mi identidad' }
+        ]},
+      { key: 'estilo-pelo-extra', label: 'Estilo extendido de pelo', type: 'single', default: 'sin-especificar', textOnly: true,
+        options: [
+          { v: 'sin-especificar', l: 'Sin especificar' },
+          { v: 'locs', l: 'Locs / dreads', d: 'Pelo en tirabuzones permanentes; estética con raíces afrodescendientes y rastafari' },
+          { v: 'box-braids', l: 'Box braids', d: 'Trenzas cuadradas; tradición afro' },
+          { v: 'cornrows', l: 'Cornrows', d: 'Trenzas pegadas al cráneo' },
+          { v: 'twists', l: 'Twists', d: 'Mechones torcidos' },
+          { v: 'mohawk', l: 'Mohawk / cresta' },
+          { v: 'undercut', l: 'Undercut' },
+          { v: 'permanente', l: 'Pelo con permanente / químicamente alterado' }
+        ]},
+      { key: 'pelo-color', label: 'Color del pelo', type: 'single', default: 'castanio-oscuro',
+        options: [
+          { v: 'castanio-claro', l: 'Castaño claro', c: '#8a5a2c' },
+          { v: 'castanio-oscuro', l: 'Castaño oscuro', c: '#3a2415' },
+          { v: 'negro', l: 'Negro', c: '#1a1009' },
+          { v: 'rubio', l: 'Rubio', c: '#c9a05a' },
+          { v: 'pelirrojo', l: 'Pelirrojo', c: '#a44a25' },
+          { v: 'canoso', l: 'Canoso', c: '#9a9a9a' },
+          { v: 'coloreado', l: 'Coloreado', c: '#a04880', d: 'Tonos no naturales: rosa, azul, violeta, etc.' }
+        ]}
+    ]
+  },
+  {
+    id: 'movilidad', title: 'Movilidad y extremidades', open: false,
+    chips: [
+      { key: 'movilidad', label: 'Ayudas de movilidad', type: 'single', default: 'ninguna',
+        options: [
+          { v: 'ninguna', l: 'Ninguna' },
+          { v: 'silla', l: 'Silla de ruedas', d: 'Manual o eléctrica' },
+          { v: 'muletas', l: 'Muletas', d: 'Apoyos axilares o de antebrazo' },
+          { v: 'baston', l: 'Bastón', d: 'Apoyo unilateral para caminar' }
+        ]},
+      { key: 'extremidades', label: 'Diferencias de extremidades', type: 'single', default: 'ninguna',
+        options: [
+          { v: 'ninguna', l: 'Ninguna' },
+          { v: 'sup-d', l: 'Superior derecha parcial', d: 'La extremidad existe parcialmente, no es ausencia total' },
+          { v: 'sup-i', l: 'Superior izquierda parcial' },
+          { v: 'inf-d', l: 'Inferior derecha parcial' },
+          { v: 'inf-i', l: 'Inferior izquierda parcial' }
+        ]}
+    ]
+  },
+  {
+    id: 'ciclo-vital', title: 'Ciclo vital y reproductivo', open: false,
+    chips: [
+      { key: 'embarazo', label: 'Embarazo / barriga gestante visible', type: 'toggle', default: false, desc: 'La sexualidad durante el embarazo es terreno clínico legítimo y frecuentemente borrado' },
+      { key: 'lactancia', label: 'En lactancia', type: 'toggle', default: false, textOnly: true, desc: 'Etapa con corporalidad sexual específica (cambios de pecho, hormonas, deseo)' },
+      { key: 'canas', label: 'Canas visibles', type: 'toggle', default: false },
+      { key: 'arrugas', label: 'Arrugas y marcas de edad visibles', type: 'toggle', default: false, textOnly: true, desc: 'Visibilizar cuerpos mayores en el mapa erótico contra el ageísmo erótico (Lynn Segal)' }
+    ]
+  },
+  {
+    id: 'sensorialidad', title: 'Sensorialidad', open: false,
+    chips: [
+      { key: 'baston-blanco', label: 'Uso bastón blanco (baja visión / ceguera)', type: 'toggle', default: false, desc: 'Bastón identificador internacional —blanco con franja roja en algunos países—' },
+      { key: 'audifonos', label: 'Audífonos visibles', type: 'toggle', default: false, textOnly: true },
+      { key: 'lengua-senas', label: 'Uso lengua de señas como práctica corporal cotidiana', type: 'toggle', default: false, textOnly: true, desc: 'Lengua visual-gestual usada por comunidades Sordas; afecta cómo se vive y comunica la sexualidad' }
+    ]
+  },
+  {
+    id: 'vellosidad', title: 'Vellosidad corporal', open: false,
+    chips: [
+      { key: 'vello-corporal', label: 'Vellosidad corporal', type: 'single', default: 'no-especificar', textOnly: true,
+        options: [
+          { v: 'depilade', l: 'Depilade' },
+          { v: 'parcial', l: 'Vellosidad parcial' },
+          { v: 'visible', l: 'Vello corporal visible', d: 'Eje políticamente cargado: mujeres con vello facial/corporal, cuerpos racializados con vello más visible, etc.' },
+          { v: 'no-especificar', l: 'Prefiero no especificar' }
+        ]}
+    ]
+  },
+  {
+    id: 'otros', title: 'Otros marcadores corporales', open: false,
+    chips: [
+      { key: 'tatuajes', label: 'Tatuajes visibles', type: 'toggle', default: false, textOnly: true },
+      { key: 'piercings', label: 'Piercings visibles', type: 'toggle', default: false, textOnly: true },
+      { key: 'ostomia', label: 'Ostomía visible', type: 'toggle', default: false, textOnly: true, desc: 'Derivación quirúrgica que evacúa contenido intestinal o urinario al exterior, frecuentemente con bolsa visible' },
+      { key: 'cicatrices', label: 'Otras cicatrices visibles', type: 'toggle', default: false, textOnly: true }
+    ]
+  },
+  {
+    id: 'cambio', title: 'Cuerpo en cambio', open: false,
+    chips: [
+      { key: 'en-cambio', label: 'Mi cuerpo está en cambio activo ahora', type: 'toggle', default: false, textOnly: true, desc: 'Transición de género, postparto, recuperación post-quirúrgica, postcáncer, peri/menopausia, climaterio masculino, etc. Aparecerá como flag de fluidez en tu snapshot.' }
+    ]
+  }
+];
+
+// ============= DIMENSIONS =============
+const dimensions = [
+  {
+    id: 1, key: 'identidad',
+    title: 'Identidad de género',
+    desc: 'Quién soy en términos de género —más allá de lo que me asignaron al nacer—. Marca las que te identifiquen, en cualquier combinación.',
+    fluidityNote: 'La identidad de género puede cambiar a lo largo de la vida. Marca cómo te sientes ahora; puedes volver a hacer este instrumento en otro momento.',
+    options: [
+      opt('mujer cis', 'Persona que se identifica como mujer y fue asignada como tal al nacer'),
+      opt('hombre cis', 'Persona que se identifica como hombre y fue asignado como tal al nacer'),
+      opt('mujer trans', 'Persona que se identifica como mujer pero fue asignada otra cosa al nacer', 'Tu identidad es válida tal como la nombras. La OMS sacó las identidades trans del listado de trastornos mentales en 2018 (CIE-11).'),
+      opt('hombre trans', 'Persona que se identifica como hombre pero fue asignado otra cosa al nacer', 'Tu identidad es válida tal como la nombras. No requiere validación médica para serlo.'),
+      opt('persona no binaria', 'Identidad fuera del binario hombre-mujer', 'Identidad legítima reconocida internacionalmente. El binario no es la única forma humana de existir.'),
+      opt('género fluido', 'Identidad que cambia a lo largo del tiempo entre distintos puntos del espectro'),
+      opt('agénero', 'Sin identidad de género; se vive sin pertenencia a categoría'),
+      opt('bigénero', 'Identidad simultánea o alternada en dos géneros'),
+      opt('demigirl', 'Identidad parcialmente femenina, no totalmente'),
+      opt('demiboy', 'Identidad parcialmente masculina, no totalmente'),
+      opt('neutrois', 'Identidad de género neutra, distinta de la ausencia (agénero)'),
+      opt('genderqueer', 'Identidad que rechaza o trasciende las normas de género'),
+      opt('two-spirit', 'Identidad sexogenérica de algunos pueblos originarios de Norteamérica; integra dimensiones espirituales, sociales y de género'),
+      opt('muxe', 'Tercera categoría de género en la cultura zapoteca de Oaxaca, México'),
+      opt('machi', 'Persona con rol espiritual y de género no normativo en la tradición mapuche'),
+      opt('hijra (u otra identidad cultural del Sur Global)', 'Categoría sexogenérica del sur de Asia con tradición milenaria; espacio para otras identidades culturales propias'),
+      opt('género expansivo', 'Uso mexicano y latinoamericano contemporáneo para identidades fuera del binario sin necesariamente identificarse con "no binarie"'),
+      opt('género no conforme', 'No me siento conforme con ninguna categoría de género, sin necesariamente nombrarme con etiqueta nueva'),
+      opt('disidente sexogenérica / cuir sin etiqueta', 'Rechazo deliberado de las categorías occidentales para nombrarme'),
+      opt('joto / puto (reapropiado)', 'Términos peyorativos hacia hombres con sexualidad disidente, reapropiados políticamente en activismo mexicano contemporáneo', 'La reapropiación es acto político de quien la elige; no obligatoria.'),
+      opt('marimacha (reapropiado)', 'Término peyorativo hacia mujeres masculinas o lesbianas, reapropiado políticamente en activismo latinoamericano contemporáneo', 'La reapropiación es acto político de quien la elige; no obligatoria.'),
+      opt('tortillera (reapropiado)', 'Término peyorativo hacia mujeres lesbianas, reapropiado políticamente en activismo latinoamericano contemporáneo', 'La reapropiación es acto político de quien la elige; no obligatoria.'),
+      opt('cuestionante / explorando', 'En proceso de identificarse, sin nombre fijo todavía', 'El no saber aún es estado válido. La identidad puede tomar tiempo.')
+    ],
+    temporal: true, intensity: false, allowOther: true, notes: true
+  },
+  {
+    id: 2, key: 'corporalidad',
+    title: 'Sexo asignado y corporalidad sexual',
+    desc: 'Tu corporalidad sexual: lo que te asignaron al nacer, lo que tu cuerpo es ahora, las trayectorias hormonales o quirúrgicas. Toda esta información es privada y queda solo en este instrumento.',
+    fluidityNote: 'La corporalidad sexual es una de las dimensiones que más cambia con el tiempo en personas trans, intersex y post-quirúrgicas.',
+    options: [
+      opt('asignade femenina al nacer (AFAB)', 'Siglas en inglés: Assigned Female At Birth'),
+      opt('asignade masculino al nacer (AMAB)', 'Siglas en inglés: Assigned Male At Birth'),
+      opt('asignade intersex al nacer', 'Variación biológica reconocida al nacer'),
+      opt('configuración íntima: vulva', 'Anatomía vulvar como configuración íntima actual'),
+      opt('configuración íntima: pene', 'Anatomía con pene como configuración íntima actual'),
+      opt('configuración íntima: variación intersex', 'Anatomía con variación intersex; existen al menos 40 variantes documentadas', 'Variación natural, no patología. Las cirugías "normalizadoras" en infancia sin consentimiento son violación de DD.HH. según ONU.'),
+      opt('configuración íntima: combinación / post-quirúrgica', 'Configuración modificada quirúrgicamente o combinada', 'Tu corporalidad post-quirúrgica es completa, legítima, suficiente.'),
+      opt('sin hormonización', 'Sin uso de hormonas exógenas'),
+      opt('hormonización feminizante', 'Estrógenos y/o antiandrógenos'),
+      opt('hormonización masculinizante', 'Testosterona'),
+      opt('bloqueadores hormonales', 'Pausa de la pubertad'),
+      opt('cirugía top realizada', 'Masculinización o feminización torácica'),
+      opt('cirugía bottom realizada', 'Cirugías genitales de afirmación'),
+      opt('otras cirugías de afirmación', 'Por ejemplo facial, depilación láser permanente, etc.'),
+      opt('prefiero no especificar', 'Respuesta legítima en cualquier ítem')
+    ],
+    temporal: false, intensity: false, allowOther: true, notes: true
+  },
+  {
+    id: 3, key: 'atraccion',
+    title: 'Atracción',
+    desc: 'Hacia dónde se dirige tu deseo. Tres dimensiones que pueden o no coincidir entre sí: atracción sexual, romántica y estética.',
+    fluidityNote: 'La atracción es de las dimensiones más fluidas. Pueden cambiar el objeto, la intensidad y los tipos a lo largo de la vida.',
+    subSections: [
+      { title: 'Atracción sexual', desc: 'Hacia quiénes sientes deseo erótico-sexual.', key: 'sexual',
+        options: [
+          opt('heterosexual', 'Atracción primaria hacia personas del género distinto en el binario'),
+          opt('lesbiana', 'Mujer atraída por mujeres'),
+          opt('gay', 'Hombre atraído por hombres; también usado más ampliamente para diversidad sexual masculina y femenina'),
+          opt('bisexual', 'Atracción hacia más de un género, no necesariamente con la misma intensidad ni al mismo tiempo', 'Identidad estable, no fase ni transición a otra cosa. La bifobia desde dentro y fuera del movimiento LGBT es real y se desmonta.'),
+          opt('pansexual', 'Atracción independientemente del género de la persona', 'Identidad legítima reconocida por la sexología contemporánea.'),
+          opt('omnisexual', 'Atracción hacia todos los géneros, con preferencias variables'),
+          opt('polisexual', 'Atracción hacia múltiples géneros pero no necesariamente todos'),
+          opt('asexual', 'Sin o muy poca atracción sexual; espectro amplio', 'Identidad legítima reconocida por la sexología contemporánea. NO es "falta de deseo" ni problema clínico que tratar.'),
+          opt('gris-asexual', 'Entre asexualidad y sexualidad; atracción rara o de baja intensidad', 'Identidad espectral legítima dentro del paraguas asexual.'),
+          opt('demisexual', 'Atracción solo después de un vínculo emocional profundo', 'Patrón identitario válido, no inseguridad ni "falta de soltura".'),
+          opt('fraysexual', 'Atracción intensa al inicio que se desvanece con la cercanía emocional'),
+          opt('reciprosexual', 'Atracción solo cuando hay reciprocidad confirmada'),
+          opt('skoliosexual', 'Atracción específica hacia personas no binarias o trans'),
+          opt('cuestionante / explorando', 'En proceso, sin nombre fijo')
+        ]},
+      { title: 'Atracción romántica', desc: 'Hacia quiénes sientes deseo romántico —puede ser igual o distinto de la sexual—.', key: 'romantica',
+        options: [
+          opt('heterorromántica', 'Atracción romántica hacia personas del género distinto'),
+          opt('homorromántica', 'Atracción romántica hacia personas del mismo género'),
+          opt('birromántica', 'Atracción romántica hacia más de un género'),
+          opt('panromántica', 'Atracción romántica independientemente del género'),
+          opt('arromántica', 'Sin o muy poca atracción romántica; espectro', 'Identidad legítima. NO es frialdad emocional ni incapacidad de amar; es otro modo de vincularse.'),
+          opt('demirromántica', 'Atracción romántica solo después de vínculo emocional profundo', 'Patrón identitario válido dentro del espectro romántico.'),
+          opt('cuestionante / explorando', 'En proceso, sin nombre fijo')
+        ]},
+      { title: 'Atracción estética', desc: 'Hacia quiénes sientes admiración estética sin necesariamente desear sexual o románticamente.', key: 'estetica',
+        options: [
+          opt('hacia mujeres', ''),
+          opt('hacia hombres', ''),
+          opt('hacia personas no binarias', ''),
+          opt('hacia toda la diversidad humana', 'Apreciación estética amplia, sin orientación específica'),
+          opt('no aplica para mí', 'No experimento atracción estética claramente diferenciada')
+        ]}
+    ],
+    temporal: true, intensity: true, allowOther: true, notes: true
+  },
+  {
+    id: 4, key: 'practica',
+    title: 'Práctica sexual',
+    desc: 'Qué haces. Organizado en cinco familias —desde lo autoerótico hasta lo más allá del orgasmo— deliberadamente descentrando la penetración como organizador de la sexualidad.',
+    fluidityNote: 'La sexología feminista lleva décadas desmontando el coitocentrismo. Anne Koedt (1970), Shere Hite, Audre Lorde, Betty Dodson, Esther Perel, Coral Herrera Gómez y Emily Nagoski han propuesto modelos de placer no centrados en la penetración. Esta sección recoge esa tradición.',
+    subSections: [
+      {
+        title: 'A · Prácticas autoeróticas',
+        desc: 'Lo que hago con mi cuerpo, en soledad. Betty Dodson llamó a la masturbación "el corazón del feminismo sexual": fundamento de autoconocimiento y autonomía erótica.',
+        key: 'autoerotica',
+        options: [
+          opt('masturbación / autoerotismo', 'Estimulación de los propios genitales o cuerpo con fines de placer, exploración o autoconocimiento'),
+          opt('fantasías sexuales', 'Construcciones mentales eróticas voluntarias; el espacio simbólico libre del deseo'),
+          opt('sueños eróticos', 'Manifestaciones eróticas durante el sueño REM, involuntarias'),
+          opt('auto-tantra / respiración consciente solo', 'Prácticas de respiración y energía erótica en solitario'),
+          opt('auto-mirada erótica', 'Reconocimiento del propio cuerpo en clave erótica frente al espejo (Annie Sprinkle, Betty Dodson)')
+        ]
+      },
+      {
+        title: 'B · Cuerpo entero (no genitalizadas)',
+        desc: 'Prácticas eróticas que no se centran en los genitales. Reivindican la piel y el cuerpo entero como órganos eróticos —corrigen el coitocentrismo patriarcal—.',
+        key: 'cuerpo-entero',
+        options: [
+          opt('caricia erótica', 'Contacto cutáneo con intención sensual sin necesariamente derivar en genitalidad'),
+          opt('beso erótico', 'Contacto labial/lingual con intención erótica, distinto del beso afectivo'),
+          opt('abrazo erótico prolongado', 'Contacto envolvente sostenido sin objetivo coital'),
+          opt('mirada sostenida (eye-gazing)', 'Práctica de mirada continua a otra persona como acto erótico —raíces tántricas, propuesta contemporánea de Esther Perel y otras—'),
+          opt('contacto piel con piel sin objetivo orgásmico', 'Práctica desgenitalizada con valor erótico en sí mismo'),
+          opt('respiración compartida', 'Sincronización respiratoria como práctica erótica'),
+          opt('voz y sonido erótico', 'Gemidos, palabras, susurros, lectura erótica en voz alta'),
+          opt('slow sex / sexo lento e intencional', 'Práctica desacelerada con foco en presencia (Diana Richardson, Esther Perel)'),
+          opt('sexualidad de presencia', 'Estar erótico sin "hacer" sexualidad —cualidad atencional, no práctica específica—'),
+          opt('masaje erótico', 'Tocar al otro/a/e con intención sensual sin necesariamente buscar orgasmo')
+        ]
+      },
+      {
+        title: 'C · Estimulación específica (no penetrativa)',
+        desc: 'Estimulación de zonas erógenas específicas sin penetración. Anne Koedt en "El mito del orgasmo vaginal" (1970) demostró que el placer femenino es primariamente clitoriano, no penetrativo.',
+        key: 'estimulacion-especifica',
+        options: [
+          opt('estimulación clitoriana específica', 'El clítoris tiene 8000 terminaciones nerviosas (más del doble que el pene); órgano del placer en personas con vulva'),
+          opt('estimulación prostática', 'La próstata es altamente erógena; estimulación externa o interna'),
+          opt('estimulación de pezones / pecho', 'Zona erógena en cualquier cuerpo, frecuentemente subexplorada'),
+          opt('cunnilingus', 'Sexo oral receptivo en vulva'),
+          opt('felación', 'Sexo oral receptivo en pene'),
+          opt('anilingus', 'Sexo oral receptivo en ano'),
+          opt('estimulación anal externa', 'Sin penetración'),
+          opt('frotamiento corporal mutuo', 'Incluye tribadismo (entre vulvas) y frottage consensuado entre cuerpos'),
+          opt('coito intercrural', 'Estimulación entre los muslos cerrados de la pareja, sin penetración')
+        ]
+      },
+      {
+        title: 'D · Penetración',
+        desc: 'Cuando la penetración es parte del repertorio. Una de las prácticas posibles, no THE práctica.',
+        key: 'penetracion',
+        options: [
+          opt('penetración vaginal receptiva (bottom)', 'Recibir penetración vaginal. "Bottom" es vocabulario queer alternativo no anatómicamente cargado.'),
+          opt('penetración vaginal insertiva (top)', 'Penetrar la vagina de otra persona. "Top" es vocabulario queer alternativo.'),
+          opt('penetración anal receptiva (bottom)', 'Recibir penetración anal'),
+          opt('penetración anal insertiva (top)', 'Penetrar el ano de otra persona'),
+          opt('vers / alterno', 'Hago top y bottom según la situación, la pareja o el momento. Vocabulario queer que escapa al rol fijo.'),
+          opt('switch (en dinámicas de poder)', 'Alterno entre dominación y sumisión consensuadas; vocabulario kink/BDSM.'),
+          opt('penetración digital', 'Con dedos'),
+          opt('penetración con juguete', 'Con dildo, vibrador, plug, arnés, etc.')
+        ]
+      },
+      {
+        title: 'E · Más allá del orgasmo',
+        desc: 'Prácticas que problematizan el orgasmo como meta única de la sexualidad. Desplazan el modelo de excitación-meseta-orgasmo (Masters & Johnson, 1966) hacia experiencias más amplias.',
+        key: 'mas-alla',
+        options: [
+          opt('edging / detener-retomar', 'Postergar el orgasmo intencionalmente para amplificar la experiencia'),
+          opt('sexualidad sin orgasmo como meta', 'Práctica que no busca el clímax como objetivo', 'Práctica legítima reconocida; el orgasmo no es la meta única de la sexualidad.'),
+          opt('orgasmos múltiples', 'Sucesivos en una misma sesión'),
+          opt('orgasmo expandido / corporal completo', 'Propuesta tántrica contemporánea: orgasmo no localizado genitalmente'),
+          opt('tantra de pareja', 'Sexualidad consciente con base en tradiciones tántricas y reapropiaciones contemporáneas'),
+          opt('karezza', 'Sexualidad coital sin eyaculación ni clímax (Alice Bunker Stockham, 1896 —tradición sexológica feminista temprana—)')
+        ]
+      }
+    ],
+    temporal: true, intensity: true, allowOther: true, notes: true
+  },
+  {
+    id: 5, key: 'vinculo',
+    title: 'Estructura vincular',
+    desc: 'Cómo organizas —o quisieras organizar— tus relaciones eróticas y afectivas.',
+    fluidityNote: 'Las estructuras vinculares cambian con la vida. Lo monogamo y lo no-monogamo son configuraciones, no esencias (Brigitte Vasallo, Coral Herrera).',
+    options: [
+      opt('monogamia', 'Exclusividad erótica y romántica con una sola persona a la vez'),
+      opt('monogamia serial', 'Exclusividad con una persona a la vez, en sucesión a lo largo de la vida'),
+      opt('soltería elegida', 'Vivir sin pareja como elección política o personal sostenida', 'Proyecto político-personal sostenido, no carencia. La soltería es una configuración vincular legítima.'),
+      opt('pareja abierta', 'Pareja primaria con apertura erótica explícitamente acordada'),
+      opt('poliamor jerárquico', 'Múltiples vínculos con jerarquía explícita —vínculo primario, secundario, etc.—', 'Configuración legítima cuando es honesta y consensuada por todes.'),
+      opt('poliamor no jerárquico', 'Múltiples vínculos sin jerarquía explícita; cada vínculo se valora en su propia lógica', 'Configuración legítima reconocida por la sexología afirmativa contemporánea.'),
+      opt('anarquía relacional', 'Rechazo a categorías relacionales fijas; cada vínculo se define en sus propios términos sin importar si encaja en "pareja"/"amistad"/"familia"', 'Configuración legítima reconocida; rechaza la jerarquía amor romántico > amistad > otros vínculos como construcción cultural.'),
+      opt('swinging / intercambio', 'Parejas estables que consensúan intercambios eróticos con otras parejas'),
+      opt('trío estable', 'Tres personas como unidad relacional sostenida (a veces llamado "trouple")'),
+      opt('red vincular', 'Múltiples vínculos interconectados, donde las personas pueden conocerse entre sí'),
+      opt('vínculos queer-platónicos', 'Vínculos profundos no sexuales/románticos que no encajan en "amistad" convencional'),
+      opt('vínculos sin definir / fluidos', 'Sin etiqueta fija; el vínculo se va negociando'),
+      opt('en exploración', 'Probando configuraciones, sin marca estable')
+    ],
+    temporal: true, intensity: false, allowOther: true, notes: true
+  },
+  {
+    id: 6, key: 'variantes',
+    title: 'Variantes consensuadas',
+    desc: 'Qué amplía o singulariza tu repertorio erótico. Todas estas prácticas suponen consentimiento explícito entre adultes (principios SSC: Sano, Seguro y Consensuado, o RACK: Riesgo Asumido y Conscientemente Conocido).',
+    fluidityNote: 'Las variantes pueden estar presentes en una etapa de la vida y no en otra. "Explorando" es respuesta legítima.',
+    options: [
+      opt('sin variantes específicas / vainilla', 'Sexualidad sin prácticas no convencionales; "vainilla" no es peyorativo, es descriptivo', 'Sin connotación negativa: tu sexualidad sin variantes específicas es plenamente legítima, completa y suficiente.'),
+      opt('BDSM en general', 'Bondage, Disciplina, Dominación, Sumisión, Sadismo, Masoquismo —prácticas eróticas consensuadas con dinámicas de poder—', 'La OMS sacó las prácticas BDSM consensuadas del listado de trastornos mentales en 2018 (CIE-11). Coreografía erótica del poder, no violencia.'),
+      opt('bondage', 'Uso erótico de ataduras (cuerda, cuero, cinta, etc.)'),
+      opt('disciplina', 'Dinámicas de orden, reglas y obediencia consensuadas'),
+      opt('dominación', 'Rol que toma el control en la dinámica de poder consensuada'),
+      opt('sumisión', 'Rol que cede el control en la dinámica de poder consensuada'),
+      opt('sadismo erótico (consensuado)', 'Placer al dar intensidad física consensuada'),
+      opt('masoquismo erótico (consensuado)', 'Placer al recibir intensidad física consensuada'),
+      opt('fetichismo (objetos, materiales, partes corporales)', 'Atracción intensa hacia objetos, materiales o partes corporales como elemento clave del deseo', 'Solo es problemático clínicamente si reemplaza por completo el vínculo erótico humano consensuado o causa malestar.'),
+      opt('roleplay', 'Juego con roles, personajes o escenarios eróticos'),
+      opt('edge play', 'Prácticas en el límite del riesgo consensuado (asfixia controlada, fuego, cuchillos, etc.) —requiere experiencia y formación—'),
+      opt('petplay', 'Roleplay con dinámica humano/mascota entre adultes'),
+      opt('ageplay (entre adultes)', 'Roleplay con dinámicas de edad ficticias entre personas adultas —siempre adultes—'),
+      opt('voyeurismo consensuado', 'Placer al observar con consentimiento explícito de quien es observade —se diferencia tajantemente del voyeurismo no consensuado, que es delito—'),
+      opt('exhibicionismo consensuado', 'Placer al ser observade con consentimiento de quien observa —distinto de la exhibición no consensuada en espacio público, que es violencia sexual—'),
+      opt('urofilia / klismafilia / coprofilia (consensuadas)', 'Interés erótico en orina, enemas o heces respectivamente; entre adultes consintientes son kinks legítimos con consideraciones de higiene'),
+      opt('explorando / curiosa-curioso', 'En proceso de descubrir qué resuena')
+    ],
+    temporal: true, intensity: true, allowOther: true, notes: true
+  },
+  {
+    id: 7, key: 'mediaciones',
+    title: 'Mediaciones y contextos',
+    desc: 'Qué tecnologías, espacios o herramientas median tu sexualidad.',
+    fluidityNote: 'Las mediaciones cambian con el acceso a tecnología, geografía y momento de vida. La sexualidad digital es legítima como cualquier otra.',
+    options: [
+      opt('sexo presencial', 'Encuentro físico con otra persona'),
+      opt('cibersexo (videollamada, VR)', 'Encuentro erótico mediado por tecnología en tiempo real'),
+      opt('sexting', 'Intercambio digital consensuado de mensajes, imágenes o videos eróticos pactados (la difusión sin consentimiento es violencia digital, NO sexting)'),
+      opt('juguetes eróticos', 'Vibradores, dildos, plugs, anillos, succionadores de aire, arneses, etc.'),
+      opt('contenido erótico (literatura, audio, visual)', 'Pornografía, literatura erótica, audio-erotismo, etc.'),
+      opt('clubes / espacios eróticos', 'Lugares físicos específicos: clubs swinger, dungeons BDSM, fiestas eróticas privadas'),
+      opt('tantrismo / sexualidad consciente', 'Tradición milenaria con reapropiaciones contemporáneas que privilegian presencia y energía sobre orgasmo'),
+      opt('trabajo sexual (como cliente)', 'Pago por servicios eróticos consensuados'),
+      opt('trabajo sexual (como trabajadore)', 'Ofrecer servicios eróticos como actividad económica'),
+      opt('cam work / contenido erótico en vivo', 'Trabajo sexual digital sincrónico —videollamadas eróticas pagadas, transmisiones en plataformas específicas—'),
+      opt('contenido erótico autoproducido (OnlyFans, plataformas similares)', 'Trabajo sexual digital asincrónico —fotografías y videos en plataformas de suscripción—'),
+      opt('sugar dating / arreglos económico-afectivos', 'Vínculos con componente económico explícito, distintos del trabajo sexual transaccional'),
+      opt('apps de citas y encuentros (Tinder, Grindr, Hinge, Feeld, etc.)', 'Mediación tecnológica para encontrar vínculos eróticos / románticos'),
+      opt('comunidades en línea / foros eróticos', 'Espacios digitales de socialización erótica no necesariamente comerciales'),
+      opt('sexualidad mediada por sustancias', 'En marco consciente; "chemsex" cuando aplica —requiere atención específica de reducción de daños—'),
+      opt('ninguna mediación particular', 'Sexualidad sin tecnologías ni herramientas específicas')
+    ],
+    temporal: true, intensity: true, allowOther: true, notes: true
+  },
+  {
+    id: 8, key: 'salud-reproductiva',
+    title: 'Salud sexual y reproductiva',
+    desc: 'Tu trayectoria reproductiva, anticonceptiva y de atención clínica. Eje feminista fundamental que la sexología clásica suele esquivar. Toda esta información es privada.',
+    fluidityNote: 'La salud sexual y reproductiva cambia con etapas de vida, accesos materiales y decisiones personales. Marca lo que aplique ahora; "prefiero no especificar" es respuesta legítima en cualquier ítem.',
+    subSections: [
+      { title: 'A · Anticoncepción y planificación', desc: 'Métodos que usas o has usado. La elección anticonceptiva es derecho reproductivo.', key: 'anticoncepcion',
+        options: [
+          opt('anticoncepción hormonal oral (pastilla)', 'Estrógeno + progestina o solo progestina'),
+          opt('anticoncepción hormonal inyectable', 'Mensual o trimestral'),
+          opt('DIU hormonal', 'Sistema intrauterino con liberación de progestina'),
+          opt('DIU de cobre', 'Sin hormonas; libre de efectos hormonales'),
+          opt('implante subdérmico', 'Bajo la piel del brazo, 3-5 años'),
+          opt('parche o anillo vaginal', 'Hormonales tópicos'),
+          opt('métodos de barrera (condón externo / interno)', 'Único método que protege también de ITS'),
+          opt('métodos quirúrgicos (vasectomía, ligadura tubaria)', 'Permanentes; decisión informada'),
+          opt('métodos naturales (sintotérmico, ritmo, MELA)', 'Basados en observación corporal'),
+          opt('PrEP (profilaxis pre-exposición VIH)', 'Medicación preventiva'),
+          opt('PEP (profilaxis post-exposición VIH)', 'Medicación de emergencia'),
+          opt('anticoncepción de emergencia', 'Pastilla del día siguiente'),
+          opt('no requiero anticoncepción', 'Por configuración corporal, orientación, etapa o elección'),
+          opt('en proceso de elegir / cambiar método', ''),
+          opt('sin acceso material a anticoncepción', 'Geografía, costo, contexto familiar'),
+          opt('prefiero no especificar', '')
+        ]},
+      { title: 'B · Trayectoria reproductiva', desc: 'Tu historia con embarazos buscados, no buscados, decisiones reproductivas.', key: 'reproductiva', warning: 'Esta sub-sección incluye opciones sobre aborto y pérdidas gestacionales. Si en este momento no quieres entrar al tema, puedes saltarla y volver cuando lo desees.',
+        options: [
+          opt('sin embarazos / sin búsqueda', ''),
+          opt('embarazo(s) buscado(s)', ''),
+          opt('embarazo(s) no buscado(s)', ''),
+          opt('embarazo(s) en proceso actualmente', ''),
+          opt('aborto(s)', 'Tu decisión sobre tu cuerpo es derecho. El aborto es atención de salud.', 'Tu decisión es válida. El aborto es derecho humano. La sentencia de la SCJN (2021, 2023) despenaliza el aborto en México.'),
+          opt('pérdida(s) gestacional(es) / aborto espontáneo', 'Espacio para nombrar pérdidas que la cultura silencia'),
+          opt('maternidad / paternidad / parentalidad activa', ''),
+          opt('decisión consciente de no maternar / no paternar', '', 'Decisión legítima reconocida políticamente. La maternidad/paternidad NO es destino.'),
+          opt('persona gestante actualmente', 'O pareja/persona cercana en gestación'),
+          opt('adopción / parentalidad social', ''),
+          opt('proceso de fertilización asistida', 'FIV, inseminación, etc.'),
+          opt('infertilidad / dificultad para concebir', '', 'La infertilidad es experiencia clínica frecuente, no fracaso personal.'),
+          opt('prefiero no especificar', '')
+        ]},
+      { title: 'C · Climaterio y cambios hormonales', desc: 'Etapas hormonales que afectan deseo, lubricación, respuesta sexual.', key: 'climaterio',
+        options: [
+          opt('pre-climaterio (sin cambios reproductivos relevantes)', ''),
+          opt('peri-menopausia / climaterio activo', 'Cambios graduales hormonales 40-55'),
+          opt('post-menopausia', 'Ciclo cesado por más de 12 meses'),
+          opt('andropausia / climaterio masculino', 'Descenso de testosterona en hombres adultos'),
+          opt('cambios hormonales por hormonización trans', '', 'Etapa de cambio corporal y de respuesta sexual; legítima.'),
+          opt('cambios hormonales por medicación (psicofármacos, oncológicos, etc.)', 'Frecuentemente afectan deseo y respuesta'),
+          opt('post-parto / lactancia (cambios hormonales)', ''),
+          opt('terapia de reemplazo hormonal en uso', ''),
+          opt('sin cambios reproductivos relevantes ahora', '')
+        ]},
+      { title: 'D · Atención sexual y reproductiva', desc: 'Tu acceso y vínculo con servicios de salud sexual y reproductiva.', key: 'atencion',
+        options: [
+          opt('atención ginecológica regular', ''),
+          opt('atención urológica regular', ''),
+          opt('atención sexológica con especialista', ''),
+          opt('pruebas regulares de ITS', 'Recomendable cada 6-12 meses según factores'),
+          opt('vacunación VPH al día', ''),
+          opt('ITS diagnosticada (en tratamiento o controlada)', '', 'Una ITS no te define. Hay tratamiento, hay control, hay sexualidad plena con ITS.'),
+          opt('VIH (con o sin TAR)', '', 'Persona con VIH en tratamiento es indetectable = intransmisible (U=U). Tu sexualidad es plenamente posible.'),
+          opt('disfunciones sexuales en tratamiento', 'Vaginismo, anorgasmia, disfunción eréctil, dolor, etc.'),
+          opt('endometriosis / SOP / otra condición ginecológica', '', 'Condiciones reales y prevalentes; tu experiencia de dolor o cambio es válida.'),
+          opt('sin atención clínica regular en este momento', ''),
+          opt('acceso limitado a atención sexual / reproductiva', 'Geografía, recursos, prejuicio del personal de salud')
+        ]}
+    ],
+    temporal: false, intensity: false, allowOther: true, notes: true
+  },
+  {
+    id: 9, key: 'placer',
+    title: 'Placer y satisfacción',
+    desc: 'Cómo vives —subjetivamente— tu sexualidad ahora. El placer es derecho, no premio. La sexología feminista (Anne Koedt 1970, Audre Lorde, Betty Dodson, Emily Nagoski) ha insistido: mapear el placer es acto político.',
+    fluidityNote: 'El placer fluctúa con la vida, los cuerpos, las parejas, los momentos. No hay nivel "correcto" de satisfacción. Marca lo que sea verdad para vos hoy.',
+    subSections: [
+      { title: 'A · Satisfacción global con mi sexualidad', desc: 'Cómo me siento en general con mi vida sexual actual.', key: 'satisfaccion',
+        options: [
+          opt('mi sexualidad actual me satisface profundamente', ''),
+          opt('mi sexualidad me satisface a veces sí, a veces no', '', 'La satisfacción intermitente es la experiencia más frecuente, no excepción.'),
+          opt('mi sexualidad no me satisface ahora', '', 'Reconocer la insatisfacción es primer paso del cambio. No te define.'),
+          opt('estoy reconstruyendo mi sexualidad', '', 'Reconstruir es trabajo legítimo —post-violencia, post-relación dañina, post-trauma, post-cambio corporal—.'),
+          opt('mi sexualidad no es prioridad para mí ahora', '', 'Decisión válida. La sexualidad NO tiene que ser central en todo momento de la vida.'),
+          opt('no tengo sexualidad activa por elección', ''),
+          opt('no tengo sexualidad activa por contexto', 'Sin pareja, sin tiempo, sin energía, sin acceso')
+        ]},
+      { title: 'B · Orgasmo y respuesta corporal', desc: 'Cómo se manifiesta —o no— el orgasmo en tu cuerpo.', key: 'orgasmo',
+        options: [
+          opt('tengo orgasmos cuando los busco', ''),
+          opt('mis orgasmos son irregulares / vienen y van', ''),
+          opt('tengo dificultad para llegar al orgasmo (anorgasmia)', '', 'Experiencia frecuente y abordable. NO es fallo personal; es área clínica con tratamiento.'),
+          opt('soy multiorgásmica/o/e', ''),
+          opt('no busco el orgasmo como meta principal', '', 'Postura legítima. El orgasmo no es meta única de la sexualidad.'),
+          opt('no experimento orgasmos hasta ahora', ''),
+          opt('estoy explorando qué es orgasmo para mí', ''),
+          opt('tengo orgasmos no localizados (corporales expandidos)', 'Tradición tántrica contemporánea'),
+          opt('mi orgasmo cambió por trayectoria trans / hormonización', 'Cuerpo en cambio = orgasmo en cambio'),
+          opt('mi orgasmo cambió por cirugía / parto / menopausia / medicación', '')
+        ]},
+      { title: 'C · Mi relación con el placer', desc: 'Cómo me vinculo emocional y espiritualmente con la posibilidad del placer.', key: 'relacion-placer',
+        options: [
+          opt('el placer es central en mi vida', '', 'Posición política; Audre Lorde llamó a esto "lo erótico como fuente de poder".'),
+          opt('el placer es importante pero no central', ''),
+          opt('hay culpa con el placer (religiosa, familiar, otra)', '', 'La culpa con el placer es construcción cultural —especialmente en contextos católicos—. Es trabajable, no destino.'),
+          opt('disfruto del placer sin culpa', ''),
+          opt('el placer me da miedo / ansiedad', '', 'Trabajable, frecuentemente vinculado a historias de control corporal o violencia.'),
+          opt('estoy aprendiendo a recibir placer', '', 'Recibir placer es habilidad, no don. Se aprende.'),
+          opt('estoy aprendiendo a darme placer', '', 'Auto-placer es práctica feminista (Betty Dodson). Aprenderlo es derecho.'),
+          opt('estoy reconstruyendo mi capacidad de placer', 'Post-trauma, post-violencia, post-relación dañina, post-cuerpo en cambio', 'Reconstruir es acto de resistencia y de regreso a sí misme.')
+        ]},
+      { title: 'D · Deseo / libido sentida', desc: 'Cómo experimentas tu deseo sexual ahora.', key: 'deseo',
+        options: [
+          opt('mi deseo sexual es alto', ''),
+          opt('mi deseo sexual es promedio', ''),
+          opt('mi deseo sexual es bajo', '', 'Deseo bajo NO es disfunción ni fallo. Es UN dato entre muchos.'),
+          opt('mi deseo fluctúa mucho con el ciclo / contexto', 'Frecuente y legítimo'),
+          opt('mi deseo es responsivo (aparece con estímulo, no espontáneo)', 'Modelo de Emily Nagoski; legítimo y frecuente especialmente en mujeres y disidencias.', 'No es problema —es OTRO modelo de deseo igualmente válido.'),
+          opt('mi deseo es espontáneo (aparece sin estímulo previo)', ''),
+          opt('mi deseo cambió por hormonización / medicación / cirugía', ''),
+          opt('mi deseo cambió por etapa de vida (climaterio, parentalidad, duelo, etc.)', ''),
+          opt('no experimento deseo sexual', 'Espectro asexual', 'Identidad legítima, NO disfunción.')
+        ]}
+    ],
+    temporal: true, intensity: false, allowOther: true, notes: true
+  },
+  {
+    id: 10, key: 'comunicacion',
+    title: 'Comunicación erótica',
+    desc: 'Cómo conversas tu sexualidad con quien la compartes. Eje feminista clave: el consentimiento, el límite, el deseo, todos son comunicación.',
+    fluidityNote: 'La comunicación erótica se aprende. Si te cuesta hoy, no es defecto: es habilidad en construcción. Si fluye, también puede madurar.',
+    subSections: [
+      { title: 'A · Comunicación de deseos', desc: 'Cómo nombras lo que querés.', key: 'deseos',
+        options: [
+          opt('hablo de deseos con facilidad', ''),
+          opt('me cuesta hablar de deseos', '', 'Frecuente y trabajable. La inhibición no es defecto —es aprendizaje cultural que se desmonta.'),
+          opt('hablo solo cuando me preguntan', ''),
+          opt('no sé qué deseo todavía', '', 'Estado válido. La identidad sexual y los deseos pueden tomar tiempo.'),
+          opt('estoy aprendiendo a hablar de deseos', ''),
+          opt('hablo distinto según la persona / contexto', ''),
+          opt('comunico mejor por escrito que en voz alta', 'Sexting, mensajes, cartas eróticas')
+        ]},
+      { title: 'B · Comunicación de límites', desc: 'Cómo nombras lo que NO quieres, o lo que querés bajo qué condiciones.', key: 'limites',
+        options: [
+          opt('pongo límites con claridad', ''),
+          opt('me cuesta poner límites', '', 'Históricamente más cargado para mujeres y disidencias. Trabajable.'),
+          opt('pongo límites pero con culpa', '', 'La culpa al poner límite es síntoma cultural, no falla personal.'),
+          opt('estoy aprendiendo a poner límites', ''),
+          opt('he tenido dificultad histórica para sostener mis límites', '', 'Frecuente en sobrevivientes de violencia y en personas con educación de complacer. Sostén comunitario y clínico ayuda.'),
+          opt('mis límites cambian según la persona / vínculo', ''),
+          opt('renegocio límites en distintas etapas de un mismo vínculo', '')
+        ]},
+      { title: 'C · Comunicación durante el encuentro erótico', desc: 'Cómo te comunicas en el momento mismo.', key: 'durante',
+        options: [
+          opt('hablo durante / pido lo que me gusta', ''),
+          opt('soy más bien silenciose', ''),
+          opt('comunico con sonido (gemidos, suspiros) más que con palabras', ''),
+          opt('pregunto qué le gusta a la otra persona', ''),
+          opt('reviso consentimiento durante el encuentro', '', 'Práctica afirmativa: el consentimiento se verifica continuamente, no se firma una vez.'),
+          opt('me cuesta interrumpir si algo no me gusta', '', 'Frecuente, especialmente en relaciones desiguales. Trabajable.'),
+          opt('uso palabra de seguridad en prácticas que la requieren', 'Especialmente en BDSM y prácticas de poder consensuadas')
+        ]},
+      { title: 'D · Negociación previa de consentimiento', desc: 'Cómo se acuerda lo que va a pasar antes de que pase.', key: 'consentimiento',
+        options: [
+          opt('negocio explícitamente antes (qué sí, qué no, qué tal vez)', '', 'Estándar afirmativo de "consentimiento entusiasta y explícito" (Carol Queen, Tristan Taormino).'),
+          opt('confío en lectura no verbal con esta pareja', ''),
+          opt('en BDSM / kink: pre-negociación detallada', ''),
+          opt('en cibersexo / sexting: acuerdos sobre privacidad de imágenes', ''),
+          opt('estoy aprendiendo a negociar consentimiento', ''),
+          opt('me cuesta pedir lo específico (preservativo, posiciones, ritmos)', ''),
+          opt('en mis vínculos hay acuerdos abiertos / poliamor con reglas claras', '')
+        ]},
+      { title: 'E · Conversación posterior y aftercare', desc: 'Cómo se cuida el después del encuentro erótico.', key: 'aftercare',
+        options: [
+          opt('hablamos después del sexo (cómo estuvo, qué nos gustó)', ''),
+          opt('no hablamos pero quisiéramos', ''),
+          opt('no hablamos y está bien para mí', ''),
+          opt('hago aftercare con mi(s) pareja(s)', 'Cuidado físico y emocional post-encuentro'),
+          opt('recibo aftercare con mi(s) pareja(s)', ''),
+          opt('en BDSM: aftercare estructurado y nombrado', '', 'Práctica ética central del BDSM; corrige el desequilibrio de la escena.'),
+          opt('en encuentros casuales: cierre breve y respetuoso', ''),
+          opt('estoy aprendiendo qué necesito en el después', '')
+        ]}
+    ],
+    temporal: true, intensity: false, allowOther: true, notes: true
+  },
+  {
+    id: 11, key: 'contexto',
+    title: 'Contexto vital e interseccional',
+    desc: 'Las dimensiones que atraviesan a todas las anteriores. Tu sexualidad no flota en el vacío: la habitas en una etapa de vida, en una geografía, con una historia, con vínculos, con cuerpo y mente situados.',
+    fluidityNote: 'Marca lo que aplique en este momento. Cada quien decide qué profundidad de información ofrecer; "prefiero no especificar" es respuesta legítima en cualquier ítem.',
+    subSections: [
+      { title: 'A · Etapa de vida', desc: 'En qué momento del ciclo vital habitas tu sexualidad ahora.', key: 'etapa',
+        options: [
+          opt('adolescencia (16-19)', 'Sexualidad en construcción intensa; atención especial a derechos sexuales y reproductivos en esta etapa'),
+          opt('adultez joven (20-30s)', 'Frecuentemente etapa de mayor exploración'),
+          opt('adultez media (30-50s)', 'Frecuentemente etapa de mayor estabilización (o no)'),
+          opt('mediana edad / climaterio (40-55)', 'Peri-menopausia, andropausia: cambios hormonales que afectan deseo y respuesta sexual'),
+          opt('adultez mayor (55-70s)', 'La sexualidad de personas mayores existe y es legítima'),
+          opt('vejez (70+)', 'La sexualidad en vejez existe; el ageísmo erótico la borra del mapa cultural (Lynn Segal)')
+        ]},
+      { title: 'B · Estado vincular actual', desc: 'Cómo estás situade vincularmente en este momento.', key: 'vincular-actual',
+        options: [
+          opt('soltere por elección', 'La soltería elegida es un proyecto político-personal, no carencia'),
+          opt('soltere por contexto', 'Sin pareja por circunstancias actuales, no necesariamente por elección'),
+          opt('en pareja estable', 'Una pareja primaria sostenida'),
+          opt('en relación poliamorosa', 'Múltiples vínculos consensuados activos'),
+          opt('en proceso de separación / ruptura', 'Etapa de transición vincular'),
+          opt('en duelo (pareja fallecida)', 'El duelo afecta profundamente la vida sexual'),
+          opt('en exploración / vínculos no definidos', 'Sin etiqueta fija para los vínculos actuales')
+        ]},
+      { title: 'C · Parentalidad y cuidados', desc: 'La parentalidad y el cuidado de personas dependientes reorganizan la vida sexual.', key: 'parentalidad',
+        options: [
+          opt('sin hijes', ''),
+          opt('con hijes pequeñes (0-12)', 'Etapa de menos tiempo y energía corporal disponibles'),
+          opt('con hijes adolescentes', ''),
+          opt('con hijes adultes', 'Frecuentemente etapa de re-encuentro con la propia sexualidad ("nido vacío")'),
+          opt('persona cuidadora principal de otra persona dependiente', 'Adulta mayor, persona enferma, persona con discapacidad'),
+          opt('vida en arreglo multigeneracional', 'Conviviencia con familia extendida que afecta la privacidad sexual')
+        ]},
+      { title: 'D · Salud y neurodivergencia', desc: 'Esta sub-sección recoge información sobre salud que afecta la vida sexual. Es opcional. Toda esta información es privada.', warning: 'Aviso: esta sub-sección incluye opción sobre violencia sexual. Si en este momento no quieres entrar al tema, puedes saltarla y volver cuando lo desees —no hay obligación de marcar nada—.', key: 'salud',
+        options: [
+          opt('cuerpo neurodivergente', 'Autismo, TDAH, otras neurodivergencias; afectan cómo se vive el contacto, los estímulos, los vínculos'),
+          opt('dolor crónico', 'El dolor crónico requiere adaptaciones específicas en la vida sexual'),
+          opt('fatiga crónica', ''),
+          opt('salud mental que impacta vida sexual', 'Depresión, ansiedad, trastornos del estado de ánimo, otras condiciones'),
+          opt('disfunciones sexuales en tratamiento o por trabajar', 'Vaginismo, anorgasmia, disfunción eréctil, dolor sexual, etc.'),
+          opt('sobreviviente de violencia sexual', 'Tu corporalidad sexual post-violencia es legítima. Si esta opción te despierta angustia, puedes saltarla y trabajar este aspecto con acompañamiento profesional.', 'Sobrevivir es acto de resistencia. Tu sexualidad post-violencia te pertenece. No te debes nada que no quieras dar.'),
+          opt('cuerpo en proceso oncológico o post-oncológico', 'El cáncer y sus tratamientos afectan profundamente la vida sexual'),
+          opt('otra condición de salud relevante', ''),
+          opt('prefiero no especificar', '')
+        ]},
+      { title: 'E · Tradición espiritual / religiosa', desc: 'Las tradiciones espirituales y religiosas dan o niegan permisos eróticos; nombrar la propia ayuda a entender desde dónde se vive la sexualidad.', key: 'espiritual',
+        options: [
+          opt('católica practicante', ''),
+          opt('católica en proceso de salida / ex-católica', 'La salida del catolicismo es trayectoria sexual relevante en contexto latinoamericano'),
+          opt('evangélica / cristiana practicante', ''),
+          opt('cristiana en proceso de salida', ''),
+          opt('espiritualidad indígena / cosmovisión originaria', 'Cosmovisiones donde la sexualidad puede tener lugar sagrado distinto al cristiano'),
+          opt('espiritualidad afrodescendiente (santería, candomblé, etc.)', ''),
+          opt('judía', ''),
+          opt('musulmana', ''),
+          opt('budista', ''),
+          opt('neo-paganismo / wicca', ''),
+          opt('espiritualidad sincrética / personal', ''),
+          opt('atea / agnóstica', ''),
+          opt('espiritualidad queer / teología de la liberación', 'Tradiciones espirituales que afirman explícitamente la diversidad sexual y de género'),
+          opt('en búsqueda', '')
+        ]},
+      { title: 'F · Idiomas de mi sexualidad', desc: 'La sexualidad se habita en lengua. Muchas personas queer, migrantes y bilingües tienen un idioma de su sexualidad distinto al materno.', key: 'idiomas',
+        options: [
+          opt('español (lengua materna)', ''),
+          opt('español (lengua adquirida)', ''),
+          opt('inglés', ''),
+          opt('portugués', ''),
+          opt('lengua indígena propia', 'Náhuatl, maya, zapoteco, otra; nombrarla es acto político'),
+          opt('lengua de señas mexicana o equivalente', 'La sexualidad de personas Sordas se habita en lengua de señas, no es traducción del español'),
+          opt('mi sexualidad sucede principalmente en una lengua distinta a mi materna', 'Frecuente en personas queer migradas o cuya identidad sexual encontró nombre en otra lengua'),
+          opt('mi sexualidad sucede en varios idiomas', '')
+        ]},
+      { title: 'G · Acceso material y geográfico', desc: 'El territorio donde vives determina qué de tu sexualidad es habitable, accesible o seguro.', key: 'acceso',
+        options: [
+          opt('vivo en zona urbana grande', 'Mayor acceso a comunidad, recursos, anonimato'),
+          opt('vivo en zona urbana media', ''),
+          opt('vivo en zona rural', 'Menos acceso material a comunidad LGBTI+ y sexología afirmativa, no menos sexualidad'),
+          opt('tengo acceso a comunidad LGBTI+ en mi entorno', ''),
+          opt('tengo acceso a sexología / terapia afirmativa', ''),
+          opt('tengo acceso a juguetes eróticos / espacios eróticos', ''),
+          opt('mi acceso a estos recursos es limitado', ''),
+          opt('vivo en contexto donde mi identidad o prácticas no son seguras', 'Contexto de hostilidad legal, religiosa, familiar o comunitaria')
+        ]},
+      { title: 'H · Migración y situación legal', desc: 'La migración reorganiza la sexualidad: nuevas comunidades, nuevas violencias, a veces el motivo mismo del desplazamiento.', key: 'migracion',
+        options: [
+          opt('nacida en este país, sin migración', ''),
+          opt('migrada con documentos', ''),
+          opt('migrada sin documentos', 'Situación de mayor vulnerabilidad; el acceso a derechos sexuales y reproductivos es desigual'),
+          opt('refugiada / asilada', ''),
+          opt('exiliada', ''),
+          opt('retornada', ''),
+          opt('persona racializada en este contexto', 'La racialización afecta cómo se vive y como se nombra la sexualidad'),
+          opt('mi identidad sexual o de género ha sido razón de migración', 'Migración por persecución, búsqueda de libertad, acceso a transición o comunidad')
+        ]},
+      { title: 'I · Racialización', desc: 'Cómo te racializa el sistema social donde vives. La racialización afecta sin necesariamente haber migrado y atraviesa toda experiencia sexual.', key: 'racializacion',
+        options: [
+          opt('persona blanca (con privilegio racial)', 'Reconocer el privilegio racial es parte del trabajo antirracista, no acusación.'),
+          opt('persona mestiza', 'Categoría compleja en contexto latinoamericano; mestizaje como ideología nacional ha invisibilizado lo indígena y lo afro'),
+          opt('persona indígena', 'Pertenencia a pueblo originario; identidad sexual y de género frecuentemente atravesada por cosmovisiones propias'),
+          opt('persona afrodescendiente / negra', 'Identidad racial-cultural con historias específicas de resistencia y reapropiación'),
+          opt('persona asiática / asiática-descendiente', ''),
+          opt('persona racializada de manera específica (otra)', 'Espacio para nombrarse fuera de las categorías anteriores'),
+          opt('me racializan distinto en distintos contextos', 'Frecuente para personas mestizas, migrantes, en contextos racialmente codificados'),
+          opt('prefiero no especificar', '')
+        ]},
+      { title: 'J · Educación sexual recibida', desc: 'Qué herramientas, lenguaje y permisos te dieron (o no) sobre la sexualidad a lo largo de tu vida. Estructura todo lo demás.', key: 'educacion',
+        options: [
+          opt('educación sexual integral en escuela', 'Modelo recomendado por OMS y UNESCO; incluye placer, consentimiento, diversidad'),
+          opt('educación sexual restrictiva en escuela', 'Solo abstinencia, biologicista, sin placer ni diversidad'),
+          opt('educación sexual familiar abierta', 'Madres/padres/personas cuidadoras hablaron contigo sin tabúes'),
+          opt('educación sexual familiar restrictiva o silenciada', '', 'El silencio familiar sobre sexualidad es la norma cultural; trabajable.'),
+          opt('educación sexual con base religiosa', 'Católica, evangélica, otra; frecuentemente vinculada a culpa'),
+          opt('educación sexual de pares (amigues, internet, redes)', 'Forma frecuente y legítima de aprender; no menos válida que la formal'),
+          opt('educación sexual auto-aprendida en vida adulta', 'Lectura, terapia, sexología, talleres; trabajo de reparación frecuente', 'Aprender en vida adulta lo que no nos enseñaron es acto político y de cuidado.'),
+          opt('ninguna educación sexual sistemática', '', 'Frecuente y no es fallo personal; es vacío estructural del sistema educativo y familiar.'),
+          opt('todavía estoy aprendiendo', 'Siempre lo estamos. La educación sexual es proceso, no producto.')
+        ]},
+      { title: 'K · Clase social y momento económico', desc: 'La clase social estructura el acceso real a tiempo, terapia, comunidad, transición médica, juguetes, espacios. Es opcional.', key: 'clase',
+        options: [
+          opt('mi situación económica es estable', ''),
+          opt('mi situación económica es precaria', ''),
+          opt('mi clase social actual no es la de mi origen', 'Movilidad social que reorganiza la experiencia sexual y vincular'),
+          opt('tengo acceso económico a transición médica si la quisiera', ''),
+          opt('tengo acceso económico a terapia / acompañamiento profesional', ''),
+          opt('mi tiempo está absorbido por trabajo / cuidados con poco margen para vida sexual', 'La economía del tiempo es economía sexual'),
+          opt('prefiero no especificar', '')
+        ]}
+    ],
+    temporal: false, intensity: false, allowOther: true, notes: true
+  }
+];
+
+// ============= DIMENSION INTROS =============
+const dimensionIntros = {
+  identidad: {
+    frame: "El género es <strong>construcción social, no destino biológico</strong> (Simone de Beauvoir, Judith Butler, María Lugones). Lo que aquí marques es tu auto-nombramiento, no tu diagnóstico. Ninguna identidad es más 'verdadera' que otra. La identidad de género es vivencia subjetiva legítima por sí misma.",
+    questions: [
+      "¿Cómo te has nombrado a lo largo de tu vida? ¿Ha cambiado?",
+      "Si quitaras las expectativas externas —familia, religión, comunidad—, ¿qué identidad de género te resonaría hoy?",
+      "¿Hay palabras que has escuchado y no sabías que podían nombrarte? ¿Hay palabras que estás explorando?"
+    ]
+  },
+  corporalidad: {
+    frame: "El sexo asignado al nacer es <strong>una clasificación médico-jurídica</strong> que se hace al ver los genitales —no es tu identidad ni tu sexualidad—. Las variaciones intersex son diversidad biológica natural; las cirugías 'normalizadoras' en infancia sin consentimiento son violación de derechos humanos según organismos internacionales. Tu corporalidad sexual es <strong>tuya y solo tuya</strong>.",
+    questions: [
+      "¿Cómo te relacionas con la corporalidad sexual que tienes ahora?",
+      "¿Has hecho cambios en ella? ¿Estás considerando hacerlos?",
+      "¿Hay partes de tu corporalidad que la sociedad ha intentado nombrar por ti? ¿Cómo te sientes con eso?"
+    ]
+  },
+  atraccion: {
+    frame: "La atracción es <strong>un campo, no una caja</strong>. Puede dirigirse hacia un género, varios o ninguno; puede ser sexual sin ser romántica, romántica sin ser sexual, estética sin ser ninguna de las dos. Audre Lorde llamó a lo erótico 'fuente de poder', no apenas conducta clasificable. Lo que sientes es válido; lo que aún no sientes, también.",
+    questions: [
+      "¿Hacia quién o quiénes ha ido tu atracción a lo largo de tu vida?",
+      "¿Distingues entre lo que te atrae sexual, romántica y estéticamente? ¿Coinciden o no?",
+      "Si pudieras elegir hoy sin presiones —familiares, religiosas, sociales—, ¿qué elegirías?"
+    ]
+  },
+  practica: {
+    frame: "Las prácticas sexuales son <strong>una parte de tu sexualidad, no su totalidad</strong>. Ninguna práctica de esta lista es más 'evolucionada', 'natural' o 'sana' que otra; lo único que las distingue es el consentimiento entre adultes. La sexología feminista (Anne Koedt, Shere Hite, Audre Lorde, Coral Herrera Gómez) lleva décadas desmontando el coitocentrismo: el coito es una práctica posible, no THE práctica.",
+    questions: [
+      "¿Qué prácticas eróticas te dan placer ahora? ¿Cuáles te lo daban antes?",
+      "¿Hay prácticas que querrías explorar y no has explorado? ¿Por qué?",
+      "¿Tu sexualidad actual está organizada en torno al coito, o circula por otras prácticas?"
+    ]
+  },
+  vinculo: {
+    frame: "La monogamia <strong>no es la única estructura vincular legítima</strong> ni 'natural' —es una entre muchas configuraciones humanas históricas (Brigitte Vasallo, Coral Herrera Gómez)—. Las no-monogamias éticas, la soltería elegida, la anarquía relacional son todas configuraciones válidas. La diferencia entre no-monogamia ética e infidelidad es exactamente una: el consentimiento explícito.",
+    questions: [
+      "¿Qué estructura vincular tienes ahora? ¿Cómo llegaste a ella —por elección, herencia, default cultural?",
+      "¿Las personas que has amado profundamente han encajado siempre en 'pareja'?",
+      "¿Hay configuraciones vinculares que te despiertan curiosidad y no has explorado?"
+    ]
+  },
+  variantes: {
+    frame: "Las prácticas que la sexología llamó por mucho tiempo 'parafilias' son hoy reconocidas, en su versión consensuada, como <strong>kinks legítimos</strong>. La diferencia entre kink y violencia es UNA: el consentimiento explícito y revocable de todes les implicades, en cada momento. La sexología kink-aware (Patrick Califia, Carol Queen, Tristan Taormino) reconoce que la patologización ha causado más daño que las prácticas mismas. 'Vainilla' es respuesta legítima.",
+    questions: [
+      "¿Qué prácticas no convencionales has explorado? ¿Cuáles te despiertan curiosidad?",
+      "¿Hay variantes que te atraen mentalmente pero no llevarías a la práctica?",
+      "¿Cómo te sientes con el lenguaje del kink? ¿Te resuena, te incomoda, te interesa?"
+    ]
+  },
+  mediaciones: {
+    frame: "Las mediaciones <strong>expanden tu sexualidad</strong>: tecnología, juguetes, espacios, sustancias. La sexualidad mediada NO es menos legítima que la presencial sin objetos. Especialmente para personas con discapacidad, en relaciones a distancia o en contextos de aislamiento, las mediaciones son fundamentales —no accesorios—.",
+    questions: [
+      "¿Qué tecnologías o espacios median tu sexualidad ahora?",
+      "¿Hay mediaciones que te atraen y no usas (juguetes, cibersexo, espacios)?",
+      "¿Cuál es tu relación con la sexualidad digital? ¿Te resulta cómoda, ajena, central?"
+    ]
+  },
+  'salud-reproductiva': {
+    frame: "La salud sexual y reproductiva es <strong>derecho humano y dato clínico</strong>, no tabú. La sexología feminista latinoamericana (Esther Corona, Marta Lamas) lleva décadas defendiendo que reconocer estos ejes es condición de la libertad reproductiva. Marca lo que aplique en tu trayectoria; toda esta información es privada.",
+    questions: [
+      "¿Qué métodos anticonceptivos has usado a lo largo de tu vida? ¿Cómo te has sentido con ellos?",
+      "¿Tu trayectoria reproductiva ha sido como querías? ¿Hay decisiones que aún están abiertas?",
+      "¿Tienes acceso a atención ginecológica, urológica o sexológica regular?"
+    ]
+  },
+  placer: {
+    frame: "El placer es <strong>derecho, no premio</strong>. Anne Koedt en 1970 señaló que la sexología había ignorado sistemáticamente el placer femenino y disidente; mapearlo es acto político (Audre Lorde, Betty Dodson, Emily Nagoski). Esta dimensión recoge cómo vives —subjetivamente— tu sexualidad ahora. No hay respuesta correcta.",
+    questions: [
+      "¿Cómo me siento con mi sexualidad actual, sinceramente —sin dar la respuesta esperada—?",
+      "¿Cuál es mi relación con el orgasmo? ¿Es central, secundario, complicado, ausente?",
+      "¿Hay culpa, miedo, libertad, exploración, reconstrucción en mi placer ahora?"
+    ]
+  },
+  comunicacion: {
+    frame: "La comunicación erótica es <strong>infraestructura del placer</strong>, no decoración. Esther Perel insiste: la sexualidad de larga duración se sostiene en cómo se conversa lo que se hace y lo que no. Esta dimensión no juzga si te comunicas mucho o poco —explora cómo lo haces ahora—.",
+    questions: [
+      "¿Cómo me comunico sobre mis deseos? ¿Y sobre mis límites?",
+      "¿Hablo durante el encuentro erótico o soy más silenciose? ¿Me siento cómode con esto?",
+      "¿Hay conversaciones sobre sexualidad que querría tener y no he tenido?"
+    ]
+  },
+  contexto: {
+    frame: "Esta dimensión recoge <strong>todo lo que atraviesa a las anteriores</strong>: tu etapa de vida, vínculos, salud, espiritualidad, lengua, geografía, historia migratoria, clase. Tu sexualidad no flota en el vacío: la habitas en un cuerpo situado en un mundo (Gloria Anzaldúa, María Lugones, Yuderkys Espinosa Miñoso). Marca lo que aplique; salta lo que no quieras compartir.",
+    questions: [
+      "¿Qué de tu contexto vital actual está afectando tu sexualidad ahora?",
+      "¿Hay capas de tu identidad social que se cruzan con tu sexualidad de maneras específicas (raza, clase, religión, migración)?",
+      "¿Hay algo de tu historia que querrías incluir explícitamente en este mapa?"
+    ]
+  }
+};
+
+// ============= STATE =============
+const state = {
+  currentStep: 0,
+  totalSteps: 14,
+  consented: false,
+  body: {},
+  bodyName: '',
+  bodySkipped: false,
+  selections: {},
+  skipped: {}
+};
+
+bodyAxes.forEach(axis => {
+  axis.chips.forEach(chip => { state.body[chip.key] = chip.default; });
+});
+
+dimensions.forEach(d => {
+  state.selections[d.key] = { _other: '', _notes: '' };
+  if (d.subSections) {
+    d.subSections.forEach(sub => { state.selections[d.key][sub.key] = { _other: '' }; });
+  }
+});
+
+// ============= SKIN INTERPOLATION =============
+function interpolateSkin(value) {
+  const stops = [
+    { v: 0, c: [245, 224, 200], o: [196, 158, 122] },
+    { v: 17, c: [217, 176, 140], o: [168, 127, 94] },
+    { v: 34, c: [184, 135, 102], o: [130, 87, 58] },
+    { v: 50, c: [149, 95, 58], o: [103, 64, 42] },
+    { v: 67, c: [107, 65, 35], o: [62, 38, 15] },
+    { v: 84, c: [74, 41, 19], o: [42, 23, 9] },
+    { v: 100, c: [46, 24, 10], o: [26, 14, 5] }
+  ];
+  for (let i = 0; i < stops.length - 1; i++) {
+    if (value <= stops[i + 1].v) {
+      const t = (value - stops[i].v) / (stops[i + 1].v - stops[i].v);
+      const lerp = (a, b) => Math.round(a + (b - a) * t);
+      const c = stops[i].c.map((x, j) => lerp(x, stops[i + 1].c[j]));
+      const o = stops[i].o.map((x, j) => lerp(x, stops[i + 1].o[j]));
+      return { skin: `rgb(${c[0]},${c[1]},${c[2]})`, outline: `rgb(${o[0]},${o[1]},${o[2]})` };
+    }
+  }
+  return { skin: 'rgb(46,24,10)', outline: 'rgb(26,14,5)' };
+}
+
+// ============= BODY SVG =============
+function buildBody(state) {
+  const b = state.body;
+  const { skin, outline } = interpolateSkin(b['piel']);
+  const sizeMap = { 'muy-delgade': 0.7, 'delgade': 0.82, 'medie': 1.0, 'robuste': 1.18, 'gorde': 1.42, 'super-gorde': 1.72 };
+  const widthMod = sizeMap[b['talla']] || 1;
+  const w = (n) => n * widthMod;
+
+  const isWheelchair = b['movilidad'] === 'silla';
+  const baston = b['movilidad'] === 'baston';
+  const muletas = b['movilidad'] === 'muletas';
+  const bastonBlanco = b['baston-blanco'];
+
+  let hairColor = (bodyAxes[2].chips[1].options.find(o => o.v === b['pelo-color']) || {}).c || '#3a2415';
+  if (b['canas']) hairColor = '#9a9a9a';
+
+  let hairBack = '', hairTop = '', hairSides = '';
+  const hairForm = b['pelo-forma'];
+  if (hairForm === 'largo') {
+    hairBack = `<path d="M -28,98 Q -32,130 -30,210 L -22,212 L -20,108 Q -16,100 0,98 Q 16,100 20,108 L 22,212 L 30,210 Q 32,130 28,98 Q 30,72 0,68 Q -30,72 -28,98 Z" fill="${hairColor}"/>`;
+    hairTop = `<path d="M -22,90 Q -20,75 0,72 Q 20,75 22,90 Q 18,82 0,82 Q -18,82 -22,90 Z" fill="${hairColor}"/>`;
+  } else if (hairForm === 'medio') {
+    hairTop = `<path d="M -23,85 Q -22,68 0,66 Q 22,68 23,85 Q 22,95 21,108 L -21,108 Q -22,95 -23,85 Z" fill="${hairColor}"/>`;
+    hairSides = `<path d="M -22,100 L -22,118 L -18,118 L -18,100 Z M 22,100 L 22,118 L 18,118 L 18,100 Z" fill="${hairColor}"/>`;
+  } else if (hairForm === 'corto') {
+    hairTop = `<path d="M -23,82 Q -20,68 0,65 Q 20,68 23,82 Q 22,92 20,98 L -20,98 Q -22,92 -23,82 Z" fill="${hairColor}"/>`;
+    hairSides = `<path d="M -20,90 L -20,108 L -17,108 L -17,90 Z M 20,90 L 20,108 L 17,108 L 17,90 Z" fill="${hairColor}"/>`;
+  } else if (hairForm === 'rapado') {
+    hairTop = `<path d="M -20,85 Q -20,72 0,70 Q 20,72 20,85 Q 18,82 0,83 Q -18,82 -20,85 Z" fill="${hairColor}" opacity="0.6"/>`;
+  } else if (hairForm === 'afro') {
+    hairBack = `<circle cx="0" cy="78" r="33" fill="${hairColor}"/>`;
+    hairTop = `<circle cx="0" cy="65" r="28" fill="${hairColor}"/>`;
+  } else if (hairForm === 'trenzas') {
+    hairTop = `<path d="M -23,82 Q -20,68 0,65 Q 20,68 23,82 Q 22,92 21,108 L -21,108 Q -22,95 -23,82 Z" fill="${hairColor}"/>`;
+    hairSides = `<path d="M -22,98 L -25,180 L -19,180 L -16,98 Z M 22,98 L 25,180 L 19,180 L 16,98 Z" fill="${hairColor}"/>`;
+  }
+
+  let chestMarker = '';
+  if (b['pecho'] === 'tejido') {
+    chestMarker = `<path d="M ${w(-14)},162 Q ${w(-8)},178 0,170 M ${w(14)},162 Q ${w(8)},178 0,170" stroke="${outline}" stroke-width="0.8" fill="none" opacity="0.55"/>`;
+  } else if (b['pecho'] === 'top-scars') {
+    chestMarker = `<line x1="${w(-13)}" y1="158" x2="${w(-3)}" y2="158" stroke="${outline}" stroke-width="1.1" opacity="0.7"/><line x1="${w(3)}" y1="158" x2="${w(13)}" y2="158" stroke="${outline}" stroke-width="1.1" opacity="0.7"/>`;
+  } else if (b['pecho'] === 'binder') {
+    chestMarker = `<rect x="${w(-23)}" y="148" width="${w(46)}" height="22" fill="${outline}" opacity="0.18" rx="2"/><line x1="${w(-22)}" y1="155" x2="${w(22)}" y2="155" stroke="${outline}" stroke-width="0.6" opacity="0.4"/>`;
+  }
+
+  let facialHairSvg = b['vello-facial'] ? `<path d="M -12,112 Q 0,118 12,112 Q 8,116 0,116 Q -8,116 -12,112 Z" fill="${hairColor}" opacity="0.85"/>` : '';
+
+  let bellyMarker = b['embarazo'] ? `<ellipse cx="0" cy="225" rx="${w(38)}" ry="42" fill="${skin}" stroke="${outline}" stroke-width="1.2"/>` : '';
+
+  let leftArm = `<path d="M ${w(-22)},134 Q ${w(-38)},165 ${w(-38)},225 Q ${w(-38)},270 ${w(-34)},280 L ${w(-22)},280 Q ${w(-24)},260 ${w(-22)},225 Q ${w(-22)},180 ${w(-14)},142 Z" fill="${skin}" stroke="${outline}" stroke-width="1.2"/>`;
+  let rightArm = `<path d="M ${w(22)},134 Q ${w(38)},165 ${w(38)},225 Q ${w(38)},270 ${w(34)},280 L ${w(22)},280 Q ${w(24)},260 ${w(22)},225 Q ${w(22)},180 ${w(14)},142 Z" fill="${skin}" stroke="${outline}" stroke-width="1.2"/>`;
+  if (b['extremidades'] === 'sup-d') rightArm = `<path d="M ${w(22)},134 Q ${w(38)},165 ${w(38)},200 Q ${w(36)},215 ${w(28)},218 Q ${w(20)},215 ${w(22)},200 Q ${w(22)},175 ${w(14)},142 Z" fill="${skin}" stroke="${outline}" stroke-width="1.2"/>`;
+  else if (b['extremidades'] === 'sup-i') leftArm = `<path d="M ${w(-22)},134 Q ${w(-38)},165 ${w(-38)},200 Q ${w(-36)},215 ${w(-28)},218 Q ${w(-20)},215 ${w(-22)},200 Q ${w(-22)},175 ${w(-14)},142 Z" fill="${skin}" stroke="${outline}" stroke-width="1.2"/>`;
+
+  let leftLeg = `<rect x="${w(-22)}" y="308" width="${w(20)}" height="100" rx="9" fill="${skin}" stroke="${outline}" stroke-width="1.2"/>`;
+  let rightLeg = `<rect x="${w(2)}" y="308" width="${w(20)}" height="100" rx="9" fill="${skin}" stroke="${outline}" stroke-width="1.2"/>`;
+  if (b['extremidades'] === 'inf-d') rightLeg = `<rect x="${w(2)}" y="308" width="${w(20)}" height="50" rx="9" fill="${skin}" stroke="${outline}" stroke-width="1.2"/>`;
+  else if (b['extremidades'] === 'inf-i') leftLeg = `<rect x="${w(-22)}" y="308" width="${w(20)}" height="50" rx="9" fill="${skin}" stroke="${outline}" stroke-width="1.2"/>`;
+
+  let legs = `<path d="M ${w(-25)},275 Q ${w(-28)},295 ${w(-22)},310 L ${w(22)},310 Q ${w(28)},295 ${w(25)},275 Z" fill="${skin}" stroke="${outline}" stroke-width="1.2"/>${leftLeg}${rightLeg}`;
+
+  let wheelchair = '';
+  if (isWheelchair) {
+    legs = `<path d="M ${w(-25)},275 Q ${w(-28)},295 ${w(-22)},310 L ${w(22)},310 Q ${w(28)},295 ${w(25)},275 Z" fill="${skin}" stroke="${outline}" stroke-width="1.2"/><rect x="${w(-22)}" y="308" width="${w(20)}" height="60" rx="9" fill="${skin}" stroke="${outline}" stroke-width="1.2"/><rect x="${w(2)}" y="308" width="${w(20)}" height="60" rx="9" fill="${skin}" stroke="${outline}" stroke-width="1.2"/>`;
+    wheelchair = `<rect x="${w(-32)}" y="368" width="${w(64)}" height="10" rx="2" fill="#5c4a55" opacity="0.85"/><line x1="${w(-30)}" y1="368" x2="${w(-30)}" y2="280" stroke="#5c4a55" stroke-width="2.5"/><line x1="${w(30)}" y1="368" x2="${w(30)}" y2="280" stroke="#5c4a55" stroke-width="2.5"/><circle cx="${w(-44)}" cy="395" r="34" fill="none" stroke="#5c4a55" stroke-width="2.5"/><circle cx="${w(-44)}" cy="395" r="22" fill="none" stroke="#5c4a55" stroke-width="1.2"/><circle cx="${w(44)}" cy="395" r="34" fill="none" stroke="#5c4a55" stroke-width="2.5"/><circle cx="${w(44)}" cy="395" r="22" fill="none" stroke="#5c4a55" stroke-width="1.2"/>`;
+  }
+
+  let assist = '';
+  if (baston && !isWheelchair) assist = `<line x1="${w(50)}" y1="200" x2="${w(58)}" y2="408" stroke="#5c4a55" stroke-width="2.5"/><circle cx="${w(50)}" cy="195" r="5" fill="#5c4a55"/>`;
+  else if (bastonBlanco && !isWheelchair) assist = `<line x1="${w(50)}" y1="200" x2="${w(58)}" y2="408" stroke="white" stroke-width="2.8"/><line x1="${w(50)}" y1="200" x2="${w(58)}" y2="408" stroke="#b14c66" stroke-width="1.2" stroke-dasharray="14 6"/><circle cx="${w(50)}" cy="195" r="5" fill="white" stroke="#5c4a55" stroke-width="1"/>`;
+  else if (muletas && !isWheelchair) assist = `<line x1="${w(-50)}" y1="180" x2="${w(-50)}" y2="408" stroke="#5c4a55" stroke-width="2.5"/><line x1="${w(-58)}" y1="178" x2="${w(-42)}" y2="178" stroke="#5c4a55" stroke-width="2.5"/><line x1="${w(50)}" y1="180" x2="${w(50)}" y2="408" stroke="#5c4a55" stroke-width="2.5"/><line x1="${w(42)}" y1="178" x2="${w(58)}" y2="178" stroke="#5c4a55" stroke-width="2.5"/>`;
+
+  return `<g transform="translate(120, 0)">${wheelchair}${assist}${hairBack}<ellipse cx="0" cy="98" rx="22" ry="26" fill="${skin}" stroke="${outline}" stroke-width="1.2"/>${hairTop}${hairSides}${facialHairSvg}<rect x="-7" y="120" width="14" height="14" fill="${skin}" stroke="${outline}" stroke-width="1.2"/>${leftArm}${rightArm}<path d="M ${w(-22)},134 Q ${w(-28)},165 ${w(-24)},200 Q ${w(-28)},235 ${w(-25)},275 L ${w(25)},275 Q ${w(28)},235 ${w(24)},200 Q ${w(28)},165 ${w(22)},134 Q ${w(14)},128 0,130 Q ${w(-14)},128 ${w(-22)},134 Z" fill="${skin}" stroke="${outline}" stroke-width="1.2"/>${chestMarker}${bellyMarker}${legs}</g>`;
+}
+
+function generateBodyDescription() {
+  const b = state.body;
+  const parts = [];
+  const tallaLabels = { 'muy-delgade': 'muy delgade', 'delgade': 'delgade', 'medie': 'medie', 'robuste': 'cuerpo robuste', 'gorde': 'cuerpo grande / gorde', 'super-gorde': 'cuerpo muy grande / super-gorde' };
+  parts.push(tallaLabels[b['talla']] || 'medie');
+  const skinPos = b['piel'];
+  parts.push(skinPos < 14 ? 'piel muy clara' : skinPos < 28 ? 'piel clara' : skinPos < 42 ? 'piel media-clara' : skinPos < 58 ? 'piel media' : skinPos < 72 ? 'piel media-oscura' : skinPos < 86 ? 'piel oscura' : 'piel muy oscura');
+  const hairLabels = { largo: 'pelo largo', medio: 'pelo medio', corto: 'pelo corto', rapado: 'pelo rapado', afro: 'afro', trenzas: 'trenzas', calva: 'sin pelo' };
+  if (b['pelo-forma'] !== 'medio') parts.push(hairLabels[b['pelo-forma']]);
+  const pechoLabels = { tejido: 'tejido mamario visible', plano: 'pecho plano', 'top-scars': 'cicatrices de cirugía top visibles', binder: 'binder visible' };
+  if (pechoLabels[b['pecho']]) parts.push(pechoLabels[b['pecho']]);
+  if (b['vello-facial']) parts.push('vello facial');
+  const movLabels = { silla: 'usa silla de ruedas', baston: 'usa bastón', muletas: 'usa muletas' };
+  if (movLabels[b['movilidad']]) parts.push(movLabels[b['movilidad']]);
+  const limbLabels = { 'sup-d': 'extremidad superior derecha parcial', 'sup-i': 'extremidad superior izquierda parcial', 'inf-d': 'extremidad inferior derecha parcial', 'inf-i': 'extremidad inferior izquierda parcial' };
+  if (limbLabels[b['extremidades']]) parts.push(limbLabels[b['extremidades']]);
+  if (b['embarazo']) parts.push('embarazo visible');
+  if (b['lactancia']) parts.push('en lactancia');
+  if (b['canas']) parts.push('canas visibles');
+  if (b['arrugas']) parts.push('arrugas y marcas de edad visibles');
+  if (b['baston-blanco']) parts.push('usa bastón blanco');
+  if (b['audifonos']) parts.push('audífonos visibles');
+  if (b['lengua-senas']) parts.push('lengua de señas como práctica corporal');
+  const velloLabels = { depilade: 'cuerpo depilade', parcial: 'vellosidad parcial', visible: 'vello corporal visible' };
+  if (velloLabels[b['vello-corporal']]) parts.push(velloLabels[b['vello-corporal']]);
+  if (b['tatuajes']) parts.push('tatuajes visibles');
+  if (b['piercings']) parts.push('piercings visibles');
+  if (b['ostomia']) parts.push('ostomía visible');
+  if (b['cicatrices']) parts.push('otras cicatrices visibles');
+  if (b['en-cambio']) parts.push('cuerpo en cambio activo');
+  return parts.join(' · ');
+}
+
+// ============= RENDERERS =============
+const mainSteps = document.getElementById('mainSteps');
+
+function renderAllSteps() {
+  let html = '';
+  // Step 0: Welcome + Disclaimers
+  html += `
+    <section class="step" data-step="0">
+      <div class="step-eyebrow">Paso 1 · Antes de comenzar</div>
+      <h2 class="step-title">Bienvenid_. Esto es lo que vas a encontrar.</h2>
+      <div class="welcome-text">
+        <p>Esta es <strong>una herramienta reflexiva</strong> para mapear tu sexualidad como configuración multi-dimensional, fluida y datada. No es un test, no es un diagnóstico: es un espacio de auto-reconocimiento. Tómate el tiempo que necesites; puedes saltar dimensiones que no te resuenen y volver después.</p>
+      </div>
+
+      <h3 class="welcome-section-title">¿Para qué sirve esta herramienta?</h3>
+      <ul class="welcome-list">
+        <li>Auto-reconocer tu configuración sexual actual sin imposiciones externas</li>
+        <li>Visibilizar dimensiones de tu sexualidad que la nomenclatura tradicional invisibiliza</li>
+        <li>Generar un snapshot personal datado que puedes revisitar en distintos momentos para leer la dirección de tu trayectoria sexual</li>
+        <li>Tener un material concreto para llevar a tu sexólogue, terapeuta o pareja como punto de partida de una conversación</li>
+        <li>Aprender vocabulario contemporáneo de la sexología afirmativa, feminista y queer</li>
+      </ul>
+
+      <h3 class="welcome-section-title">Mapa del recorrido</h3>
+      <ol class="welcome-list welcome-roadmap">
+        <li>Antes de comenzar (estás aquí)</li>
+        <li>Construye tu cuerpa/o en palabras</li>
+        <li>Identidad de género</li>
+        <li>Sexo asignado y corporalidad sexual</li>
+        <li>Atracción (sexual, romántica, estética)</li>
+        <li>Práctica sexual</li>
+        <li>Estructura vincular</li>
+        <li>Variantes consensuadas</li>
+        <li>Mediaciones y contextos</li>
+        <li>Salud sexual y reproductiva</li>
+        <li>Placer y satisfacción</li>
+        <li>Comunicación erótica</li>
+        <li>Contexto vital e interseccional</li>
+        <li>Tu expresiograma personal (snapshot final)</li>
+      </ol>
+
+      <h3 class="welcome-section-title">Antes de continuar, seis cosas</h3>
+      <div class="disclaimers">
+        <div class="disclaimer-card"><div class="disclaimer-icon">18</div><div class="disclaimer-content"><h3>Para personas mayores de 18 años</h3><p>Este instrumento contiene contenido explícito sobre sexualidad. Si tienes menos de 18 años, te invitamos a no continuar.</p></div></div>
+        <div class="disclaimer-card"><div class="disclaimer-icon">✓</div><div class="disclaimer-content"><h3>Herramienta reflexiva</h3><p>No es diagnóstico. No evalúa, no califica, no patologiza. Tampoco reemplaza acompañamiento clínico cuando es necesario.</p></div></div>
+        <div class="disclaimer-card"><div class="disclaimer-icon">⚐</div><div class="disclaimer-content"><h3>Todas las expresiones son legítimas de la diversidad humana</h3><p>Compromiso depatologizante: si a ti no te representa, a otras personas sí. Te invitamos a leer esta herramienta sin juicios.</p></div></div>
+        <div class="disclaimer-card"><div class="disclaimer-icon">🔒</div><div class="disclaimer-content"><h3>Privacidad de tus datos</h3><p>Todo lo que marcas queda <strong>solo en tu navegador</strong>. Nada se envía a ningún servidor. Si cierras la página sin imprimir, se pierde.</p></div></div>
+        <div class="disclaimer-card sensitive"><div class="disclaimer-icon">♡</div><div class="disclaimer-content"><h3>Contenido sensible</h3><p>Algunas dimensiones tocan temas sensibles: violencia sexual, salud mental, kinks. Puedes saltar cualquier dimensión que te haga daño en este momento.</p></div></div>
+        <div class="disclaimer-card sensitive"><div class="disclaimer-icon">↻</div><div class="disclaimer-content"><h3>La sexualidad fluye y no todo te representa</h3><p>Las etiquetas existen solo para las personas a quienes les son útiles, no todas tienen que aplicar en tu realidad.</p></div></div>
+      </div>
+
+      <div class="enfoque-statement">
+        Este instrumento es <strong>humanista · interseccional · con enfoque de género</strong>.
+      </div>
+
+      <div class="recomendacion">
+        <strong>Recomendación:</strong> atraviesa esta herramienta acompañadx de un especialista en sexualidad. El auto-reconocimiento se enriquece cuando hay alguien con formación que lo acompaña.
+      </div>
+
+      <div class="consent-checkbox" id="consentBox">
+        <input type="checkbox" id="consentCheck">
+        <label for="consentCheck">He leído los puntos anteriores, soy mayor de edad, y deseo continuar.</label>
+      </div>
+
+      <div class="marco-teorico">
+        <h3>Marco teórico</h3>
+        <p class="credit">Recopilado y creado por <strong>Dra. Abigail Canales Ibarra</strong> · Médica y Sexóloga.<br>Esta herramienta integra contribuciones de:</p>
+        <div class="group-title">Sexología base · modelo del Expresiograma</div>
+        <p class="author-list"><strong>Juan Luis Álvarez-Gayou Jurgenson</strong> (México) — Expresiograma, expresiones comportamentales · <strong>Eusebio Rubio Aurioles</strong> (México) — cuatro holones de la sexualidad · <strong>Alfred Kinsey</strong> (1948) — escala de orientación · <strong>Fritz Klein</strong> (1978) — Klein Sexual Orientation Grid · <strong>Sam Killermann</strong> & <strong>Trans Student Educational Resources</strong> — Genderbread Person, Gender Unicorn.</p>
+        <div class="group-title">Sexología feminista</div>
+        <p class="author-list"><strong>Anne Koedt</strong> (1970) — mito del orgasmo vaginal · <strong>Shere Hite</strong> — Informe Hite · <strong>Audre Lorde</strong> — usos de lo erótico · <strong>Betty Dodson</strong> — masturbación como práctica feminista · <strong>Annie Sprinkle</strong> — sex-positive · <strong>Esther Perel</strong> — eroticismo de pareja · <strong>Diana Richardson</strong> — slow sex · <strong>Emily Nagoski</strong> — Come As You Are · <strong>Lynn Segal</strong> — ageísmo erótico · <strong>Alice Bunker Stockham</strong> (1896) — karezza · <strong>Marina Castañeda</strong> (México) · <strong>Esther Corona</strong> (México) · <strong>Coral Herrera Gómez</strong> (España).</p>
+        <div class="group-title">Teoría queer y feminista</div>
+        <p class="author-list"><strong>Simone de Beauvoir</strong> — el segundo sexo · <strong>Judith Butler</strong> — performatividad · <strong>Michel Foucault</strong> — historia de la sexualidad · <strong>Gayle Rubin</strong> — Thinking Sex (1984) · <strong>Sara Ahmed</strong> — fenomenología queer · <strong>Eve Sedgwick</strong> — epistemología del closet · <strong>Adrienne Rich</strong> — heterosexualidad obligatoria · <strong>Monique Wittig</strong> — pensamiento heterosexual.</p>
+        <div class="group-title">Decolonial e interseccional</div>
+        <p class="author-list"><strong>Gloria Anzaldúa</strong> — borderlands queer chicana · <strong>María Lugones</strong> — sistema moderno-colonial de género · <strong>Yuderkys Espinosa Miñoso</strong> — feminismo decolonial latinoamericano · <strong>Lorena Cabnal</strong> — feminismo comunitario maya · <strong>Rita Segato</strong> — antropología feminista · <strong>bell hooks</strong> — All About Love · <strong>Marta Lamas</strong> (México) · <strong>Sayak Valencia</strong> (México).</p>
+        <div class="group-title">Cuerpo, gordura, edad, discapacidad</div>
+        <p class="author-list"><strong>Magdalena Piñeyro</strong> (España) & <strong>Constanza Álvarez Castillo</strong> (Chile) — liberación gorda · <strong>Eli Clare</strong> & <strong>Mia Mingus</strong> — crip theory y sexualidad · <strong>Robert McRuer</strong> — crip theory · <strong>Qwo-Li Driskill</strong> — queer indígena, two-spirit.</p>
+        <div class="group-title">Kink, no-monogamia, sexualidades disidentes</div>
+        <p class="author-list"><strong>Patrick Califia</strong>, <strong>Carol Queen</strong>, <strong>Tristan Taormino</strong> — sexología kink-aware · <strong>Dossie Easton & Janet Hardy</strong> — The Ethical Slut · <strong>Brigitte Vasallo</strong> — pensamiento monógamo.</p>
+        <div class="group-title">Voces trans y BIPOC</div>
+        <p class="author-list"><strong>Janet Mock</strong>, <strong>Imara Jones</strong> — voces trans BIPOC · <strong>Berenice Bento</strong> (Brasil) — teoría trans · <strong>Magnus Hirschfeld</strong> (1899) — sexualidad como espectro temprano.</p>
+      </div>
+
+      <div class="crisis-resources">
+        <h3>Si en algún momento necesitas apoyo</h3>
+        <ul>
+          <li><strong>SAPTEL · Línea de la Vida</strong> (México, 24h, gratuita y confidencial): <code>800-290-0024</code></li>
+          <li><strong>Línea Mujeres CDMX</strong> (violencia hacia mujeres, 24h): <code>*765</code></li>
+          <li><strong>Yaaj México</strong> (acompañamiento LGBTI+): <code>yaajmexico.org</code></li>
+          <li><strong>AVA Asistencia a Víctimas de Agresión Sexual</strong>: <code>ava.org.mx</code></li>
+          <li>En crisis fuera de México: tu línea local de salud mental o salud sexual de confianza.</li>
+        </ul>
+      </div>
+    </section>
+  `;
+  // Step 1: Body builder
+  html += `
+    <section class="step" data-step="1">
+      <div class="step-eyebrow">Paso 2 · Punto de partida</div>
+      <h2 class="step-title">Construye tu cuerpa/o en palabras</h2>
+      <p class="step-desc">Eliges palabras y tu cuerpo se va dibujando en tiempo real. Las secciones están plegables: solo abre las que te interesen. Cada combinación es válida —no hay un cuerpo "correcto"—. Pasa el cursor sobre cada opción para leer su definición.</p>
+      <div class="skip-body-banner">
+        <div class="skip-body-text"><strong>¿Prefieres NO construir cuerpo?</strong> Para personas con dismorfia corporal, sobrevivientes de violencia, personas con TCA o quien simplemente no quiera graficarse: puedes saltar esta sección y pasar directo a las dimensiones. Tu snapshot mostrará "cuerpo: prefiero no graficar".</div>
+        <button class="skip-body-btn" id="skipBodyBtn">Saltar construcción de cuerpo →</button>
+      </div>
+      <div class="body-skipped-banner" id="bodySkippedBanner">
+        <span><strong style="color:var(--accent-jade);">Has elegido no construir cuerpo.</strong> Decisión legítima. Tu snapshot reflejará esto.</span>
+        <button id="unskipBodyBtn">Volver a construir</button>
+      </div>
+      <div class="privacy-banner">
+        <div class="privacy-icon">i</div>
+        <div class="privacy-text"><strong>Privacidad:</strong> este avatar visual <strong>NO</strong> contiene tus genitales ni configuración íntima. Esa información va, con el detalle y privacidad que tú elijas, en la siguiente sección del instrumento. Esta separación sigue la práctica internacional de la Gender Unicorn (TSER, 2015) y la sexología afirmativa contemporánea.</div>
+      </div>
+      <div class="builder">
+        <div class="builder-preview">
+          <svg viewBox="0 0 240 420" id="bodyPreview" xmlns="http://www.w3.org/2000/svg"></svg>
+          <div class="preview-label" id="bodyDescLabel"></div>
+          <input type="text" class="body-name-input" id="bodyNameInput" placeholder="¿Cómo nombras tu cuerpa/o? (opcional)">
+        </div>
+        <div class="builder-axes" id="builderAxes"></div>
+      </div>
+    </section>
+  `;
+  dimensions.forEach((d, i) => {
+    const intro = dimensionIntros[d.key];
+    html += `
+      <section class="step" data-step="${i + 2}" data-dim="${d.key}">
+        <div class="step-eyebrow">Paso ${i + 3} · Dimensión ${d.id}</div>
+        <h2 class="step-title">${d.title}</h2>
+        <p class="step-desc">${d.desc}</p>
+        <div class="step-fluidity-note">${d.fluidityNote}</div>
+        ${intro ? `
+          <div class="dim-intro">
+            <div class="dim-intro-frame">${intro.frame}</div>
+            <div class="dim-intro-pause">
+              <div class="dim-intro-pause-label">Antes de marcar, una pausa</div>
+              <ul>${intro.questions.map(q => `<li>${q}</li>`).join('')}</ul>
+            </div>
+            <div class="dim-intro-validation">
+              <strong>Todas las opciones que verás son válidas.</strong> Las micro-afirmaciones que aparecen junto a algunas son <em>trabajo específico de reparación</em> para identidades históricamente más patologizadas, no marcas de jerarquía.
+            </div>
+            <button class="dim-skip-btn" data-skip="${d.key}">Saltar esta dimensión por ahora →</button>
+          </div>
+        ` : ''}
+        <div class="skipped-banner">
+          <span>Has elegido saltar esta dimensión. Tu snapshot la mostrará como "saltada por elección".</span>
+          <button data-unskip="${d.key}">Volver a llenarla</button>
+        </div>
+        ${renderDimensionForm(d)}
+      </section>
+    `;
+  });
+  html += `
+    <section class="step" data-step="13">
+      <div class="step-eyebrow">Paso 14 · Tu configuración</div>
+      <h2 class="step-title">Mi <em style="font-style:italic;color:var(--accent-rose)">Expresiograma</em></h2>
+      <div class="snapshot" id="snapshot"></div>
+    </section>
+  `;
+  mainSteps.innerHTML = html;
+  renderBuilder();
+  bindEvents();
+  updateBodyPreview();
+  showStep(0);
+}
+
+function renderBuilder() {
+  const container = document.getElementById('builderAxes');
+  container.innerHTML = bodyAxes.map(axis => `
+    <div class="axis-section ${axis.open ? 'open' : ''}" data-axis="${axis.id}">
+      <div class="axis-header"><div class="axis-title">${axis.title}</div><div class="axis-toggle">▾</div></div>
+      <div class="axis-body">${axis.chips.map(chip => renderChip(chip)).join('')}</div>
+    </div>
+  `).join('');
+  container.querySelectorAll('.axis-header').forEach(h => h.addEventListener('click', () => h.parentElement.classList.toggle('open')));
+  container.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => {
+    state.body[c.dataset.key] = c.dataset.value;
+    c.parentElement.querySelectorAll('.chip').forEach(s => s.classList.remove('selected'));
+    c.classList.add('selected');
+    updateBodyPreview();
+  }));
+  container.querySelectorAll('.toggle-switch').forEach(t => t.addEventListener('click', () => {
+    state.body[t.dataset.key] = !state.body[t.dataset.key];
+    t.classList.toggle('on');
+    updateBodyPreview();
+  }));
+  container.querySelectorAll('.skin-slider').forEach(s => s.addEventListener('input', () => {
+    state.body['piel'] = parseInt(s.value);
+    updateBodyPreview();
+  }));
+}
+
+function renderChip(chip) {
+  const tag = chip.textOnly ? '<span class="text-only-tag" title="Aparece en tu descripción textual, no en el avatar">solo texto</span>' : '';
+  if (chip.type === 'single') {
+    return `
+      <div class="chip-group">
+        <div class="chip-group-label">${chip.label} ${tag}</div>
+        <div class="chips">
+          ${chip.options.map(o => `<div class="chip ${state.body[chip.key] === o.v ? 'selected' : ''}" data-key="${chip.key}" data-value="${o.v}" title="${o.d || ''}">${o.l}</div>`).join('')}
+        </div>
+        ${chip.options.find(o => o.d) ? `<div class="chip-desc">Pasa el cursor sobre cada opción para leer su definición</div>` : ''}
+      </div>
+    `;
+  }
+  if (chip.type === 'toggle') {
+    return `
+      <div class="toggle-row">
+        <div class="toggle-switch ${state.body[chip.key] ? 'on' : ''}" data-key="${chip.key}"></div>
+        <div class="toggle-content">
+          <div class="toggle-label">${chip.label} ${tag}</div>
+          ${chip.desc ? `<div class="toggle-desc">${chip.desc}</div>` : ''}
+        </div>
+      </div>
+    `;
+  }
+  if (chip.type === 'slider') {
+    return `
+      <div class="chip-group">
+        <div class="chip-group-label">${chip.label}</div>
+        <input type="range" class="skin-slider" min="0" max="100" value="${state.body[chip.key]}" data-key="${chip.key}">
+        ${chip.desc ? `<div class="chip-desc">${chip.desc}</div>` : ''}
+      </div>
+    `;
+  }
+  return '';
+}
+
+function updateBodyPreview() {
+  const svg = document.getElementById('bodyPreview');
+  if (svg) svg.innerHTML = buildBody(state);
+  const label = document.getElementById('bodyDescLabel');
+  if (label) label.innerHTML = `<strong>Mi cuerpa/o:</strong><br>${generateBodyDescription()}`;
+}
+
+function renderDimensionForm(d) {
+  if (d.subSections) {
+    return d.subSections.map(sub => `
+      <div class="sub-section">
+        <h3 class="sub-section-title">${sub.title}</h3>
+        <p class="sub-section-desc">${sub.desc}</p>
+        ${sub.warning ? `<div class="tw-banner"><div class="tw-icon">!</div><div class="tw-text"><strong>Aviso de contenido:</strong> ${sub.warning}</div></div>` : ''}
+        ${renderOptionsList(sub.options, d.key, sub.key, d.temporal, d.intensity)}
+        <div class="dim-other">
+          <label>Otra (${sub.title.toLowerCase().replace(/^[a-e] · /, '')})</label>
+          <input type="text" class="other-input" data-other="${d.key}.${sub.key}" placeholder="Si tu manera de nombrarlo no aparece arriba, escríbela aquí">
+        </div>
+      </div>
+    `).join('') + renderDimensionExtras(d);
+  }
+  return renderOptionsList(d.options, d.key, null, d.temporal, d.intensity) + renderDimensionExtras(d);
+}
+
+function renderOptionsList(options, dimKey, subKey, temporal, intensity) {
+  return `<div class="dim-options">${options.map(o => renderOption(o, dimKey, subKey, temporal, intensity)).join('')}</div>`;
+}
+
+function renderOption(option, dimKey, subKey, temporal, intensity) {
+  const label = option.l;
+  const desc = option.d || '';
+  const aff = option.a || '';
+  const flagKey = flagFor[label.toLowerCase()] || flagFor[label];
+  const flagHTML = flagKey && flagLib[flagKey] ? `<span class="option-flag" role="img" aria-label="Bandera de orgullo: ${label}">${flagLib[flagKey]}</span>` : '';
+  const affHTML = aff ? `<div class="option-aff">${aff}</div>` : '';
+  const dataKey = subKey ? `${dimKey}.${subKey}.${label}` : `${dimKey}.${label}`;
+  let timeHTML = '';
+  if (temporal) {
+    timeHTML = `
+      <div class="control-group">
+        <span class="control-label">Cuándo</span>
+        <div class="time-toggles" role="group" aria-label="Marcadores temporales">
+          <button class="time-pill" data-time="pasado" data-key="${dataKey}" aria-pressed="false">Pasado</button>
+          <button class="time-pill" data-time="presente" data-key="${dataKey}" aria-pressed="false">Presente</button>
+          <button class="time-pill" data-time="ideal" data-key="${dataKey}" aria-pressed="false">Ideal</button>
+        </div>
+      </div>`;
+  }
+  let intensityHTML = '';
+  if (intensity) {
+    intensityHTML = `
+      <div class="control-group">
+        <span class="control-label">Intensidad</span>
+        <div class="intensity-bar" data-key="${dataKey}">
+          <div class="intensity-pip" data-level="1" title="mínima"></div>
+          <div class="intensity-pip" data-level="2" title="preferente"></div>
+          <div class="intensity-pip" data-level="3" title="predominante"></div>
+          <div class="intensity-pip" data-level="4" title="exclusiva"></div>
+        </div>
+        <span class="intensity-labels">mínima → exclusiva</span>
+      </div>`;
+  }
+  const fluidHTML = `
+    <div class="control-group">
+      <label class="change-toggle">
+        <input type="checkbox" data-fluid="${dataKey}">
+        <span>Esto puede cambiar / siento que fluye</span>
+      </label>
+    </div>`;
+  return `
+    <div class="dim-option" data-option="${dataKey}">
+      <div class="dim-option-head">
+        <div class="dim-option-check"></div>
+        <div class="dim-option-body">
+          <div class="dim-option-name-row">${flagHTML}<span class="dim-option-name">${label}</span></div>
+          ${desc ? `<div class="dim-option-desc">${desc}</div>` : ''}
+          ${affHTML}
+        </div>
+      </div>
+      <div class="dim-option-controls">${timeHTML}${intensityHTML}${fluidHTML}</div>
+    </div>`;
+}
+
+function renderDimensionExtras(d) {
+  let html = '';
+  if (d.allowOther && !d.subSections) {
+    html += `<div class="dim-other"><label>Otra (que no aparece arriba)</label><input type="text" class="other-input" data-other="${d.key}" placeholder="Escribe aquí lo que no esté en la lista"></div>`;
+  }
+  if (d.notes) {
+    html += `<div class="dim-notes"><label>Notas o reflexiones (opcional)</label><textarea data-notes="${d.key}" placeholder="Lo que quieras anotar sobre esta dimensión —descubrimientos, dudas, preguntas para tu próxima revisión—"></textarea></div>`;
+  }
+  return html;
+}
+
+function bindEvents() {
+  const consentCheck = document.getElementById('consentCheck');
+  if (consentCheck) consentCheck.addEventListener('change', () => { state.consented = consentCheck.checked; });
+
+  const nameInput = document.getElementById('bodyNameInput');
+  if (nameInput) nameInput.addEventListener('input', () => { state.bodyName = nameInput.value; });
+
+  const skipBodyBtn = document.getElementById('skipBodyBtn');
+  if (skipBodyBtn) skipBodyBtn.addEventListener('click', () => {
+    state.bodySkipped = true;
+    document.querySelector('.step[data-step="1"]').classList.add('body-skipped');
+    navigate(1);
+  });
+
+  const unskipBodyBtn = document.getElementById('unskipBodyBtn');
+  if (unskipBodyBtn) unskipBodyBtn.addEventListener('click', () => {
+    state.bodySkipped = false;
+    document.querySelector('.step[data-step="1"]').classList.remove('body-skipped');
+  });
+
+  document.querySelectorAll('.dim-option-head').forEach(head => {
+    head.addEventListener('click', () => {
+      const option = head.parentElement;
+      const dataKey = option.dataset.option;
+      option.classList.toggle('selected');
+      if (option.classList.contains('selected')) ensureSelection(dataKey);
+      else removeSelection(dataKey);
+    });
+  });
+
+  document.querySelectorAll('.time-pill').forEach(pill => {
+    pill.addEventListener('click', e => {
+      e.stopPropagation();
+      const time = pill.dataset.time;
+      const key = pill.dataset.key;
+      pill.classList.toggle('active');
+      pill.setAttribute('aria-pressed', pill.classList.contains('active') ? 'true' : 'false');
+      ensureSelection(key);
+      const sel = getSelection(key);
+      if (pill.classList.contains('active')) {
+        if (!sel.times) sel.times = [];
+        if (!sel.times.includes(time)) sel.times.push(time);
+      } else sel.times = (sel.times || []).filter(t => t !== time);
+    });
+  });
+
+  document.querySelectorAll('.intensity-bar').forEach(bar => {
+    const key = bar.dataset.key;
+    bar.querySelectorAll('.intensity-pip').forEach(pip => {
+      pip.addEventListener('click', e => {
+        e.stopPropagation();
+        const level = parseInt(pip.dataset.level);
+        ensureSelection(key);
+        const sel = getSelection(key);
+        sel.intensity = sel.intensity === level ? 0 : level;
+        bar.querySelectorAll('.intensity-pip').forEach(p => p.classList.toggle('active', parseInt(p.dataset.level) <= sel.intensity));
+      });
+    });
+  });
+
+  document.querySelectorAll('input[data-fluid]').forEach(cb => {
+    cb.addEventListener('change', e => { e.stopPropagation(); const key = cb.dataset.fluid; ensureSelection(key); getSelection(key).fluid = cb.checked; });
+    cb.addEventListener('click', e => e.stopPropagation());
+  });
+
+  document.querySelectorAll('input[data-other], textarea[data-notes]').forEach(input => {
+    input.addEventListener('click', e => e.stopPropagation());
+    input.addEventListener('input', () => {
+      const otherKey = input.dataset.other;
+      const notesKey = input.dataset.notes;
+      if (otherKey) {
+        const parts = otherKey.split('.');
+        if (parts.length === 1) state.selections[parts[0]]._other = input.value;
+        else { if (!state.selections[parts[0]][parts[1]]) state.selections[parts[0]][parts[1]] = {}; state.selections[parts[0]][parts[1]]._other = input.value; }
+      }
+      if (notesKey) state.selections[notesKey]._notes = input.value;
+    });
+  });
+
+  document.querySelectorAll('[data-skip]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.skip;
+      state.skipped[key] = true;
+      const step = btn.closest('.step');
+      if (step) step.classList.add('skipped');
+      navigate(1);
+    });
+  });
+
+  document.querySelectorAll('[data-unskip]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.unskip;
+      state.skipped[key] = false;
+      const step = btn.closest('.step');
+      if (step) step.classList.remove('skipped');
+    });
+  });
+
+  document.getElementById('prevBtn').addEventListener('click', () => navigate(-1));
+  document.getElementById('nextBtn').addEventListener('click', () => navigate(1));
+  document.querySelectorAll('.progress-dot').forEach(dot => dot.addEventListener('click', () => showStep(parseInt(dot.dataset.step))));
+}
+
+function ensureSelection(dataKey) {
+  const parts = dataKey.split('.');
+  if (parts.length === 2) { if (!state.selections[parts[0]][parts[1]]) state.selections[parts[0]][parts[1]] = { times: [], intensity: 0, fluid: false }; }
+  else if (parts.length === 3) { if (!state.selections[parts[0]][parts[1]]) state.selections[parts[0]][parts[1]] = {}; if (!state.selections[parts[0]][parts[1]][parts[2]]) state.selections[parts[0]][parts[1]][parts[2]] = { times: [], intensity: 0, fluid: false }; }
+}
+function getSelection(dataKey) {
+  const parts = dataKey.split('.');
+  if (parts.length === 2) return state.selections[parts[0]][parts[1]];
+  if (parts.length === 3) return state.selections[parts[0]][parts[1]][parts[2]];
+}
+function removeSelection(dataKey) {
+  const parts = dataKey.split('.');
+  if (parts.length === 2) delete state.selections[parts[0]][parts[1]];
+  if (parts.length === 3) delete state.selections[parts[0]][parts[1]][parts[2]];
+}
+
+function showStep(n) {
+  state.currentStep = n;
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+  const step = document.querySelector(`.step[data-step="${n}"]`);
+  if (step) step.classList.add('active');
+  document.getElementById('progressLabel').textContent = `Paso ${n + 1} de ${state.totalSteps}`;
+  document.getElementById('progressFill').style.width = `${((n + 1) / state.totalSteps) * 100}%`;
+  document.querySelectorAll('.progress-dot').forEach((dot, i) => {
+    dot.classList.remove('current', 'completed');
+    if (i === n) dot.classList.add('current');
+    else if (i < n) dot.classList.add('completed');
+  });
+  document.getElementById('prevBtn').disabled = n === 0;
+  const nextBtn = document.getElementById('nextBtn');
+  if (n === state.totalSteps - 1) nextBtn.textContent = 'Imprimir / guardar PDF';
+  else if (n === state.totalSteps - 2) nextBtn.textContent = 'Ver mi expresiograma →';
+  else nextBtn.textContent = 'Siguiente →';
+  if (n === state.totalSteps - 1) renderSnapshot();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function navigate(delta) {
+  if (state.currentStep === state.totalSteps - 1 && delta > 0) { window.print(); return; }
+  if (state.currentStep === 0 && delta > 0 && !state.consented) {
+    const box = document.getElementById('consentBox');
+    if (box) {
+      box.style.animation = 'none';
+      box.offsetHeight;
+      box.style.boxShadow = '0 0 0 4px rgba(177, 76, 102, 0.35)';
+      setTimeout(() => { box.style.boxShadow = ''; }, 1200);
+    }
+    return;
+  }
+  const next = state.currentStep + delta;
+  if (next >= 0 && next < state.totalSteps) showStep(next);
+}
+
+function renderProgressDots() {
+  const container = document.getElementById('progressSteps');
+  container.innerHTML = '';
+  for (let i = 0; i < state.totalSteps; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'progress-dot';
+    dot.dataset.step = i;
+    dot.title = `Paso ${i + 1}`;
+    container.appendChild(dot);
+  }
+}
+
+function renderSnapshot() {
+  const today = new Date();
+  const dateStr = today.toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' });
+  const bodySvg = `<svg viewBox="0 0 240 420" xmlns="http://www.w3.org/2000/svg">${buildBody(state)}</svg>`;
+  const bodyDesc = generateBodyDescription();
+  const bodyName = state.bodyName || '';
+  let summaryHTML = '';
+  dimensions.forEach(d => {
+    if (state.skipped[d.key]) {
+      summaryHTML += `<div class="summary-card" style="border-left-color:var(--accent-rose);"><div class="summary-card-title">${d.title}</div><div class="summary-item" style="font-style:italic;color:var(--accent-rose);">Saltada por elección. Decisión legítima — la puedes llenar en otro momento si lo deseas.</div></div>`;
+      return;
+    }
+    const sel = state.selections[d.key];
+    let items = [];
+    if (d.subSections) {
+      d.subSections.forEach(sub => {
+        const subSel = sel[sub.key] || {};
+        const subItems = [];
+        Object.keys(subSel).forEach(opt => {
+          if (opt.startsWith('_')) return;
+          const item = subSel[opt];
+          if (item.times && item.times.length > 0) {
+            const times = item.times.map(t => `<span class="summary-time ${t}">${t}</span>`).join('');
+            const intensity = item.intensity ? ` · ${['mínima','preferente','predominante','exclusiva'][item.intensity-1]}` : '';
+            const fluid = item.fluid ? ' <span class="summary-fluid">⟲ fluye</span>' : '';
+            subItems.push(`<div class="summary-item"><strong>${opt}</strong>${times}${intensity}${fluid}</div>`);
+          }
+        });
+        if (subItems.length > 0 || subSel._other) {
+          items.push(`<div style="margin-top:10px;"><div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.12em;color:var(--text-muted);margin-bottom:5px;">${sub.title}</div>${subItems.join('') || '<div class="summary-empty">sin marcas</div>'}${subSel._other ? `<div class="summary-item">otra: <em>${subSel._other}</em></div>` : ''}</div>`);
+        }
+      });
+    } else {
+      Object.keys(sel).forEach(opt => {
+        if (opt.startsWith('_')) return;
+        const item = sel[opt];
+        if (item.times && item.times.length > 0) {
+          const times = item.times.map(t => `<span class="summary-time ${t}">${t}</span>`).join('');
+          const intensity = item.intensity ? ` · ${['mínima','preferente','predominante','exclusiva'][item.intensity-1]}` : '';
+          const fluid = item.fluid ? ' <span class="summary-fluid">⟲ fluye</span>' : '';
+          items.push(`<div class="summary-item"><strong>${opt}</strong>${times}${intensity}${fluid}</div>`);
+        } else if (item.times === undefined && Object.keys(item).length > 0) items.push(`<div class="summary-item"><strong>${opt}</strong></div>`);
+      });
+    }
+    if (sel._other) items.push(`<div class="summary-item">otra: <em>${sel._other}</em></div>`);
+    if (sel._notes) items.push(`<div class="summary-item" style="margin-top:8px;font-style:italic;color:var(--text-muted);">— ${sel._notes}</div>`);
+    summaryHTML += `<div class="summary-card"><div class="summary-card-title">${d.title}</div>${items.length > 0 ? items.join('') : '<div class="summary-empty">sin marcas en esta dimensión</div>'}</div>`;
+  });
+  const bodyBlock = state.bodySkipped
+    ? `<div class="snapshot-body-text" style="font-style:italic;color:var(--text-muted);">Cuerpo: prefiero no graficar.<br><span style="font-size:11px;color:var(--accent-jade);">Decisión legítima respetada por el instrumento.</span></div>`
+    : `<div class="snapshot-body-wrap">${bodySvg}</div>
+       <div class="snapshot-body-text"><strong>Mi cuerpa/o:</strong> ${bodyDesc}${bodyName ? `<br><em>"${bodyName}"</em>` : ''}</div>`;
+
+  document.getElementById('snapshot').innerHTML = `
+    <div class="snapshot-date">Mi expresiograma del ${dateStr}</div>
+
+    <div class="snapshot-opening">
+      <p>Lo que acabas de hacer es un <strong>acto de auto-reconocimiento</strong>.</p>
+      <p>Tu sexualidad —tal como aparece aquí— es válida, completa, en flujo. No tiene que parecerse a la de nadie más para ser verdadera.</p>
+    </div>
+
+    <div class="save-reminder">
+      <strong>Para guardar este momento:</strong> usa el botón <em>"Imprimir / guardar PDF"</em> al pie del instrumento, o el botón <em>"Exportar mi expresiograma"</em> abajo. <strong>Este instrumento NO se guarda automáticamente</strong> —si cierras el navegador, se pierde—.
+    </div>
+
+    <div class="data-actions">
+      <button class="data-btn export" id="exportBtn">⬇ Exportar mi expresiograma (JSON)</button>
+      <button class="data-btn import" id="importBtn">⬆ Importar expresiograma anterior</button>
+      <input type="file" id="importFile" accept="application/json" style="display:none">
+    </div>
+
+    ${bodyBlock}
+    <div class="snapshot-summary">${summaryHTML}</div>
+
+    <div class="snapshot-closing-affirm">
+      <p>La sexualidad no es un examen que apruebas o repruebas. No es una verdad oculta a descubrir. No es una conducta a corregir.</p>
+      <p>Es un territorio que habitas, que nombras, que cambia contigo.</p>
+      <p>Lo que hoy escribiste aquí es tu mapa de este momento. Válido. Completo. Suficiente.</p>
+      <p>Vuelve cuando quieras leer la dirección de tu trayectoria.</p>
+    </div>
+
+    <div class="snapshot-bibliography">
+      <h3>Lecturas para seguir</h3>
+      <p class="biblio-intro">Una bibliografía curada para profundizar en cada dimensión —seleccionada de la sexología feminista, queer y decolonial—.</p>
+
+      <div class="biblio-group-title">Sexología base · Modelo del Expresiograma</div>
+      <ul>
+        <li><strong>Álvarez-Gayou, J.L.</strong> (1986). <em>Sexoterapia integral</em>. México: Manual Moderno.</li>
+        <li><strong>Rubio Aurioles, E.</strong> (1994). "Introducción al estudio de la sexualidad humana." En <em>Antología de la sexualidad humana</em>. México: CONAPO.</li>
+        <li><strong>Klein, F.</strong> (1978). <em>The Bisexual Option</em>.</li>
+        <li><strong>Kinsey, A.</strong> (1948). <em>Sexual Behavior in the Human Male</em>.</li>
+      </ul>
+
+      <div class="biblio-group-title">Feminismo y sexualidad</div>
+      <ul>
+        <li><strong>Lorde, A.</strong> (1978). <em>Uses of the Erotic: The Erotic as Power</em>.</li>
+        <li><strong>Koedt, A.</strong> (1970). <em>The Myth of the Vaginal Orgasm</em>.</li>
+        <li><strong>Hite, S.</strong> (1976). <em>The Hite Report</em>.</li>
+        <li><strong>Dodson, B.</strong> (1974). <em>Liberating Masturbation</em>.</li>
+        <li><strong>Perel, E.</strong> (2006). <em>Mating in Captivity</em>.</li>
+        <li><strong>Nagoski, E.</strong> (2015). <em>Come As You Are</em>.</li>
+        <li><strong>Herrera Gómez, C.</strong> (2010). <em>La construcción sociocultural del amor romántico</em>.</li>
+        <li><strong>Castañeda, M.</strong> (1999). <em>La experiencia homosexual</em>. México: Paidós.</li>
+        <li><strong>Lamas, M.</strong> (2002). <em>Cuerpo: diferencia sexual y género</em>. México: Taurus.</li>
+      </ul>
+
+      <div class="biblio-group-title">Teoría queer y feminismo crítico</div>
+      <ul>
+        <li><strong>Butler, J.</strong> (1990). <em>Gender Trouble</em>.</li>
+        <li><strong>Beauvoir, S. de</strong> (1949). <em>El segundo sexo</em>.</li>
+        <li><strong>Rubin, G.</strong> (1984). "Thinking Sex: Notes for a Radical Theory of the Politics of Sexuality."</li>
+        <li><strong>Foucault, M.</strong> (1976). <em>Histoire de la sexualité</em>.</li>
+        <li><strong>Rich, A.</strong> (1980). "Compulsory Heterosexuality and Lesbian Existence."</li>
+        <li><strong>Ahmed, S.</strong> (2006). <em>Queer Phenomenology</em>.</li>
+      </ul>
+
+      <div class="biblio-group-title">Decolonial e interseccional</div>
+      <ul>
+        <li><strong>Anzaldúa, G.</strong> (1987). <em>Borderlands / La Frontera: The New Mestiza</em>.</li>
+        <li><strong>Lugones, M.</strong> (2008). "Colonialidad y género."</li>
+        <li><strong>Espinosa Miñoso, Y.</strong> (ed.) (2014). <em>Tejiendo de otro modo: Feminismo, epistemología y apuestas decoloniales en Abya Yala</em>.</li>
+        <li><strong>hooks, b.</strong> (2000). <em>All About Love</em>.</li>
+        <li><strong>Cabnal, L.</strong> (2010). "Acercamiento a la construcción de la propuesta de pensamiento epistémico de las mujeres indígenas feministas comunitarias."</li>
+        <li><strong>Valencia, S.</strong> (2010). <em>Capitalismo gore</em>.</li>
+      </ul>
+
+      <div class="biblio-group-title">Cuerpo, gordura, edad, discapacidad</div>
+      <ul>
+        <li><strong>Piñeyro, M.</strong> (2016). <em>Stop gordofobia</em>.</li>
+        <li><strong>Álvarez Castillo, C.</strong> (2014). <em>La cerda punk</em>.</li>
+        <li><strong>Clare, E.</strong> (1999). <em>Exile and Pride: Disability, Queerness, and Liberation</em>.</li>
+        <li><strong>Pasquinelli, L.</strong> (2018). <em>Mujeres que ya no sufren por amor</em>.</li>
+      </ul>
+
+      <div class="biblio-group-title">No-monogamia, kink, sexualidades disidentes</div>
+      <ul>
+        <li><strong>Vasallo, B.</strong> (2018). <em>Pensamiento monógamo, terror poliamoroso</em>.</li>
+        <li><strong>Easton, D. & Hardy, J.</strong> (1997). <em>The Ethical Slut</em>.</li>
+        <li><strong>Califia, P.</strong> (2000). <em>Public Sex: The Culture of Radical Sex</em>.</li>
+        <li><strong>Queen, C.</strong> (1997). <em>Real Live Nude Girl: Chronicles of Sex-Positive Culture</em>.</li>
+      </ul>
+    </div>
+
+    <div class="snapshot-final-phrase">
+      <p>"Lo erótico es una fuente de poder dentro de nosotras."</p>
+      <div class="lorde-cite">— Audre Lorde, <em>Uses of the Erotic</em> (1978)</div>
+    </div>
+
+    <div class="colophon">
+      <strong>Mi Expresiograma</strong>
+      <span class="divider-cf">·</span>
+      Herramienta clínica humanista, interseccional y con enfoque de género
+      <br>
+      Recopilada y configurada por <strong>Dra. Abigail Canales Ibarra</strong> · Médica y Sexóloga
+      <br>
+      <span style="font-style:italic; color:var(--accent-gold-deep);">Esta es una fotografía. La sexualidad fluye.</span>
+    </div>
+  `;
+
+  // Wire export/import buttons
+  const exportBtn = document.getElementById('exportBtn');
+  if (exportBtn) exportBtn.addEventListener('click', exportExpresiograma);
+  const importBtn = document.getElementById('importBtn');
+  const importFile = document.getElementById('importFile');
+  if (importBtn) importBtn.addEventListener('click', () => importFile.click());
+  if (importFile) importFile.addEventListener('change', importExpresiograma);
+}
+
+// ============= EXPORT / IMPORT =============
+function exportExpresiograma() {
+  const data = {
+    version: 1,
+    date: new Date().toISOString(),
+    body: state.body,
+    bodyName: state.bodyName,
+    bodySkipped: state.bodySkipped,
+    selections: state.selections,
+    skipped: state.skipped
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  const dateStr = new Date().toISOString().split('T')[0];
+  a.download = `mi-expresiograma-${dateStr}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function importExpresiograma(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    try {
+      const data = JSON.parse(ev.target.result);
+      if (data.body) state.body = data.body;
+      if (data.bodyName !== undefined) state.bodyName = data.bodyName;
+      if (data.bodySkipped !== undefined) state.bodySkipped = data.bodySkipped;
+      if (data.selections) state.selections = data.selections;
+      if (data.skipped) state.skipped = data.skipped;
+      // Re-render
+      renderAllSteps();
+      alert('Expresiograma importado correctamente. Te llevamos al snapshot.');
+      showStep(state.totalSteps - 1);
+    } catch (err) {
+      alert('No se pudo importar el archivo. Verifica que sea un JSON exportado por este instrumento.');
+    }
+  };
+  reader.readAsText(file);
+}
+
+renderProgressDots();
+renderAllSteps();
+</script>
+</body>
+</html>

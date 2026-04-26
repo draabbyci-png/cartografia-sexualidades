@@ -1,0 +1,30 @@
+{
+  "name": "cartografia-sexualidades",
+  "version": "0.1.0",
+  "description": "Cartografía de las Sexualidades — Un expresiograma contemporáneo de los cuerpos y los deseos. Configurado por Dra. Abigail Canales Ibarra.",
+  "private": true,
+  "scripts": {
+    "dev": "live-server --port=3000 --no-browser=false",
+    "start": "npm run dev",
+    "format": "prettier --write \"**/*.{html,css,js,md}\""
+  },
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  },
+  "author": {
+    "name": "Dra. Abigail Canales Ibarra",
+    "title": "Médica y Sexóloga",
+    "location": "Monterrey, México"
+  },
+  "license": "UNLICENSED",
+  "keywords": [
+    "sexologia",
+    "expresiograma",
+    "feminismo",
+    "interseccional",
+    "queer",
+    "decolonial",
+    "salud-sexual",
+    "instrumento-clinico"
+  ]
+}
