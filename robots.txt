@@ -1,0 +1,8 @@
+# Cartografía de las Sexualidades · Dra. Abigail Canales Ibarra
+# Mientras esto está en iteración, pedimos a buscadores que NO indexen.
+# Cuando esté listo para difusión pública, cambiar a:
+#   User-agent: *
+#   Allow: /
+
+User-agent: *
+Disallow: /

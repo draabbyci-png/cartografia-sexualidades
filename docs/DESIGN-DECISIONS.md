@@ -184,6 +184,20 @@ Registro de decisiones críticas tomadas durante el diseño del modelo y del ins
 
 ---
 
+### 21bis. Sistema de lenguaje inclusivo en convivencia
+
+**Decisión:** Usar tres marcadores inclusivos según contexto, no uno único:
+
+- **-e** para sustantivos comunes plurales o genéricos: *todes, adultes, consultante, elles, persone*
+- **_** (guion bajo) en saludos directos al lector / lectora del instrumento: *bienvenid_*
+- **x** ocasionalmente en sustantivos puntuales heredados de la convención queer-trans: *acompañadx*
+- **otra persona** como femenino genérico (persona ya es femenino) cuando se refiere a alguien indeterminade
+- Masculino/femenino gramaticalmente correcto se mantiene cuando el sustantivo lo exige (*todos los géneros*, *hombres adultos*, *otras prácticas*)
+
+**Por qué no uno solo:** la convivencia respeta los distintos lenguajes inclusivos en circulación en activismo latinoamericano contemporáneo. La *-e* es la más adoptada en sexología feminista de México y Sudamérica; el *_* y la *x* tienen historia queer-trans propia. Imponer uno solo sería borrar la pluralidad de las prácticas.
+
+**How to apply:** auditar al agregar contenido nuevo: ¿el sujeto es genérico o específico? ¿es saludo o sustantivo? Aplicar la convención correspondiente. Mantener consistencia interna.
+
 ### 21. Cuerpo / cuerpa
 
 **Decisión:** Donde hay etiquetas para "el cuerpo", usar "cuerpa/o".

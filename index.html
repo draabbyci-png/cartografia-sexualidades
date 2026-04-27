@@ -111,48 +111,124 @@
   }
 
   /* ============ HERO ============ */
+  /* ===== HERO INMERSIVO: imagen fullscreen como fondo ===== */
   .hero {
-    padding: 130px 0 80px;
+    min-height: 100vh;
+    background-image: url('hero-referencia.png');
+    background-size: cover;
+    background-position: center top;
+    background-color: #efb0c0;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     text-align: center;
     position: relative;
+    padding: 110px 24px 60px;
+    overflow: hidden;
+  }
+  /* Gradiente sutil al top — ayuda legibilidad del título sin tapar la imagen */
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 55%;
+    background: linear-gradient(
+      to bottom,
+      rgba(247, 200, 213, 0.55) 0%,
+      rgba(247, 200, 213, 0.30) 35%,
+      rgba(247, 200, 213, 0.10) 70%,
+      transparent 100%
+    );
+    z-index: 1;
+    pointer-events: none;
+  }
+  .hero > .container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 920px;
   }
   .hero-eyebrow {
     font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.32em;
+    font-weight: 600;
+    letter-spacing: 0.36em;
     text-transform: uppercase;
-    color: var(--accent-rose-deep);
-    margin-bottom: 24px;
+    color: var(--accent-plum-deep);
+    margin-bottom: 28px;
+    text-shadow: 0 1px 12px rgba(255, 230, 240, 0.7);
   }
-  .hero-art-wrap {
-    margin: 0 auto 40px;
-    max-width: 480px;
-    position: relative;
-  }
-  .hero-art-wrap svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 12px 50px rgba(168, 116, 196, 0.3)); }
   h1 {
     font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(2.4rem, 6vw, 4.5rem);
+    font-size: clamp(2.6rem, 7vw, 5rem);
     font-weight: 500;
     line-height: 1.02;
     letter-spacing: -0.015em;
-    margin-bottom: 18px;
+    margin-bottom: 22px;
     color: var(--accent-plum-deep);
+    text-shadow: 0 2px 18px rgba(255, 230, 240, 0.55), 0 1px 3px rgba(255, 230, 240, 0.85);
   }
-  h1 em { font-style: italic; color: var(--accent-rose-deep); }
+  h1 em {
+    font-style: italic;
+    color: var(--accent-rose-deep);
+  }
   .hero-subtitle {
     font-family: 'Cormorant Garamond', serif;
     font-style: italic;
-    font-size: clamp(1.1rem, 2.4vw, 1.5rem);
-    color: var(--text-secondary);
-    margin-bottom: 26px;
+    font-size: clamp(1.15rem, 2.6vw, 1.65rem);
+    color: var(--accent-plum-deep);
+    margin: 0 auto;
     max-width: 720px;
-    margin-left: auto;
-    margin-right: auto;
-    line-height: 1.4;
+    line-height: 1.45;
+    text-shadow: 0 1px 12px rgba(255, 230, 240, 0.7);
+  }
+
+  /* Indicador de scroll al fondo del hero */
+  .hero-scroll-indicator {
+    position: absolute;
+    bottom: 36px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    color: var(--accent-plum-deep);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    opacity: 0.85;
+    text-shadow: 0 1px 12px rgba(255, 230, 240, 0.85);
+    animation: heroScrollFloat 2.4s ease-in-out infinite;
+    text-decoration: none;
+  }
+  .hero-scroll-indicator span { display: block; font-size: 18px; margin-top: 4px; }
+  @keyframes heroScrollFloat {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* En desktop muy ancho: la imagen retrato se cropea horizontal — ajustamos posición */
+  @media (min-width: 1400px) {
+    .hero { background-position: center 30%; }
+  }
+  /* En mobile: ajustes de padding y typography */
+  @media (max-width: 640px) {
+    .hero { padding: 90px 18px 80px; min-height: 100svh; }
+    .hero h1 { font-size: clamp(2.2rem, 11vw, 3rem); }
+    .hero-subtitle { font-size: clamp(1rem, 4vw, 1.25rem); }
+    .hero-eyebrow { font-size: 10px; letter-spacing: 0.28em; }
+    .hero-scroll-indicator { bottom: 20px; font-size: 11px; }
+    .hero-info { padding: 50px 0 30px; }
+  }
+
+  /* Sección "intro" justo después del hero — descripción + CTAs + autora */
+  .hero-info {
+    background: var(--bg-page);
+    padding: 80px 0 40px;
+    text-align: center;
+    border-bottom: 1px solid var(--border-subtle);
   }
   .hero-desc {
-    font-size: 15px;
+    font-size: 16px;
     color: var(--text-secondary);
     max-width: 720px;
     margin: 0 auto 36px;
@@ -584,115 +660,32 @@
   </div>
 </nav>
 
-<!-- ============ HERO ============ -->
-<header class="hero">
+<!-- ============ HERO INMERSIVO ============ -->
+<header class="hero" role="banner" aria-label="Cartografía de las Sexualidades">
   <div class="container">
     <div class="hero-eyebrow">Sexología clínica · Modelo 2026</div>
-
-    <div class="hero-art-wrap">
-      <svg viewBox="0 0 500 700" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="heroTitle heroDesc">
-        <title id="heroTitle">Cuerpo como cartografía de constelaciones de sexualidades</title>
-        <desc id="heroDesc">Silueta corporal en gradiente púrpura-rosa-coral con una constelación de puntos luminosos interconectados representando la diversidad de expresiones sexuales</desc>
-
-        <defs>
-          <radialGradient id="bodyGradient" cx="50%" cy="40%" r="60%">
-            <stop offset="0%" stop-color="#f5d4dd" stop-opacity="0.92"/>
-            <stop offset="40%" stop-color="#e89bb5" stop-opacity="0.88"/>
-            <stop offset="75%" stop-color="#a874c4" stop-opacity="0.82"/>
-            <stop offset="100%" stop-color="#6a3e85" stop-opacity="0.78"/>
-          </radialGradient>
-
-          <radialGradient id="haloGradient" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#e89bb5" stop-opacity="0.25"/>
-            <stop offset="60%" stop-color="#a874c4" stop-opacity="0.10"/>
-            <stop offset="100%" stop-color="#6a3e85" stop-opacity="0"/>
-          </radialGradient>
-
-          <radialGradient id="bodyGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#fff5f0" stop-opacity="0.7"/>
-            <stop offset="50%" stop-color="#ffd9e0" stop-opacity="0.3"/>
-            <stop offset="100%" stop-color="#ffd9e0" stop-opacity="0"/>
-          </radialGradient>
-
-          <filter id="softBlur">
-            <feGaussianBlur stdDeviation="0.8"/>
-          </filter>
-        </defs>
-
-        <!-- Background halo -->
-        <ellipse cx="250" cy="350" rx="280" ry="380" fill="url(#haloGradient)"/>
-
-        <!-- Body silhouette: stylized standing figure -->
-        <g>
-          <!-- Soft outer glow -->
-          <path d="M 250,60
-                   C 295,60 320,90 320,135
-                   C 320,165 305,195 285,210
-                   L 290,240
-                   C 320,250 360,275 380,320
-                   C 388,355 380,400 370,440
-                   C 380,480 390,520 385,565
-                   C 380,610 370,640 350,665
-                   C 330,680 310,685 290,685
-                   L 210,685
-                   C 190,685 170,680 150,665
-                   C 130,640 120,610 115,565
-                   C 110,520 120,480 130,440
-                   C 120,400 112,355 120,320
-                   C 140,275 180,250 210,240
-                   L 215,210
-                   C 195,195 180,165 180,135
-                   C 180,90 205,60 250,60 Z"
-                fill="url(#bodyGradient)"
-                filter="url(#softBlur)"
-                opacity="0.95"/>
-
-          <!-- Inner luminous core -->
-          <ellipse cx="250" cy="350" rx="100" ry="140" fill="url(#bodyGlow)" opacity="0.6"/>
-        </g>
-
-        <!-- Constellation points (generated below) -->
-        <g id="constellation" stroke="#fff" stroke-width="0.5" stroke-opacity="0.35" fill="none"></g>
-        <g id="stars"></g>
-
-        <!-- Subtle outline -->
-        <path d="M 250,60
-                 C 295,60 320,90 320,135
-                 C 320,165 305,195 285,210
-                 L 290,240
-                 C 320,250 360,275 380,320
-                 C 388,355 380,400 370,440
-                 C 380,480 390,520 385,565
-                 C 380,610 370,640 350,665
-                 C 330,680 310,685 290,685
-                 L 210,685
-                 C 190,685 170,680 150,665
-                 C 130,640 120,610 115,565
-                 C 110,520 120,480 130,440
-                 C 120,400 112,355 120,320
-                 C 140,275 180,250 210,240
-                 L 215,210
-                 C 195,195 180,165 180,135
-                 C 180,90 205,60 250,60 Z"
-              fill="none"
-              stroke="#fff"
-              stroke-width="0.8"
-              stroke-opacity="0.4"/>
-      </svg>
-    </div>
-
     <h1>Cartografía de las <em>Sexualidades</em></h1>
     <p class="hero-subtitle">Un expresiograma contemporáneo de los cuerpos y los deseos.</p>
+  </div>
+  <a href="#hero-info" class="hero-scroll-indicator" aria-label="Ver más">
+    descubre el modelo
+    <span>↓</span>
+  </a>
+</header>
+
+<!-- ============ HERO INFO: descripción, CTAs, autora ============ -->
+<section id="hero-info" class="hero-info">
+  <div class="container">
     <p class="hero-desc">Un modelo que traduce las sexualidades en un mapa vivo de expresión, comportamiento y experiencia encarnada, desde un enfoque humanista, interseccional y con perspectiva de género. Inspirado en la tradición expresiográfica de la sexología clínica, reconfigura el entendimiento del deseo más allá de lo normativo, integrando diversidad, contexto y significado.</p>
 
     <div class="hero-ctas">
-      <a href="expresiograma-instrumento.html" class="btn btn-primary">Comenzar el instrumento</a>
+      <a href="instrumento.html" class="btn btn-primary">Comenzar el instrumento</a>
       <a href="#que-es" class="btn btn-secondary">Conocer el modelo</a>
     </div>
 
     <p class="hero-attribution">Configurado por <strong>Dra. Abigail Canales Ibarra</strong> · Médica y Sexóloga</p>
   </div>
-</header>
+</section>
 
 <!-- ============ THREE PILLARS ============ -->
 <section id="que-es">
@@ -911,83 +904,8 @@
 </footer>
 
 <script>
-// ============ CONSTELLATION GENERATOR ============
-// Generate constellation points within the body silhouette
-const stars = document.getElementById('stars');
-const constellation = document.getElementById('constellation');
-
-// Body silhouette approximate bounding regions for placing dots
-// We define elliptical regions roughly matching body parts
-const regions = [
-  { cx: 250, cy: 135, rx: 55, ry: 65, count: 8 },   // head
-  { cx: 250, cy: 230, rx: 25, ry: 18, count: 3 },    // neck
-  { cx: 250, cy: 360, rx: 110, ry: 100, count: 28 }, // torso
-  { cx: 250, cy: 510, rx: 120, ry: 70, count: 18 },  // hips/abdomen
-  { cx: 250, cy: 615, rx: 110, ry: 50, count: 12 }   // legs upper
-];
-
-const points = [];
-
-regions.forEach(region => {
-  for (let i = 0; i < region.count; i++) {
-    const angle = Math.random() * Math.PI * 2;
-    // Use square root for uniform distribution within ellipse
-    const r = Math.sqrt(Math.random());
-    const x = region.cx + r * region.rx * Math.cos(angle);
-    const y = region.cy + r * region.ry * Math.sin(angle);
-    points.push({ x, y });
-  }
-});
-
-// Render stars
-points.forEach(p => {
-  const size = 1.2 + Math.random() * 2;
-  const opacity = 0.4 + Math.random() * 0.5;
-  const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-  c.setAttribute('cx', p.x.toFixed(1));
-  c.setAttribute('cy', p.y.toFixed(1));
-  c.setAttribute('r', size.toFixed(1));
-  c.setAttribute('fill', '#fff');
-  c.setAttribute('opacity', opacity.toFixed(2));
-  if (Math.random() > 0.6) c.setAttribute('class', 'star-pulse');
-  stars.appendChild(c);
-});
-
-// Add glow halo around brighter stars
-points.forEach(p => {
-  if (Math.random() > 0.75) {
-    const halo = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-    halo.setAttribute('cx', p.x.toFixed(1));
-    halo.setAttribute('cy', p.y.toFixed(1));
-    halo.setAttribute('r', (4 + Math.random() * 3).toFixed(1));
-    halo.setAttribute('fill', '#fff');
-    halo.setAttribute('opacity', '0.15');
-    stars.insertBefore(halo, stars.firstChild);
-  }
-});
-
-// Connect nearby points with subtle lines (web pattern)
-points.forEach((p, i) => {
-  let connections = 0;
-  for (let j = i + 1; j < points.length && connections < 2; j++) {
-    const q = points[j];
-    const d = Math.hypot(p.x - q.x, p.y - q.y);
-    if (d < 60 && Math.random() > 0.5) {
-      const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-      line.setAttribute('x1', p.x.toFixed(1));
-      line.setAttribute('y1', p.y.toFixed(1));
-      line.setAttribute('x2', q.x.toFixed(1));
-      line.setAttribute('y2', q.y.toFixed(1));
-      line.setAttribute('stroke', '#fce7ed');
-      line.setAttribute('stroke-width', '0.6');
-      line.setAttribute('stroke-opacity', '0.4');
-      constellation.appendChild(line);
-      connections++;
-    }
-  }
-});
-
-// Smooth scroll for nav links is already handled by html { scroll-behavior: smooth }
+// El hero ahora es una pieza generada con canvas-design (atlas-encarnado-hero.png)
+// Smooth scroll para nav links manejado por html { scroll-behavior: smooth }
 </script>
 
 </body>

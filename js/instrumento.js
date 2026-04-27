@@ -14,8 +14,15 @@ const state = {
   bodyName: '',
   bodySkipped: false,
   selections: {},
-  skipped: {}
+  skipped: {},
+  discovery: '',
+  snapshotView: 'detallada',
+  useLocalStorage: false,
+  mode: 'completo'
 };
+
+// Dimensiones que se saltan automáticamente en modo express
+const EXPRESS_SKIPPED = ['variantes', 'mediaciones', 'salud-reproductiva', 'comunicacion'];
 
 bodyAxes.forEach(axis => {
   axis.chips.forEach(chip => { state.body[chip.key] = chip.default; });
@@ -51,7 +58,8 @@ function renderAllSteps() {
         <li>Aprender vocabulario contemporáneo de la sexología afirmativa, feminista y queer</li>
       </ul>
 
-      <h3 class="welcome-section-title">Mapa del recorrido</h3>
+      <details class="welcome-collapse">
+        <summary class="welcome-section-title">Mapa del recorrido <span class="collapse-hint">(click para ver)</span></summary>
       <ol class="welcome-list welcome-roadmap">
         <li>Antes de comenzar (estás aquí)</li>
         <li>Construye tu cuerpa/o en palabras</li>
@@ -68,8 +76,9 @@ function renderAllSteps() {
         <li>Contexto vital e interseccional</li>
         <li>Tu expresiograma personal (snapshot final)</li>
       </ol>
+      </details>
 
-      <h3 class="welcome-section-title">Antes de continuar, seis cosas</h3>
+      <h3 class="welcome-section-title">Antes de continuar, siete cosas</h3>
       <div class="disclaimers">
         <div class="disclaimer-card"><div class="disclaimer-icon">18</div><div class="disclaimer-content"><h3>Para personas mayores de 18 años</h3><p>Este instrumento contiene contenido explícito sobre sexualidad. Si tienes menos de 18 años, te invitamos a no continuar.</p></div></div>
         <div class="disclaimer-card"><div class="disclaimer-icon">✓</div><div class="disclaimer-content"><h3>Herramienta reflexiva</h3><p>No es diagnóstico. No evalúa, no califica, no patologiza. Tampoco reemplaza acompañamiento clínico cuando es necesario.</p></div></div>
@@ -77,6 +86,8 @@ function renderAllSteps() {
         <div class="disclaimer-card"><div class="disclaimer-icon">🔒</div><div class="disclaimer-content"><h3>Privacidad de tus datos</h3><p>Todo lo que marcas queda <strong>solo en tu navegador</strong>. Nada se envía a ningún servidor. Si cierras la página sin imprimir, se pierde.</p></div></div>
         <div class="disclaimer-card sensitive"><div class="disclaimer-icon">♡</div><div class="disclaimer-content"><h3>Contenido sensible</h3><p>Algunas dimensiones tocan temas sensibles: violencia sexual, salud mental, kinks. Puedes saltar cualquier dimensión que te haga daño en este momento.</p></div></div>
         <div class="disclaimer-card sensitive"><div class="disclaimer-icon">↻</div><div class="disclaimer-content"><h3>La sexualidad fluye y no todo te representa</h3><p>Las etiquetas existen solo para las personas a quienes les son útiles, no todas tienen que aplicar en tu realidad.</p></div></div>
+        <div class="disclaimer-card sensitive"><div class="disclaimer-icon">◐</div><div class="disclaimer-content"><h3>Tu ritmo es válido</h3><p>Es normal sentir que es mucha información. Si necesitas pausar, hazlo. Tu progreso queda en esta pestaña; vuelve cuando quieras, o exporta tu avance al final como JSON. La sobrecarga ante una herramienta como esta es respuesta humana esperable, no falla personal.</p></div></div>
+        <div class="disclaimer-card sensitive"><div class="disclaimer-icon">‹18</div><div class="disclaimer-content"><h3>Si tienes menos de 18 años</h3><p>Este instrumento no es para ti, pero <strong>tu sexualidad existe y es legítima</strong>. La sexualidad adolescente NO es enfermedad ni desviación; es proceso normal del desarrollo humano. Recursos pensados para adolescencias: <em>Demysex</em> (Marta Lamas) · <em>Yaaj México</em> (acompañamiento LGBTI+ joven) · <em>Mexfam</em> (planificación familiar y educación sexual integral) · <em>Inppares</em> en otros países latinoamericanos.</p></div></div>
       </div>
 
       <div class="enfoque-statement">
@@ -92,8 +103,23 @@ function renderAllSteps() {
         <label for="consentCheck">He leído los puntos anteriores, soy mayor de edad, y deseo continuar.</label>
       </div>
 
-      <div class="marco-teorico">
-        <h3>Marco teórico</h3>
+      <div class="mode-selector">
+        <h3 class="mode-selector-title">¿Cómo quieres recorrer el instrumento?</h3>
+        <p class="mode-selector-hint">Puedes cambiar de modo en cualquier momento desde la barra de navegación.</p>
+        <div class="mode-options">
+          <button class="mode-option active" data-mode="completo">
+            <div class="mode-option-name">Recorrido completo</div>
+            <div class="mode-option-desc">Las 11 dimensiones · ~60-90 min · Profundidad clínica completa</div>
+          </button>
+          <button class="mode-option" data-mode="express">
+            <div class="mode-option-name">Recorrido esencial</div>
+            <div class="mode-option-desc">7 dimensiones core · ~25-40 min · Para una primera lectura o cuando hay menos tiempo. Saltea: Variantes, Mediaciones, Salud reproductiva, Comunicación. Las puedes activar después.</div>
+          </button>
+        </div>
+      </div>
+
+      <details class="marco-teorico welcome-collapse">
+        <summary><h3 style="display:inline;">Marco teórico <span class="collapse-hint">(click para ver autoras y referencias)</span></h3></summary>
         <p class="credit">Recopilado y creado por <strong>Dra. Abigail Canales Ibarra</strong> · Médica y Sexóloga.<br>Esta herramienta integra contribuciones de:</p>
         <div class="group-title">Sexología base · modelo del Expresiograma</div>
         <p class="author-list"><strong>Juan Luis Álvarez-Gayou Jurgenson</strong> (México) — Expresiograma, expresiones comportamentales · <strong>Eusebio Rubio Aurioles</strong> (México) — cuatro holones de la sexualidad · <strong>Alfred Kinsey</strong> (1948) — escala de orientación · <strong>Fritz Klein</strong> (1978) — Klein Sexual Orientation Grid · <strong>Sam Killermann</strong> & <strong>Trans Student Educational Resources</strong> — Genderbread Person, Gender Unicorn.</p>
@@ -109,7 +135,7 @@ function renderAllSteps() {
         <p class="author-list"><strong>Patrick Califia</strong>, <strong>Carol Queen</strong>, <strong>Tristan Taormino</strong> — sexología kink-aware · <strong>Dossie Easton & Janet Hardy</strong> — The Ethical Slut · <strong>Brigitte Vasallo</strong> — pensamiento monógamo.</p>
         <div class="group-title">Voces trans y BIPOC</div>
         <p class="author-list"><strong>Janet Mock</strong>, <strong>Imara Jones</strong> — voces trans BIPOC · <strong>Berenice Bento</strong> (Brasil) — teoría trans · <strong>Magnus Hirschfeld</strong> (1899) — sexualidad como espectro temprano.</p>
-      </div>
+      </details>
 
       <div class="crisis-resources">
         <h3>Si en algún momento necesitas apoyo</h3>
@@ -275,6 +301,10 @@ function renderDimensionForm(d) {
           <label>Otra (${sub.title.toLowerCase().replace(/^[a-e] · /, '')})</label>
           <input type="text" class="other-input" data-other="${d.key}.${sub.key}" placeholder="Si tu manera de nombrarlo no aparece arriba, escríbela aquí">
         </div>
+        <div class="sub-notes">
+          <label>Notas sobre ${sub.title.toLowerCase().replace(/^[a-e] · /, '')} (opcional)</label>
+          <textarea data-subnotes="${d.key}.${sub.key}" placeholder="Espacio para anotar específicamente sobre esta sub-sección"></textarea>
+        </div>
       </div>
     `).join('') + renderDimensionExtras(d);
   }
@@ -290,8 +320,15 @@ function renderOption(option, dimKey, subKey, temporal, intensity) {
   const desc = option.d || '';
   const aff = option.a || '';
   const flagKey = flagFor[label.toLowerCase()] || flagFor[label];
-  const flagHTML = flagKey && flagLib[flagKey] ? `<span class="option-flag" role="img" aria-label="Bandera de orgullo: ${label}">${flagLib[flagKey]}</span>` : '';
-  const affHTML = aff ? `<div class="option-aff">${aff}</div>` : '';
+  const flagDesc = flagKey && flagGlossary[flagKey] ? flagGlossary[flagKey] : `Bandera de orgullo: ${label}`;
+  const flagHTML = flagKey && flagLib[flagKey] ? `<span class="option-flag" role="img" aria-label="${flagDesc}" title="${flagDesc}">${flagLib[flagKey]}</span>` : '';
+  const affHTML = aff ? `
+    <div class="option-aff-wrap">
+      <button type="button" class="option-aff-trigger" aria-expanded="false">
+        <span>Una palabra más</span>
+      </button>
+      <div class="option-aff" role="region">${aff}</div>
+    </div>` : '';
   const dataKey = subKey ? `${dimKey}.${subKey}.${label}` : `${dimKey}.${label}`;
   let timeHTML = '';
   if (temporal) {
@@ -355,6 +392,30 @@ function bindEvents() {
   const consentCheck = document.getElementById('consentCheck');
   if (consentCheck) consentCheck.addEventListener('change', () => { state.consented = consentCheck.checked; });
 
+  // Modo express vs completo
+  document.querySelectorAll('.mode-option').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const mode = btn.dataset.mode;
+      state.mode = mode;
+      document.querySelectorAll('.mode-option').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      // Aplicar saltos automáticos
+      if (mode === 'express') {
+        EXPRESS_SKIPPED.forEach(key => {
+          state.skipped[key] = true;
+          const step = document.querySelector(`.step[data-dim="${key}"]`);
+          if (step) step.classList.add('skipped');
+        });
+      } else {
+        EXPRESS_SKIPPED.forEach(key => {
+          state.skipped[key] = false;
+          const step = document.querySelector(`.step[data-dim="${key}"]`);
+          if (step) step.classList.remove('skipped');
+        });
+      }
+    });
+  });
+
   const nameInput = document.getElementById('bodyNameInput');
   if (nameInput) nameInput.addEventListener('input', () => { state.bodyName = nameInput.value; });
 
@@ -372,12 +433,25 @@ function bindEvents() {
   });
 
   document.querySelectorAll('.dim-option-head').forEach(head => {
-    head.addEventListener('click', () => {
+    head.addEventListener('click', (e) => {
+      // No togglear selección si el click vino del trigger de afirmación
+      if (e.target.closest('.option-aff-trigger')) return;
       const option = head.parentElement;
       const dataKey = option.dataset.option;
       option.classList.toggle('selected');
       if (option.classList.contains('selected')) ensureSelection(dataKey);
       else removeSelection(dataKey);
+    });
+  });
+
+  // Acompañamiento: expandir/contraer afirmaciones de manera no-agresiva
+  document.querySelectorAll('.option-aff-trigger').forEach(trigger => {
+    trigger.addEventListener('click', e => {
+      e.stopPropagation();
+      const isOpen = trigger.classList.toggle('open');
+      trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      const aff = trigger.parentElement.querySelector('.option-aff');
+      if (aff) aff.classList.toggle('expanded', isOpen);
     });
   });
 
@@ -414,6 +488,17 @@ function bindEvents() {
   document.querySelectorAll('input[data-fluid]').forEach(cb => {
     cb.addEventListener('change', e => { e.stopPropagation(); const key = cb.dataset.fluid; ensureSelection(key); getSelection(key).fluid = cb.checked; });
     cb.addEventListener('click', e => e.stopPropagation());
+  });
+
+  document.querySelectorAll('textarea[data-subnotes]').forEach(input => {
+    input.addEventListener('click', e => e.stopPropagation());
+    input.addEventListener('input', () => {
+      const key = input.dataset.subnotes;
+      const parts = key.split('.');
+      if (!state.selections[parts[0]][parts[1]]) state.selections[parts[0]][parts[1]] = {};
+      state.selections[parts[0]][parts[1]]._notes = input.value;
+      saveToLocal();
+    });
   });
 
   document.querySelectorAll('input[data-other], textarea[data-notes]').forEach(input => {
@@ -528,7 +613,7 @@ function renderSnapshot() {
   let summaryHTML = '';
   dimensions.forEach(d => {
     if (state.skipped[d.key]) {
-      summaryHTML += `<div class="summary-card" style="border-left-color:var(--accent-rose);"><div class="summary-card-title">${d.title}</div><div class="summary-item" style="font-style:italic;color:var(--accent-rose);">Saltada por elección. Decisión legítima — la puedes llenar en otro momento si lo deseas.</div></div>`;
+      summaryHTML += `<div class="summary-card" style="border-left-color:var(--accent-rose);"><div class="summary-card-title">${d.title}</div><div class="summary-item" style="font-style:italic;color:var(--accent-rose);">Saltada por elección. Decisión legítima — la puedes llenar en otro momento si lo deseas, o nunca.</div></div>`;
       return;
     }
     const sel = state.selections[d.key];
@@ -565,12 +650,25 @@ function renderSnapshot() {
     }
     if (sel._other) items.push(`<div class="summary-item">otra: <em>${sel._other}</em></div>`);
     if (sel._notes) items.push(`<div class="summary-item" style="margin-top:8px;font-style:italic;color:var(--text-muted);">— ${sel._notes}</div>`);
-    summaryHTML += `<div class="summary-card"><div class="summary-card-title">${d.title}</div>${items.length > 0 ? items.join('') : '<div class="summary-empty">sin marcas en esta dimensión</div>'}</div>`;
+    summaryHTML += `<div class="summary-card"><div class="summary-card-title">${d.title}</div>${items.length > 0 ? items.join('') : '<div class="summary-empty">No marcaste opciones aquí. <em>Eso también es información válida</em> — tal vez esta dimensión no aplica para ti ahora, tal vez no encontraste tu palabra. Está bien.</div>'}</div>`;
   });
   const bodyBlock = state.bodySkipped
     ? `<div class="snapshot-body-text" style="font-style:italic;color:var(--text-muted);">Cuerpo: prefiero no graficar.<br><span style="font-size:11px;color:var(--accent-jade);">Decisión legítima respetada por el instrumento.</span></div>`
     : `<div class="snapshot-body-wrap">${bodySvg}</div>
        <div class="snapshot-body-text"><strong>Mi cuerpa/o:</strong> ${bodyDesc}${bodyName ? `<br><em>"${bodyName}"</em>` : ''}</div>`;
+
+  // Cierre rotativo: una de varias voces feministas elegida al azar
+  const closingVoices = [
+    { quote: "Lo erótico es una fuente de poder dentro de nosotras.", author: "Audre Lorde", source: "Uses of the Erotic (1978)" },
+    { quote: "El cuerpo no miente.", author: "Gloria Anzaldúa", source: "Borderlands / La Frontera (1987)" },
+    { quote: "El amor es una práctica, no un sentimiento.", author: "bell hooks", source: "All About Love (2000)" },
+    { quote: "Lo personal es político —y también lo erótico—.", author: "Carol Hanisch / herencia feminista", source: "1969" },
+    { quote: "Mi sexualidad es mía, y es derecho, no premio.", author: "herencia de la sexología feminista latinoamericana", source: "Marta Lamas, Esther Corona, Marina Castañeda" },
+    { quote: "El placer femenino y disidente fue silenciado por siglos. Nombrarlo es restitución.", author: "tradición de Anne Koedt", source: "El mito del orgasmo vaginal (1970)" },
+    { quote: "La sexualidad no se descubre, se construye.", author: "tradición foucaultiana feminista", source: "diálogo entre Foucault y la sexología feminista" },
+    { quote: "Acompañar a otra persona en su sexualidad nunca es dirigirla.", author: "principio humanista de la sexología afirmativa", source: "tradición clínica" }
+  ];
+  const closing = closingVoices[Math.floor(Math.random() * closingVoices.length)];
 
   document.getElementById('snapshot').innerHTML = `
     <div class="snapshot-date">Mi expresiograma del ${dateStr}</div>
@@ -578,6 +676,18 @@ function renderSnapshot() {
     <div class="snapshot-opening">
       <p>Lo que acabas de hacer es un <strong>acto de auto-reconocimiento</strong>.</p>
       <p>Tu sexualidad —tal como aparece aquí— es válida, completa, en flujo. No tiene que parecerse a la de nadie más para ser verdadera.</p>
+    </div>
+
+    <div class="discovery-section">
+      <label for="discoveryNotes" class="discovery-label">¿Qué descubriste durante este recorrido?</label>
+      <p class="discovery-hint">Lo que te sorprendió, lo que te incomodó, lo que sentiste por primera vez nombrado. Espacio libre.</p>
+      <textarea id="discoveryNotes" class="discovery-textarea" placeholder="Lo que quieras dejar acá para vos misme cuando vuelvas a este expresiograma...">${state.discovery || ''}</textarea>
+    </div>
+
+    <div class="snapshot-view-toggle">
+      <span class="view-toggle-label">Vista del expresiograma:</span>
+      <button class="view-btn ${state.snapshotView === 'detallada' ? 'active' : ''}" data-view="detallada">Detallada</button>
+      <button class="view-btn ${state.snapshotView === 'resumen' ? 'active' : ''}" data-view="resumen">Resumen</button>
     </div>
 
     <div class="save-reminder">
@@ -663,8 +773,8 @@ function renderSnapshot() {
     </div>
 
     <div class="snapshot-final-phrase">
-      <p>"Lo erótico es una fuente de poder dentro de nosotras."</p>
-      <div class="lorde-cite">— Audre Lorde, <em>Uses of the Erotic</em> (1978)</div>
+      <p>"${closing.quote}"</p>
+      <div class="lorde-cite">— ${closing.author}${closing.source ? `, <em>${closing.source}</em>` : ''}</div>
     </div>
 
     <div class="colophon">
@@ -685,18 +795,77 @@ function renderSnapshot() {
   const importFile = document.getElementById('importFile');
   if (importBtn) importBtn.addEventListener('click', () => importFile.click());
   if (importFile) importFile.addEventListener('change', importExpresiograma);
+
+  // Wire discovery textarea
+  const discovery = document.getElementById('discoveryNotes');
+  if (discovery) discovery.addEventListener('input', () => { state.discovery = discovery.value; saveToLocal(); });
+
+  // Wire view toggle (Resumen vs Detallada)
+  document.querySelectorAll('.view-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.snapshotView = btn.dataset.view;
+      renderSnapshot();
+    });
+  });
+
+  // Aplicar vista resumen si está activa: ocultar items con baja intensidad
+  if (state.snapshotView === 'resumen') {
+    document.querySelectorAll('.summary-card').forEach(card => {
+      const items = card.querySelectorAll('.summary-item');
+      items.forEach(item => {
+        const txt = item.textContent;
+        // Ocultar si NO tiene presente Y no tiene intensidad alta
+        const hasPresente = item.querySelector('.summary-time.presente');
+        const hasHighIntensity = txt.includes('predominante') || txt.includes('exclusiva');
+        if (!hasPresente && !hasHighIntensity) item.style.display = 'none';
+      });
+    });
+  }
 }
 
 // ============= EXPORT / IMPORT =============
 function exportExpresiograma() {
+  // Modal de advertencia antes de descargar
+  const overlay = document.createElement('div');
+  overlay.className = 'export-modal-overlay';
+  overlay.innerHTML = `
+    <div class="export-modal">
+      <div class="export-modal-icon">🔒</div>
+      <h3>Antes de descargar tu archivo</h3>
+      <p>El archivo JSON que vas a descargar contiene <strong>toda tu información sensible</strong>: identidad de género, configuración corporal íntima, prácticas sexuales, kinks, antecedentes de salud sexual y reproductiva, antecedentes de violencia, contexto social.</p>
+      <p>Trátalo con la <strong>misma privacidad que un diario íntimo</strong>:</p>
+      <ul class="export-modal-list">
+        <li>No lo guardes en almacenamiento compartido (Drive familiar, computadora del trabajo, equipo prestado)</li>
+        <li>Considera cifrarlo con contraseña si lo guardas a largo plazo</li>
+        <li>Bórralo cuando ya no lo necesites</li>
+        <li>Solo subelo a este instrumento (ningún otro lugar) cuando quieras retomar</li>
+      </ul>
+      <div class="export-modal-actions">
+        <button class="btn export-modal-cancel">Cancelar</button>
+        <button class="btn btn-primary export-modal-confirm">Entiendo, descargar</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+
+  overlay.querySelector('.export-modal-cancel').addEventListener('click', () => overlay.remove());
+  overlay.addEventListener('click', e => { if (e.target === overlay) overlay.remove(); });
+  overlay.querySelector('.export-modal-confirm').addEventListener('click', () => {
+    overlay.remove();
+    doExport();
+  });
+}
+
+function doExport() {
   const data = {
-    version: 1,
+    version: 2,
     date: new Date().toISOString(),
     body: state.body,
     bodyName: state.bodyName,
     bodySkipped: state.bodySkipped,
     selections: state.selections,
-    skipped: state.skipped
+    skipped: state.skipped,
+    discovery: state.discovery
   };
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
@@ -706,6 +875,32 @@ function exportExpresiograma() {
   a.download = `mi-expresiograma-${dateStr}.json`;
   a.click();
   URL.revokeObjectURL(url);
+}
+
+// ============= LOCAL STORAGE (opcional) =============
+function saveToLocal() {
+  if (!state.useLocalStorage) return;
+  try {
+    const data = {
+      body: state.body, bodyName: state.bodyName, bodySkipped: state.bodySkipped,
+      selections: state.selections, skipped: state.skipped, discovery: state.discovery
+    };
+    localStorage.setItem('miExpresiograma', JSON.stringify(data));
+  } catch (e) { /* fallar silenciosamente si localStorage no disponible */ }
+}
+
+function loadFromLocal() {
+  try {
+    const raw = localStorage.getItem('miExpresiograma');
+    if (!raw) return false;
+    const data = JSON.parse(raw);
+    Object.assign(state, data);
+    return true;
+  } catch (e) { return false; }
+}
+
+function clearLocal() {
+  try { localStorage.removeItem('miExpresiograma'); } catch (e) {}
 }
 
 function importExpresiograma(e) {

@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx live-server:*)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000/instrumento.html)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000/css/components.css)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000/css/instrumento.css)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000/js/data.js)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000/js/body-builder.js)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000/js/instrumento.js)",
+      "Bash(curl -s http://localhost:3000/instrumento.html)",
+      "Bash(gh repo:*)"
+    ]
+  },
+  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": [
+    "shadcn"
+  ]
+}

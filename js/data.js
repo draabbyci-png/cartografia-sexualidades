@@ -31,6 +31,27 @@ const flagLib = {
 };
 
 // Map option labels (lowercase, exact) to flag keys
+// Glosario de banderas: descripción breve del movimiento que cada una representa
+const flagGlossary = {
+  trans: 'Bandera trans (Monica Helms, 1999) · 5 franjas: celeste-rosa-blanco-rosa-celeste · simboliza la diversidad de identidades trans',
+  nb: 'Bandera no binarie (Kye Rowan, 2014) · amarillo, blanco, púrpura, negro · representa identidades fuera del binario',
+  genderfluid: 'Bandera género fluido (JJ Poole, 2012) · 5 franjas representando la fluidez del género en el tiempo',
+  agender: 'Bandera agénero (Salem X, 2014) · simetría blanco-gris-verde-gris-blanco-negro · representa ausencia de género',
+  bigender: 'Bandera bigénero · representa la coexistencia o alternancia entre dos géneros',
+  genderqueer: 'Bandera genderqueer (Marilyn Roxie, 2011) · lavanda, blanco, verde · trasciende y rechaza las normas de género',
+  intersex: 'Bandera intersex (Morgan Carpenter, OII Australia, 2013) · amarillo con círculo violeta · evita los colores de género tradicionales',
+  lesbiana: 'Bandera lesbiana (Emily Gwen, 2018) · gradiente naranja-rosa · representa la diversidad lésbica contemporánea',
+  gay: 'Bandera gay men (2019) · gradiente verde-azul · representa la comunidad de hombres que aman a hombres',
+  bi: 'Bandera bisexual (Michael Page, 1998) · rosa, púrpura, azul · simboliza atracción a más de un género',
+  pan: 'Bandera pansexual (Jasper, 2010) · rosa, amarillo, azul · atracción independiente del género',
+  asexual: 'Bandera asexual (AVEN, 2010) · negro, gris, blanco, púrpura · espectro asexual',
+  demisexual: 'Bandera demisexual · triángulo negro, blanco, púrpura, gris · atracción solo después de vínculo emocional',
+  aromantic: 'Bandera aromántica · verde, blanco, gris, negro · espectro de quienes no experimentan atracción romántica',
+  poliamor: 'Bandera poliamor · azul, rojo, negro con π dorado · representa los múltiples vínculos consensuados',
+  bdsm: 'Bandera BDSM / Leather Pride (Tony DeBlase, 1989) · negro y azul con corazón rojo · cultura del cuero y del kink consensuado',
+  twospirit: 'Bandera two-spirit · arcoíris con elementos espirituales · identidad sexogenérica de pueblos originarios de Norteamérica'
+};
+
 const flagFor = {
   'mujer trans': 'trans', 'hombre trans': 'trans',
   'persona no binaria': 'nb', 'género fluido': 'genderfluid',
@@ -330,7 +351,7 @@ const dimensions = [
           opt('voz y sonido erótico', 'Gemidos, palabras, susurros, lectura erótica en voz alta'),
           opt('slow sex / sexo lento e intencional', 'Práctica desacelerada con foco en presencia (Diana Richardson, Esther Perel)'),
           opt('sexualidad de presencia', 'Estar erótico sin "hacer" sexualidad —cualidad atencional, no práctica específica—'),
-          opt('masaje erótico', 'Tocar al otro/a/e con intención sensual sin necesariamente buscar orgasmo')
+          opt('masaje erótico', 'Tocar a la otra persona con intención sensual sin necesariamente buscar orgasmo')
         ]
       },
       {
@@ -537,7 +558,9 @@ const dimensions = [
           opt('estoy reconstruyendo mi sexualidad', '', 'Reconstruir es trabajo legítimo —post-violencia, post-relación dañina, post-trauma, post-cambio corporal—.'),
           opt('mi sexualidad no es prioridad para mí ahora', '', 'Decisión válida. La sexualidad NO tiene que ser central en todo momento de la vida.'),
           opt('no tengo sexualidad activa por elección', ''),
-          opt('no tengo sexualidad activa por contexto', 'Sin pareja, sin tiempo, sin energía, sin acceso')
+          opt('no tengo sexualidad activa por contexto', 'Sin pareja, sin tiempo, sin energía, sin acceso'),
+          opt('mi sexualidad está atravesada por duelo en este momento', 'Por pérdida de pareja, por pérdida del cuerpo previo a un cambio, por pérdida de comunidad, por pérdida de identidad anterior', 'El duelo afecta la sexualidad de modos profundos y poco visibilizados. Tu experiencia es legítima.'),
+          opt('mi sexualidad está atravesada por una etapa intensa de cambio (transición, postparto, recuperación)', '', 'Periodo de transición = sexualidad en transición. No tiene que ser estable para ser válida.')
         ]},
       { title: 'B · Orgasmo y respuesta corporal', desc: 'Cómo se manifiesta —o no— el orgasmo en tu cuerpo.', key: 'orgasmo',
         options: [
@@ -574,6 +597,22 @@ const dimensions = [
           opt('mi deseo cambió por hormonización / medicación / cirugía', ''),
           opt('mi deseo cambió por etapa de vida (climaterio, parentalidad, duelo, etc.)', ''),
           opt('no experimento deseo sexual', 'Espectro asexual', 'Identidad legítima, NO disfunción.')
+        ]},
+      { title: 'E · Tipos de placer que me dan placer', desc: 'Qué dimensiones del placer activan tu deseo y disfrute. Más allá del orgasmo, el placer tiene texturas múltiples.', key: 'tipos-placer',
+        options: [
+          opt('placer sensorial táctil', 'Tacto, caricia, presión, temperatura, textura'),
+          opt('placer sensorial olfativo', 'Olores corporales, perfumes, ambiente; eje frecuentemente subexplorado'),
+          opt('placer sensorial auditivo', 'Música, voz, susurros, gemidos, palabras eróticas'),
+          opt('placer sensorial visual', 'Mirada, contemplación, estética del encuentro'),
+          opt('placer sensorial gustativo', 'Sabor, besos, comer en contexto erótico'),
+          opt('placer emocional / vincular', 'El placer surge de la conexión profunda con la otra persona, no solo de la estimulación física'),
+          opt('placer intelectual / sapiosexual', 'Conversación, ideas, juegos mentales como activadores eróticos'),
+          opt('placer estético / contemplativo', 'Disfrutar la belleza del cuerpo del otre o del propio sin urgencia genital'),
+          opt('placer kinético / del movimiento', 'Baile, ritmo, movimiento corporal como práctica erótica'),
+          opt('placer espiritual / trascendente', 'La sexualidad como vivencia espiritual, ritual, sagrada'),
+          opt('placer de la entrega / abandono', 'Soltar el control consciente como goce'),
+          opt('placer del cuidado / sostener', 'El placer de cuidar al otre, de ser fuente de placer'),
+          opt('placer multisensorial', 'Todas las anteriores en simultáneo, sin priorizar una')
         ]}
     ],
     temporal: true, intensity: false, allowOther: true, notes: true
@@ -680,6 +719,7 @@ const dimensions = [
           opt('salud mental que impacta vida sexual', 'Depresión, ansiedad, trastornos del estado de ánimo, otras condiciones'),
           opt('disfunciones sexuales en tratamiento o por trabajar', 'Vaginismo, anorgasmia, disfunción eréctil, dolor sexual, etc.'),
           opt('sobreviviente de violencia sexual', 'Tu corporalidad sexual post-violencia es legítima. Si esta opción te despierta angustia, puedes saltarla y trabajar este aspecto con acompañamiento profesional.', 'Sobrevivir es acto de resistencia. Tu sexualidad post-violencia te pertenece. No te debes nada que no quieras dar.'),
+          opt('estoy en proceso de reparar daño sexual que he ejercido / del que estoy reflexionando', 'Sub-categoría delicada. Reconocer el daño ejercido es primer paso de reparación; este instrumento NO sustituye acompañamiento clínico especializado. Si marcas esta opción, el principio fundamental es: la responsabilización es trabajo cuidado, no auto-castigo.', 'Reconocer es comenzar a reparar. Este reconocimiento, hecho con honestidad, requiere acompañamiento profesional especializado —no es trabajo a hacer en soledad—. Te invitamos a buscar terapia con perspectiva de género y, si aplica, programas de masculinidades responsabilizantes.'),
           opt('cuerpo en proceso oncológico o post-oncológico', 'El cáncer y sus tratamientos afectan profundamente la vida sexual'),
           opt('otra condición de salud relevante', ''),
           opt('prefiero no especificar', '')
