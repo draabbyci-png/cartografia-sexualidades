@@ -20,10 +20,11 @@
     --text-inverse: #f7ede0;
     --accent-rose: #c97b8a;
     --accent-rose-deep: #a04d62;
-    --accent-coral: #e89bb5;
+    --accent-coral: #c084fc;        /* antes #e89bb5 rosado — ahora violeta lavanda brillante */
     --accent-plum: #6a3e85;
     --accent-plum-deep: #4a2860;
     --accent-purple: #a874c4;
+    --accent-violet: #c084fc;       /* alias semántico del nuevo acento principal */
     --accent-gold: #b5893d;
     --accent-gold-deep: #8a6428;
     --border-subtle: rgba(42, 21, 48, 0.07);
@@ -44,7 +45,7 @@
     line-height: 1.6;
     min-height: 100vh;
     background-image:
-      radial-gradient(ellipse 800px 600px at 20% 10%, rgba(232, 155, 181, 0.18), transparent 70%),
+      radial-gradient(ellipse 800px 600px at 20% 10%, rgba(192, 132, 252, 0.18), transparent 70%),
       radial-gradient(ellipse 700px 500px at 80% 80%, rgba(168, 116, 196, 0.12), transparent 70%),
       radial-gradient(ellipse 500px 400px at 50% 50%, rgba(201, 123, 138, 0.08), transparent 70%);
     overflow-x: hidden;
@@ -92,13 +93,13 @@
   }
   .nav-links a:hover { color: var(--accent-coral); }
   .nav-cta {
-    background: var(--accent-rose-deep);
+    background: var(--accent-plum);
     color: var(--text-inverse) !important;
     padding: 8px 16px;
     border-radius: 100px;
     font-weight: 600 !important;
   }
-  .nav-cta:hover { background: var(--accent-coral); color: var(--text-inverse) !important; }
+  .nav-cta:hover { background: var(--accent-violet); color: var(--text-inverse) !important; }
   @media (max-width: 720px) {
     .nav-links { display: none; }
   }
@@ -182,14 +183,14 @@
     text-shadow:
       0 4px 32px rgba(0, 0, 0, 0.7),
       0 2px 8px rgba(0, 0, 0, 0.55),
-      0 0 70px rgba(232, 155, 181, 0.18);
+      0 0 70px rgba(192, 132, 252, 0.18);
   }
   .hero h1 em {
     font-style: italic;
     color: var(--accent-coral);
     text-shadow:
       0 4px 32px rgba(168, 116, 196, 0.55),
-      0 0 60px rgba(232, 155, 181, 0.45),
+      0 0 60px rgba(192, 132, 252, 0.45),
       0 2px 8px rgba(0, 0, 0, 0.65);
   }
   .hero-subtitle {
@@ -274,11 +275,12 @@
     letter-spacing: 0.02em;
   }
   .btn-primary {
-    background: linear-gradient(135deg, var(--accent-rose-deep), var(--accent-plum));
+    background: linear-gradient(135deg, var(--accent-plum), var(--accent-plum-deep));
     color: var(--text-inverse);
     box-shadow: var(--shadow-medium);
   }
   .btn-primary:hover {
+    background: linear-gradient(135deg, var(--accent-violet), var(--accent-plum));
     transform: translateY(-2px);
     box-shadow: var(--shadow-strong);
   }
@@ -387,7 +389,7 @@
   .dim-section {
     background:
       radial-gradient(ellipse 900px 600px at 30% 20%, rgba(168, 116, 196, 0.18), transparent 65%),
-      radial-gradient(ellipse 800px 500px at 70% 80%, rgba(232, 155, 181, 0.12), transparent 65%),
+      radial-gradient(ellipse 800px 500px at 70% 80%, rgba(192, 132, 252, 0.12), transparent 65%),
       linear-gradient(180deg, #1a0e22 0%, #2a1530 50%, #1a0e22 100%);
   }
   .dim-section .section-eyebrow { color: var(--accent-coral); opacity: 0.92; }
@@ -676,7 +678,7 @@
     text-align: center;
     background: linear-gradient(135deg,
       rgba(168, 116, 196, 0.08),
-      rgba(232, 155, 181, 0.10),
+      rgba(192, 132, 252, 0.10),
       rgba(181, 137, 61, 0.06));
     border-radius: 16px;
     padding: 70px 40px;
@@ -934,8 +936,8 @@
   }
   .disclosure[open] .disclosure__chevron {
     transform: rotate(45deg);
-    background: rgba(232, 155, 181, 0.18);
-    border-color: rgba(232, 155, 181, 0.4);
+    background: rgba(192, 132, 252, 0.18);
+    border-color: rgba(192, 132, 252, 0.4);
   }
   .disclosure__body {
     padding: 4px 20px 24px;
@@ -1038,7 +1040,7 @@
     max-width: 460px;
     width: 100%;
     padding: 36px 32px 28px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), 0 0 80px rgba(232, 155, 181, 0.08);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), 0 0 80px rgba(192, 132, 252, 0.08);
     color: var(--text-inverse);
     max-height: 92vh;
     overflow-y: auto;
@@ -1149,7 +1151,7 @@
   }
   .lead-popup__radio:has(input:checked) {
     border-color: var(--accent-coral);
-    background: rgba(232, 155, 181, 0.08);
+    background: rgba(192, 132, 252, 0.08);
   }
   .lead-popup__radio-content {
     display: flex;
