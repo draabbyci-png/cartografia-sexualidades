@@ -9,8 +9,420 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/components.css">
 <link rel="stylesheet" href="css/instrumento.css">
+<style>
+  /* ╔══════════════════════════════════════════════════════════════════════╗
+     ║  REDISEÑO INSTRUMENTO — modo oscuro glassmorphic sobre gradient     ║
+     ║  Override total de los CSS externos (componentes y instrumento) sin ║
+     ║  tocar los archivos. Aprovecha que ~95% del CSS usa CSS variables.   ║
+     ╚══════════════════════════════════════════════════════════════════════╝ */
+
+  /* ===== 1. ANIMATED GRADIENT BACKGROUND ===== */
+  body {
+    background: transparent !important;
+    background-color: #1a0e22 !important;
+  }
+  .animated-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    animation: animatedBgEntrance 2s cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+  .animated-bg__inner {
+    position: absolute;
+    inset: 0;
+  }
+  @keyframes animatedBgEntrance {
+    from { opacity: 0; transform: scale(1.5); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+
+  /* ===== 2. OVERRIDE DE TOKENS — paleta oscura glassmorphic ===== */
+  :root {
+    /* Backgrounds: transparentes con tinte cream para glassmorphism */
+    --bg-page: transparent;
+    --bg-soft: rgba(255, 255, 255, 0.04);
+    --bg-card: rgba(255, 255, 255, 0.06);
+    --bg-elevated: rgba(255, 255, 255, 0.05);
+    --bg-active: rgba(192, 132, 252, 0.18);
+    /* Texto: cream con jerarquía de opacidad */
+    --text-primary: #f7ede0;
+    --text-secondary: rgba(247, 237, 224, 0.78);
+    --text-muted: rgba(247, 237, 224, 0.55);
+    --text-inverse: #1a0e22;
+    /* Borders: cream translúcido */
+    --border-subtle: rgba(247, 237, 224, 0.10);
+    --border-medium: rgba(247, 237, 224, 0.18);
+    --border-strong: rgba(247, 237, 224, 0.30);
+    /* Acento principal: violeta del sistema */
+    --accent-coral: #c084fc;
+    --accent-violet: #c084fc;
+  }
+
+  /* ===== 3. CONTAINER PRINCIPAL — glassmorphism ===== */
+  body > .container {
+    background: rgba(15, 8, 22, 0.55);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(247, 237, 224, 0.10);
+    border-radius: 20px;
+    margin-top: 36px;
+    margin-bottom: 36px;
+    padding: 48px 56px;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45), 0 0 100px rgba(192, 132, 252, 0.08);
+  }
+  @media (max-width: 720px) {
+    body > .container {
+      padding: 32px 22px;
+      margin-top: 18px;
+      margin-bottom: 18px;
+      border-radius: 14px;
+    }
+  }
+
+  /* ===== 4. HEADER — jerarquía dramática ===== */
+  header { text-align: center; padding-bottom: 32px; }
+  .eyebrow {
+    color: var(--accent-violet);
+    opacity: 0.85;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
+  }
+  h1 {
+    color: var(--text-primary);
+    font-size: clamp(2.6rem, 6vw, 4.2rem) !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    text-shadow: 0 2px 22px rgba(0, 0, 0, 0.55), 0 0 70px rgba(192, 132, 252, 0.15);
+  }
+  h1 em {
+    color: var(--accent-violet);
+    font-style: italic;
+    text-shadow: 0 0 50px rgba(192, 132, 252, 0.45), 0 2px 8px rgba(0, 0, 0, 0.6);
+  }
+  .subtitle {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.65;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.4);
+  }
+
+  /* ===== 5. PROGRESS BAR — más elegante ===== */
+  .progress {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .progress-label {
+    color: var(--accent-violet);
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    font-size: 11px;
+    text-transform: uppercase;
+  }
+  .progress-track {
+    background: rgba(247, 237, 224, 0.08) !important;
+    border-radius: 100px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    background: linear-gradient(90deg, var(--accent-plum), var(--accent-violet)) !important;
+    box-shadow: 0 0 16px rgba(192, 132, 252, 0.45);
+    border-radius: 100px;
+  }
+  .progress-dot {
+    background: rgba(247, 237, 224, 0.18) !important;
+    border-color: rgba(247, 237, 224, 0.20) !important;
+    color: rgba(247, 237, 224, 0.5) !important;
+  }
+  .progress-dot.completed {
+    background: var(--accent-violet) !important;
+    border-color: var(--accent-violet) !important;
+    color: #1a0e22 !important;
+  }
+  .progress-dot.current {
+    background: rgba(192, 132, 252, 0.20) !important;
+    border-color: var(--accent-violet) !important;
+    color: var(--accent-violet) !important;
+    box-shadow: 0 0 14px rgba(192, 132, 252, 0.4);
+  }
+
+  /* ===== 6. STEP CARDS — glass dramático ===== */
+  .step {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid var(--border-subtle) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.35) !important;
+    border-radius: 16px !important;
+  }
+  .step-eyebrow {
+    color: var(--accent-violet) !important;
+    opacity: 0.9;
+  }
+  .step-title {
+    color: var(--text-primary) !important;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.4);
+  }
+  .step-title em { color: var(--accent-violet) !important; }
+  .step-desc {
+    color: var(--text-secondary) !important;
+  }
+  .step h2, .step h3, .step h4 { color: var(--text-primary) !important; }
+  .step p { color: var(--text-secondary); }
+  .step strong { color: var(--text-primary); }
+
+  /* Listas: bullets minimalistas en violeta */
+  .step ul li::before,
+  .step ol li::before { color: var(--accent-violet) !important; }
+  .step ul, .step ol { color: var(--text-secondary); }
+
+  /* ===== 7. BUILDER — sidebar y SVG ===== */
+  .builder-preview {
+    background: rgba(255, 255, 255, 0.04) !important;
+    border: 1px solid var(--border-subtle) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .axis-section {
+    background: rgba(255, 255, 255, 0.04) !important;
+    border: 1px solid var(--border-subtle) !important;
+  }
+  .axis-header { color: var(--text-primary) !important; }
+  .axis-header:hover { background: rgba(192, 132, 252, 0.08) !important; }
+
+  /* ===== 8. OPTIONS / DIMENSIONS / CHIPS ===== */
+  .dim-intro {
+    background: linear-gradient(135deg, rgba(192, 132, 252, 0.10), rgba(106, 62, 133, 0.12)) !important;
+    border: 1px solid rgba(192, 132, 252, 0.22) !important;
+    color: var(--text-primary) !important;
+  }
+  .dim-option {
+    background: rgba(255, 255, 255, 0.04) !important;
+    border: 1px solid var(--border-subtle) !important;
+    transition: all 0.25s ease !important;
+  }
+  .dim-option:hover {
+    border-color: rgba(192, 132, 252, 0.35) !important;
+    background: rgba(192, 132, 252, 0.05) !important;
+  }
+  .dim-option.selected {
+    border-color: var(--accent-violet) !important;
+    background: rgba(192, 132, 252, 0.10) !important;
+    box-shadow: 0 0 24px rgba(192, 132, 252, 0.18);
+  }
+  .dim-option-name { color: var(--text-primary) !important; }
+  .dim-option-desc { color: var(--text-secondary) !important; }
+  .dim-option-check {
+    border-color: var(--border-strong) !important;
+    background: transparent !important;
+  }
+  .dim-option.selected .dim-option-check {
+    border-color: var(--accent-violet) !important;
+    background: var(--accent-violet) !important;
+  }
+  .chip {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid var(--border-medium) !important;
+    color: var(--text-secondary) !important;
+    transition: all 0.2s !important;
+  }
+  .chip:hover {
+    border-color: var(--accent-violet) !important;
+    color: var(--text-primary) !important;
+  }
+  .chip.selected {
+    background: var(--accent-violet) !important;
+    border-color: var(--accent-violet) !important;
+    color: #1a0e22 !important;
+  }
+
+  /* ===== 9. CONTROLS: time pills, intensity, toggles ===== */
+  .control-label { color: var(--text-secondary) !important; }
+  .time-pill {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid var(--border-medium) !important;
+    color: var(--text-secondary) !important;
+  }
+  .time-pill.active {
+    background: var(--accent-violet) !important;
+    color: #1a0e22 !important;
+    border-color: var(--accent-violet) !important;
+  }
+  .intensity-pip {
+    background: rgba(247, 237, 224, 0.15) !important;
+  }
+  .intensity-pip.active {
+    background: var(--accent-violet) !important;
+  }
+  .toggle-switch {
+    background: rgba(247, 237, 224, 0.15) !important;
+  }
+  .toggle-switch.on {
+    background: var(--accent-violet) !important;
+  }
+  .toggle-switch::after { background: #f7ede0 !important; }
+
+  /* ===== 10. INPUTS y TEXTAREAS ===== */
+  .body-name-input,
+  textarea,
+  .dim-notes textarea,
+  .sub-notes textarea {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid var(--border-medium) !important;
+    color: var(--text-primary) !important;
+    border-radius: 8px !important;
+  }
+  textarea::placeholder, .body-name-input::placeholder {
+    color: var(--text-muted) !important;
+  }
+  textarea:focus, .body-name-input:focus {
+    outline: none !important;
+    border-color: var(--accent-violet) !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+  }
+
+  /* ===== 11. AFFIRMATIONS ===== */
+  .option-aff-trigger { color: var(--accent-violet) !important; }
+  .option-aff {
+    background: rgba(192, 132, 252, 0.06) !important;
+    border-left-color: var(--accent-violet) !important;
+    color: var(--text-secondary) !important;
+  }
+
+  /* ===== 12. BANNERS ===== */
+  .pause-reminder {
+    background: rgba(192, 132, 252, 0.06) !important;
+    border-left: 3px solid var(--accent-violet) !important;
+    color: var(--text-secondary) !important;
+    border-radius: 8px;
+    padding: 14px 18px;
+  }
+  .pause-reminder-icon { color: var(--accent-violet) !important; }
+  .skip-body-banner,
+  .body-skipped-banner,
+  .skipped-banner {
+    background: rgba(247, 237, 224, 0.05) !important;
+    border-color: var(--border-medium) !important;
+    color: var(--text-secondary) !important;
+  }
+  .dim-intro-validation {
+    background: rgba(192, 132, 252, 0.08) !important;
+    border-color: rgba(192, 132, 252, 0.30) !important;
+    color: var(--text-primary) !important;
+  }
+
+  /* ===== 13. BUTTONS ===== */
+  .btn {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid var(--border-medium) !important;
+    color: var(--text-primary) !important;
+    transition: all 0.2s !important;
+    border-radius: 100px !important;
+  }
+  .btn:hover {
+    background: rgba(255, 255, 255, 0.10) !important;
+    border-color: var(--accent-violet) !important;
+  }
+  .btn:disabled {
+    opacity: 0.4 !important;
+    cursor: not-allowed !important;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent-plum), var(--accent-plum-deep)) !important;
+    border: none !important;
+    color: var(--text-primary) !important;
+    box-shadow: 0 6px 24px rgba(192, 132, 252, 0.20);
+  }
+  .btn-primary:hover {
+    background: linear-gradient(135deg, var(--accent-violet), var(--accent-plum)) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 10px 32px rgba(192, 132, 252, 0.35) !important;
+  }
+  .view-btn {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid var(--border-medium) !important;
+    color: var(--text-secondary) !important;
+  }
+  .view-btn.active {
+    background: var(--accent-violet) !important;
+    color: #1a0e22 !important;
+    border-color: var(--accent-violet) !important;
+  }
+
+  /* ===== 14. MODAL EXPORT ===== */
+  .export-modal-overlay {
+    background: rgba(0, 0, 0, 0.78) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .export-modal {
+    background: linear-gradient(180deg, #2a1530, #1a0e22) !important;
+    border: 1px solid var(--border-medium) !important;
+    color: var(--text-primary) !important;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6) !important;
+  }
+  .export-modal h3, .export-modal p { color: var(--text-primary) !important; }
+  .export-modal-list { color: var(--text-secondary) !important; }
+  .export-modal-list li::before { color: var(--accent-violet) !important; }
+  .export-modal-cancel {
+    background: rgba(255, 255, 255, 0.06) !important;
+    color: var(--text-secondary) !important;
+    border: 1px solid var(--border-medium) !important;
+  }
+
+  /* ===== 15. SNAPSHOT ===== */
+  .snapshot { color: var(--text-primary) !important; }
+  .summary-card {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid var(--border-subtle) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .summary-item { color: var(--text-secondary) !important; }
+  .snapshot-final-phrase {
+    background: rgba(192, 132, 252, 0.05) !important;
+    border-color: var(--accent-violet) !important;
+    color: var(--text-primary) !important;
+  }
+
+  /* ===== 16. FOOTER ===== */
+  footer {
+    color: var(--text-muted) !important;
+    border-top: 1px solid var(--border-subtle) !important;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.3);
+  }
+
+  /* ===== 17. SKIP-TO-MAIN (accesibilidad) ===== */
+  .skip-to-main {
+    background: var(--accent-violet) !important;
+    color: #1a0e22 !important;
+  }
+
+  /* ===== 18. SCROLLBAR (webkit) ===== */
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.2); }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(192, 132, 252, 0.3);
+    border-radius: 100px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(192, 132, 252, 0.5); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animated-bg { animation: none; }
+    * { transition-duration: 0.01ms !important; }
+  }
+</style>
 </head>
 <body>
+<!-- Background animado (radial gradient con breathing) -->
+<div class="animated-bg" aria-hidden="true">
+  <div class="animated-bg__inner"></div>
+</div>
+
 <a href="#mainSteps" class="skip-to-main">Saltar al instrumento</a>
 <div class="container">
   <header>
@@ -42,5 +454,54 @@
 <script src="js/data.js"></script>
 <script src="js/body-builder.js"></script>
 <script src="js/instrumento.js"></script>
+
+<script>
+// ===== Animated gradient background — vanilla port del componente React =====
+// Radial gradient con breathing effect. requestAnimationFrame loop.
+(function () {
+  const inner = document.querySelector('.animated-bg__inner');
+  if (!inner) return;
+
+  const STARTING_GAP = 125;     // % — tamaño base del radial
+  const BREATHING_RANGE = 5;    // % — amplitud de la respiración
+  const ANIMATION_SPEED = 0.02; // delta por frame
+  const TOP_OFFSET = 0;
+  const BREATHING = true;
+
+  // Paleta coherente con el proyecto (plum/purple/violet en lugar de arcoíris)
+  const GRADIENT_COLORS = [
+    '#0a0510',  // negro casi puro (centro profundo)
+    '#1a0e22',  // negro plum
+    '#2a1530',  // plum profundo
+    '#4a2860',  // plum-deep
+    '#6a3e85',  // plum
+    '#a874c4',  // purple
+    '#c084fc'   // violet brillante (borde)
+  ];
+  const GRADIENT_STOPS = [10, 30, 45, 60, 75, 88, 100];
+
+  const prefersReducedMotion =
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let width = STARTING_GAP;
+  let direction = 1;
+
+  function frame() {
+    if (BREATHING && !prefersReducedMotion) {
+      if (width >= STARTING_GAP + BREATHING_RANGE) direction = -1;
+      if (width <= STARTING_GAP - BREATHING_RANGE) direction = 1;
+      width += direction * ANIMATION_SPEED;
+    }
+    const stops = GRADIENT_STOPS
+      .map(function (s, i) { return GRADIENT_COLORS[i] + ' ' + s + '%'; })
+      .join(', ');
+    inner.style.background =
+      'radial-gradient(' + width + '% ' + (width + TOP_OFFSET) + '% at 50% 20%, ' + stops + ')';
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+
 </body>
 </html>
